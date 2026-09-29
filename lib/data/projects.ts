@@ -63,6 +63,8 @@ export const projects: Project[] = [
     title: "SRC Legal Management System",
     des: "A comprehensive legal case and contract lifecycle management platform purpose-built for the Salaries and Remuneration Commission (SRC) of Kenya, enabling fully digitised, traceable legal workflows.",
     img: "/src-legal.png",
+    imgAlt:
+      "SRC Kenya Legal and Contract Management System landing page, with Access System and Create Account buttons over a photo of the scales of justice",
     iconLists: ["SiNextdotjs", "FaReact", "SiTypescript", "SiPostgresql", "SiPrisma", "SiDocker"],
     technologies: ["Next.js", "React", "TypeScript", "PostgreSQL", "Prisma", "Docker"],
     link: "#",
@@ -153,6 +155,8 @@ export const projects: Project[] = [
     title: "TotalEnergies CLM System",
     des: "An intelligent Contract Lifecycle Management system for TotalEnergies Kenya that transforms scanned paper contracts into fully digital, traceable, and auto-categorised contracts with automated milestone notifications and performance monitoring.",
     img: "/total-clm.png",
+    imgAlt:
+      "TotalEnergies Contract Management landing page, with Request Access and Employee Sign In buttons beside a contract illustration",
     iconLists: ["SiNextdotjs", "FaReact", "SiTypescript", "SiPostgresql", "SiPrisma", "SiDocker"],
     technologies: ["Next.js", "React", "TypeScript", "PostgreSQL", "Prisma", "Docker"],
     link: "#",
@@ -243,6 +247,8 @@ export const projects: Project[] = [
     title: "USIU E-Counselling Platform",
     des: "A mental health and wellness application serving students and staff at the United States International University Africa (USIU-Africa), enabling seamless appointment booking with counsellors and end-to-end session management.",
     img: "/usiu-counselling.png",
+    imgAlt:
+      "USIU-Africa Counseling and Wellbeing landing page headed Mental Health Matters, with figures for sessions completed, people supported and satisfaction",
     iconLists: ["SiNextdotjs", "FaReact", "SiTypescript", "SiTailwindcss", "SiPostgresql", "SiPrisma"],
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma"],
     link: "#",
@@ -330,6 +336,8 @@ export const projects: Project[] = [
     title: "ICTA EDRMS — Contract & Asset Modules",
     des: "Contributed the Contract Management and Asset & Inventory modules to the ICTA Electronic Document and Records Management System (EDRMS), enhancing the platform's capability to manage institutional contracts and physical asset registers.",
     img: "/icta-edrms.png",
+    imgAlt:
+      "ICT Authority EDRMS sign-in screen with email, password and biometric login options",
     iconLists: ["SiNextdotjs", "FaReact", "SiTypescript", "SiPostgresql", "SiPrisma", "SiDocker"],
     technologies: ["Next.js", "React", "TypeScript", "PostgreSQL", "Prisma", "Docker"],
     link: "#",
@@ -367,6 +375,8 @@ export const projects: Project[] = [
     title: "ContractIQ — Enterprise CLM Platform",
     des: "An enterprise-grade, multi-tenant Contract Lifecycle Management SaaS platform offering a comprehensive suite of CLM capabilities with AI-powered contract ingestion, bilateral workflow automation, and end-to-end contract intelligence.",
     img: "/contractiq.png",
+    imgAlt:
+      "ContractIQ landing page headed Contracts should work for you, with Start free and See how it works buttons",
     iconLists: ["SiNextdotjs", "FaReact", "SiTypescript", "SiPostgresql", "SiPrisma", "SiDocker"],
     technologies: ["Next.js", "React", "TypeScript", "PostgreSQL", "Prisma", "Docker", "AI/ML"],
     link: "#",
@@ -403,6 +413,8 @@ export const projects: Project[] = [
     title: "HotelBook Kenya — Hotel Booking System",
     des: "A full-stack hotel booking system for the Kenyan market, built with Laravel and PHP, allowing users to browse, book, and manage hotel reservations seamlessly.",
     img: "/hotelbook.png",
+    imgAlt:
+      "HotelBook Kenya home page headed Discover Your Perfect Stay, with a search form for location, dates and guests",
     iconLists: ["SiLaravel", "SiPhp", "SiTailwindcss", "SiJavascript", "SiDocker"],
     technologies: ["Laravel", "PHP", "Tailwind CSS", "JavaScript", "Docker"],
     link: "https://hotelbook-kenya.vercel.app/",
@@ -436,6 +448,8 @@ export const projects: Project[] = [
     title: "BookWise — University Library Management System",
     des: "BookWise is a university library management web app that allows users to borrow books and read descriptions and summaries of a vast collection of books.",
     img: "/bookwise.png",
+    imgAlt:
+      "BookWise sign-in screen beside a photo of stacked books",
     iconLists: ["SiNextdotjs", "FaReact", "SiTypescript", "SiTailwindcss", "SiAppwrite", "SiDocker"],
     technologies: ["Next.js", "Tailwind CSS", "TypeScript", "React", "Appwrite", "Docker"],
     link: "https://bookwise-libraryapp.vercel.app/",
@@ -469,6 +483,8 @@ export const projects: Project[] = [
     title: "RegisVault — Digital File Management System",
     des: "A digital file management system that leverages OCR for document uploading and secure storage.",
     img: "/regisvault.PNG",
+    imgAlt:
+      "RegisVault dashboard showing total files, storage used, departments and a breakdown by file type",
     iconLists: ["SiNextdotjs", "FaReact", "SiTypescript", "SiTailwindcss", "SiAppwrite", "SiDocker"],
     technologies: ["Next.js", "TypeScript", "React", "Tailwind CSS", "Appwrite", "Docker"],
     link: "https://regisvault.vercel.app/",
@@ -502,6 +518,8 @@ export const projects: Project[] = [
     title: "Learn Hub — Online Learning Platform",
     des: "A comprehensive online learning platform where users can discover, enrol in, and complete various courses with progress tracking and interactive content.",
     img: "/learnhub.PNG",
+    imgAlt:
+      "LearnHub landing page headed Learning that gets you, with Explore Courses and Try for Free buttons",
     iconLists: ["SiNextdotjs", "FaReact", "SiTypescript", "SiPostgresql", "SiPrisma", "SiTailwindcss", "SiDocker"],
     technologies: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Tailwind CSS", "React"],
     link: "https://learn-hub.vercel.app/",

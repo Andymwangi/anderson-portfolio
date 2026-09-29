@@ -1,10 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { projects } from "@/lib/data/projects";
-import { TIER_ORDER, type Project } from "@/lib/project-types";
+import { TIER_ORDER, getLiveHost, getProjectSlides, type Project } from "@/lib/project-types";
 import { Section, SectionHeading } from "@/components/section";
 import { Reveal } from "@/components/ui/reveal";
+import { ProjectCarousel } from "@/components/ui/project-carousel";
 import { ProjectClientLine } from "@/components/project-client-line";
 
 /** Projects flagged `featured` in the data file, ranked by tier. */
@@ -35,22 +35,13 @@ export function HomeSelectedWorks() {
               index > 0 && "hairline"
             )}
           >
-            <Link
-              href={`/projects#project-${project.id}`}
-              className={cn(
-                "group relative block aspect-[16/10] w-full overflow-hidden border border-line bg-canvas-subtle lg:col-span-7",
-                index % 2 === 1 && "lg:order-2"
-              )}
-              aria-label={`${project.title} case study`}
-            >
-              <Image
-                src={project.img}
-                alt={project.title}
-                fill
-                className="object-cover object-top transition-transform duration-700 ease-editorial group-hover:scale-[1.02]"
-                sizes="(max-width: 1024px) 100vw, 60vw"
-              />
-            </Link>
+            <ProjectCarousel
+              images={getProjectSlides(project).slice(0, 1)}
+              label={project.title}
+              barLabel={getLiveHost(project.link) ?? project.client}
+              sizes="(max-width: 1024px) 100vw, 672px"
+              className={cn("lg:col-span-7", index % 2 === 1 && "lg:order-2")}
+            />
 
             <div className={cn("flex flex-col lg:col-span-5", index % 2 === 1 && "lg:order-1")}>
               <p className="caption">
