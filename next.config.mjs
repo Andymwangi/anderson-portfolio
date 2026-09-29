@@ -10,6 +10,8 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   images: {
+    // 85 is used for project screenshots, where small interface text goes soft at 75.
+    qualities: [75, 85],
     dangerouslyAllowSVG: true,
     remotePatterns: [
       {

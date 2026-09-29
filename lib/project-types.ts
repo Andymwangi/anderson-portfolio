@@ -33,8 +33,10 @@ export interface Project {
   id: number;
   title: string;
   des: string;
-  /** Primary screenshot. Used on the homepage and as the carousel fallback. */
+  /** Primary screenshot. Shown as a single slide when `images` is absent. */
   img: string;
+  /** Describes the `img` screenshot for screen readers. Falls back to the title. */
+  imgAlt?: string;
   /**
    * Optional screenshot set. When present, the case-study card renders a
    * carousel instead of the single `img`.
@@ -57,4 +59,23 @@ export interface Project {
   tier: ProjectTier;
   /** Surfaced in the homepage "Selected work" section. */
   featured?: boolean;
+}
+
+/**
+ * The project's screenshots as slides: the `images` set when there is one,
+ * otherwise the single `img` as a one-slide set with no caption.
+ */
+export function getProjectSlides(project: Project): ProjectImage[] {
+  if (project.images && project.images.length > 0) return project.images;
+  return [{ src: project.img, alt: project.imgAlt ?? project.title, caption: "" }];
+}
+
+/** Hostname of the live site, e.g. "wakili360.vercel.app", or null when there is none. */
+export function getLiveHost(link: string | null | undefined): string | null {
+  if (!link || link === "#") return null;
+  try {
+    return new URL(link).hostname;
+  } catch {
+    return null;
+  }
 }
