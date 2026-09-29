@@ -6,6 +6,8 @@ import type { ReactNode } from "react";
 type RevealProps = {
   children: ReactNode;
   className?: string;
+  /** Element id, e.g. a hash-link target */
+  id?: string;
   /** Seconds to wait before the element animates in */
   delay?: number;
   /** Render as a different HTML element; defaults to div */
@@ -19,17 +21,22 @@ const EASE = [0.22, 1, 0.36, 1] as const;
  * once when the element scrolls into view, and is skipped entirely when the
  * visitor prefers reduced motion.
  */
-export function Reveal({ children, className, delay = 0, as = "div" }: RevealProps) {
+export function Reveal({ children, className, id, delay = 0, as = "div" }: RevealProps) {
   const reduceMotion = useReducedMotion();
   const Component = motion[as];
 
   if (reduceMotion) {
     const Static = as;
-    return <Static className={className}>{children}</Static>;
+    return (
+      <Static id={id} className={className}>
+        {children}
+      </Static>
+    );
   }
 
   return (
     <Component
+      id={id}
       className={className}
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
