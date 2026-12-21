@@ -151,7 +151,7 @@ export const projects: Project[] = [
       },
     ],
     problem: {
-      lead: "A missed limitation date ends a claim outright. In many firms, that date is kept by hand.",
+      lead: "A missed limitation date ends a claim outright. In most firms, that date lives in a paper diary.",
       detail:
         "Imported practice software assumes other countries’ limitation rules and tax systems, and no mobile money. Firms fill the gap with spreadsheets, including for client trust accounts, where the advocate is personally liable for an overdraw.",
     },
@@ -162,14 +162,15 @@ export const projects: Project[] = [
         { title: "Work recorded", detail: "Five ways to capture time" },
         { title: "Invoice drafted", detail: "From the matter" },
         { title: "eTIMS issued", detail: "Fiscal invoice via KRA" },
-        { title: "M-Pesa received", detail: "Paid by mobile money" },
+        { title: "M-Pesa received", detail: "Matched to invoice" },
         { title: "Ledger reconciled", detail: "Double entry" },
       ],
     },
     decisions: [
       {
         title: "Block overdraws in the ledger, not the screen",
-        detail: "The trust account check runs where entries are posted, so no screen can get around it.",
+        detail:
+          "The trust account check runs where entries are posted. No button, import or API route can get around it.",
       },
       {
         title: "Compute deadlines instead of storing them",
@@ -290,7 +291,8 @@ export const projects: Project[] = [
     decisions: [
       {
         title: "A bridge, not a therapist",
-        detail: "The companion supports people between sessions. When it detects signs of risk, it hands over to a human.",
+        detail:
+          "The companion supports people between sessions. When it detects signs of risk, it hands over to a human.",
       },
       {
         title: "Design for the weakest phone",

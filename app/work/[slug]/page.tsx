@@ -42,34 +42,40 @@ export default async function CaseStudyPage({ params }: Props) {
             <ThemeToggle />
           </div>
         </header>
-        <div className="shell pt-10 lg:pt-20">
-          <h1 className="text-[clamp(2.5rem,13vw,3.25rem)] leading-[1.04] tracking-[-0.02em] lg:text-[clamp(5rem,7.8vw,7rem)]">{project.name}</h1>
-          <div className="mt-6 flex flex-col gap-8 lg:mt-10 lg:flex-row lg:items-end lg:justify-between lg:gap-20">
-            <p className="max-w-[620px] font-display text-[22px] leading-[1.4] lg:text-[26px]">{project.opening}</p>
-            <dl className="flex flex-col gap-4 lg:shrink-0 lg:flex-row lg:gap-12">
+        <div className="shell pt-10 lg:grid lg:grid-cols-[minmax(0,1fr)_440px] lg:items-end lg:gap-20 lg:pt-16">
+          <div>
+            <h1 className="text-[clamp(2.5rem,13vw,3.25rem)] leading-[1.04] tracking-[-0.02em] lg:text-[clamp(5rem,7.8vw,7rem)]">
+              {project.name}
+            </h1>
+            <p className="mt-6 max-w-[760px] font-display text-[22px] leading-[1.4] lg:text-[26px]">
+              {project.opening}
+            </p>
+          </div>
+          <div className="mt-8 lg:mt-0">
+            <dl>
               {[
                 ["For", project.client],
                 ["Status", project.status],
                 ["Built with", project.builtWith.join(", ")],
               ].map(([label, value]) => (
-                <div key={label} className="lg:max-w-[190px]">
-                  <dt className="text-[15px] text-on-field-muted">{label}</dt>
-                  <dd className="mt-1 text-[17px]">{value}</dd>
+                <div key={label} className="flex gap-4 border-t border-field-line py-3">
+                  <dt className="w-[100px] shrink-0 text-on-field-muted">{label}</dt>
+                  <dd className="font-medium">{value}</dd>
                 </div>
               ))}
             </dl>
+            {project.url ? (
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex items-center gap-2 border-b border-on-field-muted py-1.5 text-[17px] font-medium hover:border-on-field"
+              >
+                Visit the site
+                <Icon name="arrow-up-right" size={18} />
+              </a>
+            ) : null}
           </div>
-          {project.url ? (
-            <a
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center gap-2 border-b border-on-field-muted py-1.5 text-[17px] font-medium hover:border-on-field"
-            >
-              Visit the site
-              <Icon name="arrow-up-right" size={18} />
-            </a>
-          ) : null}
         </div>
       </div>
 
@@ -107,11 +113,14 @@ export default async function CaseStudyPage({ params }: Props) {
           <p className="mt-4 max-w-[760px] text-[17px] text-muted lg:text-[19px]">{project.flow.note}</p>
           <ol className="mt-10 flex flex-col lg:mt-16 lg:flex-row">
             {project.flow.steps.map((step, index) => (
-              <li key={step.title} className="relative flex gap-5 pb-8 last:pb-0 lg:flex-1 lg:flex-col lg:gap-6 lg:pb-0 lg:pr-6">
+              <li
+                key={step.title}
+                className="relative flex gap-5 pb-8 last:pb-0 lg:flex-1 lg:flex-col lg:gap-6 lg:pb-0 lg:pr-6"
+              >
                 {index < project.flow.steps.length - 1 ? (
                   <span
                     aria-hidden
-                    className="absolute bottom-0 left-[7px] top-0 w-0.5 bg-line lg:bottom-auto lg:left-0 lg:right-0 lg:top-[13px] lg:h-0.5 lg:w-auto"
+                    className="absolute bottom-0 left-[7px] top-0 w-0.5 bg-accent lg:bottom-auto lg:left-0 lg:right-0 lg:top-[13px] lg:h-0.5 lg:w-auto"
                   />
                 ) : null}
                 <span aria-hidden className="relative h-7 w-4 shrink-0 rounded-md bg-accent" />
@@ -126,14 +135,16 @@ export default async function CaseStudyPage({ params }: Props) {
       </section>
 
       <section className="shell py-16 lg:py-28">
-        <h2 className={H2}>Decisions that shaped it</h2>
-        <div className="mt-8 lg:mt-14">
-          {project.decisions.map(({ title, detail }) => (
-            <div key={title} className="grid gap-2 border-t border-line py-6 lg:grid-cols-2 lg:gap-16 lg:py-8">
-              <h3 className="text-[23px] leading-snug lg:text-[28px]">{title}</h3>
-              <p className="text-[17px] leading-relaxed text-muted lg:text-lg">{detail}</p>
-            </div>
-          ))}
+        <div className="grid gap-8 lg:grid-cols-[380px_minmax(0,1fr)] lg:gap-10">
+          <h2 className={H2}>Decisions that shaped it</h2>
+          <div>
+            {project.decisions.map(({ title, detail }) => (
+              <div key={title} className="border-t border-line py-6 lg:py-7">
+                <h3 className="text-[23px] leading-snug lg:text-[26px]">{title}</h3>
+                <p className="mt-2 text-[17px] leading-relaxed text-muted">{detail}</p>
+              </div>
+            ))}
+          </div>
         </div>
         {project.moreScreenshots ? (
           <div className="mt-10 grid gap-8 lg:mt-20 lg:grid-cols-2">
