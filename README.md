@@ -1,87 +1,51 @@
-# Anderson Mwangi — Portfolio
+# Anderson Mwangi, portfolio
 
-Personal site for [Anderson Mwangi](https://github.com/Andymwangi), a full-stack developer focused on cybersecurity, cloud engineering, and enterprise systems. Based in Nairobi, Kenya.
-
-Live routes cover selected work, background, experience, certifications, and a contact form that emails enquiries directly.
+Personal site of [Anderson Mwangi](https://github.com/Andymwangi), a full-stack and mobile engineer in Nairobi. One home page, plus a case study for each of the six main projects.
 
 ## Stack
 
-- [Next.js](https://nextjs.org/) 16 (App Router) and React 19
-- TypeScript
-- Tailwind CSS with shadcn-style primitives (Radix Select, CVA)
-- Framer Motion
-- Nodemailer for contact mail
-- next-themes for light / dark
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 3, Zod, Nodemailer and Vitest.
 
 ## Pages
 
 | Path | Purpose |
 | --- | --- |
-| `/` | Home — intro, selected work, tech marquee |
-| `/projects` | Full project list |
-| `/about` | Background, skills, GitHub contributions |
-| `/experience` | Roles and timeline |
-| `/certifications` | Credentials |
-| `/contact` | Enquiry form (service, budget, timeline) |
-| `/privacy`, `/terms`, `/cookies` | Legal |
-
-API routes:
-
-- `POST /api/contact` — sends the enquiry over SMTP
-- `GET /api/github-contributions` — last-year contribution graph
-- `GET /api/visitors` — footer visitor count
+| `/` | Work, experience and contact |
+| `/work/[slug]` | Case studies |
+| `/privacy` | What the site stores |
+| `POST /api/contact` | Sends a message by email |
 
 ## Getting started
 
-Requires Node.js 20+ and npm.
+Requires Node.js 22.12 or newer.
 
 ```bash
-git clone https://github.com/Andymwangi/anderson-portfolio.git
-cd anderson-portfolio
 npm install
-cp .env.example .env.local   # then fill in values
+cp .env.example .env.local
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+The contact form needs `GMAIL_EMAIL` and `GMAIL_APP_PASSWORD`, using a [Gmail app password](https://support.google.com/accounts/answer/185833). Without them it asks visitors to email instead.
 
-### Scripts
-
-| Command | |
+| Command | Purpose |
 | --- | --- |
 | `npm run dev` | Development server |
-| `npm run build` | Production build |
-| `npm start` | Serve the production build |
+| `npm run build` | Production build, including type checks |
+| `npm test` | Tests |
 | `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript |
 
-## Environment
+## Editing content
 
-Create `.env.local` (gitignored). Contact mail will fail until Gmail credentials are set.
+| What | Where |
+| --- | --- |
+| Projects and case studies | `lib/content/projects.ts` |
+| Roles, degree, certificates, tools | `lib/content/experience.ts` |
+| Links, clients, CV file | `lib/site.ts` |
+| Colours | `app/globals.css` |
 
-```env
-# Required for /api/contact (Gmail SMTP, app password)
-GMAIL_EMAIL=
-GMAIL_APP_PASSWORD=
-
-# Optional — defaults exist in code
-GITHUB_CONTRIBUTIONS_USER=Andymwangi
-COUNTAPI_NAMESPACE=andymwangi-portfolio
-COUNTAPI_KEY=site-visitors
-```
-
-Use a [Gmail app password](https://support.google.com/accounts/answer/185833), not the account password.
-
-## Project layout
-
-```
-app/            Routes, layout, global styles, API handlers
-components/     Chrome, page sections, ui primitives
-lib/            Site copy, project data, helpers
-public/         Images, resume PDF, static assets
-```
-
-Design tokens live in `app/globals.css` (canvas, ink, brick accent). Type uses Cormorant Garamond, Instrument Sans, and DM Mono via `next/font`.
+Approved designs are in `design/portfolio.pen`. Type is Hedvig Letters Serif and Hanken Grotesk.
 
 ## Licence
 
-Private portfolio. All rights reserved unless otherwise noted.
+All rights reserved unless otherwise noted.

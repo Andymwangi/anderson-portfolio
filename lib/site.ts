@@ -1,5 +1,6 @@
 export const site = {
   name: "Anderson Mwangi",
+  url: "https://anderson-mwangi-andymwangis-projects.vercel.app",
   location: "Nairobi",
   email: "mitamboandy@gmail.com",
   cv: encodeURI("/Anderson Mwangi Junior Full stack  Resume (1).pdf"),
