@@ -4,7 +4,6 @@ import { Fragment, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/icons";
-import { ImpactFigures } from "@/components/impact-figures";
 import { alsoBuilt, projects } from "@/lib/content/projects";
 import { cn } from "@/lib/utils";
 
@@ -101,7 +100,6 @@ export function Work() {
                   />
                 </div>
                 <p className="text-lg lg:font-display lg:text-2xl lg:leading-[1.4]">{project.summary}</p>
-                {project.impact ? <ImpactFigures impact={project.impact} /> : null}
                 <dl className="hidden gap-10 lg:flex">
                   <div className="flex-1">
                     <dt className="text-[15px] text-muted">For</dt>

@@ -1,4 +1,3 @@
-export type Impact = { figure: string; label: string };
 export type Titled = { title: string; detail: string };
 export type Screenshot = { src: string; alt: string; caption: string };
 
@@ -15,8 +14,6 @@ export type Project = {
   status: "Live" | "In development";
   builtWith: string[];
   url?: string;
-  /** Only for live systems. Products in development have nothing to measure yet. */
-  impact?: Impact[];
   screenshot: Omit<Screenshot, "caption">;
   moreScreenshots?: Screenshot[];
   problem: { lead: string; detail: string };
@@ -35,11 +32,6 @@ export const projects: Project[] = [
     client: "Salaries and Remuneration Commission",
     status: "Live",
     builtWith: ["Next.js", "PostgreSQL", "Prisma", "Docker"],
-    impact: [
-      { figure: "200+", label: "legal officers" },
-      { figure: "5,000+", label: "cases managed" },
-      { figure: "70%", label: "less processing time" },
-    ],
     screenshot: {
       src: "/src-legal.png",
       alt: "SRC Kenya Legal and Contract Management System landing page, with Access System and Create Account buttons over a photo of the scales of justice.",
@@ -84,10 +76,6 @@ export const projects: Project[] = [
     client: "TotalEnergies Kenya",
     status: "Live",
     builtWith: ["Next.js", "PostgreSQL", "Prisma", "Docker"],
-    impact: [
-      { figure: "KES 500M+", label: "in contracts managed" },
-      { figure: "45%", label: "less manual workload" },
-    ],
     screenshot: {
       src: "/total-clm.png",
       alt: "TotalEnergies Contract Management landing page, with Request Access and Employee Sign In buttons beside a contract illustration.",
@@ -313,7 +301,6 @@ export const projects: Project[] = [
     client: "ICT Authority, Kenya",
     status: "Live",
     builtWith: ["Next.js", "PostgreSQL", "Prisma", "Docker"],
-    impact: [{ figure: "55%", label: "faster document retrieval" }],
     screenshot: {
       src: "/icta-edrms.png",
       alt: "ICT Authority EDRMS sign-in screen with email, password and biometric login options.",

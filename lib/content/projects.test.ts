@@ -10,10 +10,6 @@ describe("projects", () => {
     for (const slug of slugs) expect(slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
   });
 
-  it("shows impact for every live project and none in development", () => {
-    for (const p of projects) expect(Boolean(p.impact?.length), p.slug).toBe(p.status === "Live");
-  });
-
   it("points at screenshots that exist", () => {
     for (const p of projects)
       for (const shot of [p.screenshot, ...(p.moreScreenshots ?? [])])

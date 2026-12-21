@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/icons";
-import { ImpactFigures } from "@/components/impact-figures";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { getNextProject, getProject, projects } from "@/lib/content/projects";
 import { site } from "@/lib/site";
@@ -98,12 +97,6 @@ export default async function CaseStudyPage({ params }: Props) {
         <div className="max-w-[800px]">
           <p className="font-display text-[24px] leading-[1.35] lg:text-[32px]">{project.problem.lead}</p>
           <p className="mt-5 text-[17px] leading-relaxed text-muted lg:mt-6 lg:text-[19px]">{project.problem.detail}</p>
-          {project.impact ? (
-            <div className="mt-10 border-t border-line pt-8">
-              <h3 className="mb-5 font-sans text-muted">Since it went live</h3>
-              <ImpactFigures impact={project.impact} />
-            </div>
-          ) : null}
         </div>
       </section>
 
