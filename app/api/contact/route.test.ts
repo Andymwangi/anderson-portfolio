@@ -1,0 +1,104 @@
+import type { SendMailOptions } from "nodemailer";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+const sent: string[] = [];
+let failWith: Error | null = null;
+
+// Mail is composed by the real library and captured, so headers are checked as they would be sent.
+vi.mock("nodemailer", async (original) => {
+  const real = (await original<typeof import("nodemailer")>()).default;
+  return {
+    default: {
+      createTransport: () => ({
+        sendMail: async (options: SendMailOptions) => {
+          if (failWith) throw failWith;
+          const info = await real.createTransport({ streamTransport: true, buffer: true }).sendMail(options);
+          sent.push(String(info.message));
+        },
+      }),
+    },
+  };
+});
+
+const valid = { name: "Jane Doe", email: "jane@example.com", message: "We need an offline app for field staff." };
+
+async function post(body: unknown, ip = "1.1.1.1") {
+  const { POST } = await import("./route");
+  const request = new Request("http://localhost/api/contact", {
+    method: "POST",
+    headers: { "x-real-ip": ip },
+    body: typeof body === "string" ? body : JSON.stringify(body),
+  });
+  const response = await POST(request);
+  return { status: response.status, body: await response.json() };
+}
+
+beforeEach(() => {
+  vi.resetModules();
+  sent.length = 0;
+  failWith = null;
+  vi.stubEnv("GMAIL_EMAIL", "owner@example.com");
+  vi.stubEnv("GMAIL_APP_PASSWORD", "secret");
+  vi.spyOn(console, "error").mockImplementation(() => {});
+});
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.restoreAllMocks();
+});
+
+describe("POST /api/contact", () => {
+  it("sends a valid message with the visitor as reply-to", async () => {
+    expect((await post(valid)).status).toBe(200);
+    expect(sent).toHaveLength(1);
+    expect(sent[0]).toContain("Reply-To: Jane Doe <jane@example.com>");
+    expect(sent[0]).toContain("To: owner@example.com");
+    expect(sent[0]).toContain(valid.message);
+  });
+
+  it("names every field that needs fixing", async () => {
+    const { status, body } = await post({ name: " ", email: "nope", message: "short" });
+    expect(status).toBe(400);
+    expect(Object.keys(body.errors).sort()).toEqual(["email", "message", "name"]);
+    expect(sent).toHaveLength(0);
+  });
+
+  it.each([["not json"], ["null"], ["[]"], ["{}"], [""]])("rejects a malformed body: %s", async (body) => {
+    expect((await post(body)).status).toBe(400);
+    expect(sent).toHaveLength(0);
+  });
+
+  it("rejects line breaks in the name, so headers cannot be injected", async () => {
+    expect((await post({ ...valid, name: "Jane\r\nBcc: other@example.com" })).status).toBe(400);
+    expect(sent).toHaveLength(0);
+  });
+
+  it("accepts a message at the limit and rejects one past it", async () => {
+    expect((await post({ ...valid, message: "a".repeat(5000) })).status).toBe(200);
+    expect((await post({ ...valid, message: "a".repeat(5001) })).status).toBe(400);
+    expect((await post({ ...valid, message: "a".repeat(30_000) })).status).toBe(413);
+  });
+
+  it("quietly drops messages from bots that fill in the hidden field", async () => {
+    expect((await post({ ...valid, website: "https://spam.example" })).status).toBe(200);
+    expect(sent).toHaveLength(0);
+  });
+
+  it("limits one connection without affecting another", async () => {
+    for (let i = 0; i < 5; i++) expect((await post(valid)).status).toBe(200);
+    expect((await post(valid)).status).toBe(429);
+    expect((await post(valid, "2.2.2.2")).status).toBe(200);
+  });
+
+  it("does not leak internal errors", async () => {
+    failWith = new Error("535 bad credentials for owner@example.com");
+    const { status, body } = await post(valid);
+    expect(status).toBe(502);
+    expect(JSON.stringify(body)).not.toContain("535");
+  });
+
+  it("answers clearly when mail is not configured", async () => {
+    vi.stubEnv("GMAIL_APP_PASSWORD", "");
+    expect((await post(valid)).status).toBe(503);
+  });
+});
