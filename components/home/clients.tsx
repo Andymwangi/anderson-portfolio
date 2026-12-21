@@ -9,7 +9,9 @@ export function Clients() {
         </h2>
         <ul className="flex flex-col gap-1 font-display text-[19px] lg:flex-row lg:flex-wrap lg:gap-x-8 lg:text-lg xl:contents">
           {clients.map((client) => (
-            <li key={client} className="lg:whitespace-nowrap">{client}</li>
+            <li key={client} className="lg:whitespace-nowrap">
+              {client}
+            </li>
           ))}
         </ul>
       </div>

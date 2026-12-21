@@ -16,7 +16,8 @@ const sections = [
   },
   {
     title: "What your browser keeps",
-    detail: "If you switch between light and dark, that choice is saved in your browser. There are no advertising or analytics cookies.",
+    detail:
+      "If you switch between light and dark, that choice is saved in your browser. There are no advertising or analytics cookies.",
   },
   {
     title: "What the server sees",

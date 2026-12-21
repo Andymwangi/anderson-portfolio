@@ -37,7 +37,11 @@ export function Work() {
           return (
             <Fragment key={project.slug}>
               <h3
-                className={cn("lg:col-start-1", !isOpen && "border-b border-line", isOpen && "lg:border-b-2 lg:border-accent")}
+                className={cn(
+                  "lg:col-start-1",
+                  !isOpen && "border-b border-line",
+                  isOpen && "lg:border-b-2 lg:border-accent",
+                )}
                 style={{ gridRow: index + 1 }}
               >
                 <button
@@ -47,14 +51,14 @@ export function Work() {
                   onClick={() => toggle(project.slug)}
                   className={cn(
                     "group flex w-full items-center justify-between gap-4 py-[18px] text-left lg:py-[22px]",
-                    index === 0 && "pt-0 lg:pt-0"
+                    index === 0 && "pt-0 lg:pt-0",
                   )}
                 >
                   <span className="flex flex-col gap-1">
                     <span
                       className={cn(
                         "font-display text-[26px] leading-tight transition-colors group-hover:text-accent lg:text-[30px]",
-                        isOpen && "text-accent"
+                        isOpen && "text-accent",
                       )}
                     >
                       {project.name}
@@ -65,7 +69,7 @@ export function Work() {
                     <span
                       className={cn(
                         "h-2 w-2 rounded-full border",
-                        project.status === "Live" ? "border-bead-green bg-bead-green" : "border-muted"
+                        project.status === "Live" ? "border-bead-green bg-bead-green" : "border-muted",
                       )}
                     />
                     {project.status}
@@ -82,7 +86,7 @@ export function Work() {
                 id={`panel-${project.slug}`}
                 className={cn(
                   "flex-col gap-[18px] border-b-2 border-accent pb-7 lg:col-start-2 lg:gap-7 lg:border-0 lg:pb-0",
-                  isOpen ? "flex" : isFallback ? "hidden lg:flex" : "hidden"
+                  isOpen ? "flex" : isFallback ? "hidden lg:flex" : "hidden",
                 )}
                 style={{ gridRow: `1 / span ${projects.length + 1}` }}
               >

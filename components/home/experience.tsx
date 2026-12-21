@@ -21,10 +21,7 @@ export function Experience() {
       <div className="shell py-16 lg:py-28">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
           <div className="max-w-[760px]">
-            <h2
-              id="experience-heading"
-              className="text-[44px] leading-[1.08] tracking-[-0.02em] lg:text-[60px]"
-            >
+            <h2 id="experience-heading" className="text-[44px] leading-[1.08] tracking-[-0.02em] lg:text-[60px]">
               A bead for every month
             </h2>
             <p className="mt-5 text-[17px] text-muted lg:text-[19px]">
@@ -42,7 +39,11 @@ export function Experience() {
         </div>
 
         <div className="mt-8 lg:mt-16">
-          <div aria-hidden className="grid text-[15px] text-muted lg:ml-[420px] lg:text-base" style={columns(years.length)}>
+          <div
+            aria-hidden
+            className="grid text-[15px] text-muted lg:ml-[420px] lg:text-base"
+            style={columns(years.length)}
+          >
             {years.map((year) => (
               <span key={year}>{year}</span>
             ))}
@@ -71,7 +72,7 @@ export function Experience() {
                       key={index}
                       className={cn(
                         "h-4 rounded-[2px] lg:h-6 lg:rounded-[5px]",
-                        lit ? `bead-lit ${KINDS[role.kind].bead}` : "bg-bead-off"
+                        lit ? `bead-lit ${KINDS[role.kind].bead}` : "bg-bead-off",
                       )}
                       style={lit ? ({ "--bead": index } as CSSProperties) : undefined}
                     />

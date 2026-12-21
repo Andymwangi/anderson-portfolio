@@ -51,21 +51,46 @@ export function ContactForm() {
         <label htmlFor="name" className="mb-2 block font-medium">
           Name
         </label>
-        <input id="name" name="name" autoComplete="name" required maxLength={100} className={`h-[52px] ${INPUT}`} {...invalid("name")} />
+        <input
+          id="name"
+          name="name"
+          autoComplete="name"
+          required
+          maxLength={100}
+          className={`h-[52px] ${INPUT}`}
+          {...invalid("name")}
+        />
         {errorText("name")}
       </div>
       <div>
         <label htmlFor="email" className="mb-2 block font-medium">
           Email
         </label>
-        <input id="email" name="email" type="email" autoComplete="email" required maxLength={254} className={`h-[52px] ${INPUT}`} {...invalid("email")} />
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          required
+          maxLength={254}
+          className={`h-[52px] ${INPUT}`}
+          {...invalid("email")}
+        />
         {errorText("email")}
       </div>
       <div>
         <label htmlFor="message" className="mb-2 block font-medium">
           What are you working on?
         </label>
-        <textarea id="message" name="message" required minLength={10} maxLength={5000} className={`block h-[132px] resize-y py-3 ${INPUT}`} {...invalid("message")} />
+        <textarea
+          id="message"
+          name="message"
+          required
+          minLength={10}
+          maxLength={5000}
+          className={`block h-[132px] resize-y py-3 ${INPUT}`}
+          {...invalid("message")}
+        />
         {errorText("message")}
       </div>
       <div className="absolute -left-[9999px]" aria-hidden>

@@ -61,8 +61,7 @@ export const background = [
   },
   {
     title: "Certificates",
-    detail:
-      "Cisco Junior Cybersecurity and Endpoint Security. IBM Data Engineering and Python for Data Science.",
+    detail: "Cisco Junior Cybersecurity and Endpoint Security. IBM Data Engineering and Python for Data Science.",
   },
   {
     title: "Daily tools",

@@ -4,7 +4,15 @@ type Window = { count: number; resetsAt: number };
  * Fixed-window limiter held in memory. Each server instance counts on its own,
  * so this slows a spammer down without guaranteeing an exact global limit.
  */
-export function createRateLimiter({ limit, windowMs, maxKeys = 5000 }: { limit: number; windowMs: number; maxKeys?: number }) {
+export function createRateLimiter({
+  limit,
+  windowMs,
+  maxKeys = 5000,
+}: {
+  limit: number;
+  windowMs: number;
+  maxKeys?: number;
+}) {
   const windows = new Map<string, Window>();
 
   return function allow(key: string, now = Date.now()): boolean {
