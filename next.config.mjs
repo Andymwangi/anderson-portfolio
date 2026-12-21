@@ -5,10 +5,6 @@ const nextConfig = {
       { source: "/skills", destination: "/about#tech-stack", permanent: true },
     ];
   },
-  // Ignore TypeScript and ESLint errors during build
-  typescript: {
-    ignoreBuildErrors: true,
-  },
   images: {
     // 85 is used for project screenshots, where small interface text goes soft at 75.
     qualities: [75, 85],
