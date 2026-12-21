@@ -5,7 +5,7 @@ import { Icon } from "@/components/icons";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { homeLinks, site } from "@/lib/site";
 
-const COLUMN = "px-6 lg:pl-[max(5rem,calc((100vw-90rem)/2+5rem))] lg:pr-16";
+const COLUMN = "px-6 lg:pl-[max(5rem,calc((100vw-90rem)/2+5rem))] lg:pr-8 xl:pr-16";
 
 export function Hero() {
   return (
