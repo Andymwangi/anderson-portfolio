@@ -21,13 +21,14 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function RootLayout({ children, modal }: { children: ReactNode; modal: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth" className={familjen.variable}>
       <body>
         <ThemeProvider attribute="class" defaultTheme="system" storageKey="theme">
           <SignalProvider>
             {children}
+            {modal}
             <BottomBlur />
           </SignalProvider>
         </ThemeProvider>

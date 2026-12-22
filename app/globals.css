@@ -43,6 +43,11 @@
     scroll-padding: 46px 0 88px;
   }
 
+  html:has(dialog[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+
   body {
     @apply bg-sheet font-sans text-[15px] leading-[1.45] text-ink antialiased md:bg-page;
   }
