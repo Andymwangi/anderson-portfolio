@@ -1,6 +1,6 @@
 import type { Activity } from "@/lib/api/github";
 
-export type Day = Activity["contributions"][number];
+type Day = Activity["contributions"][number];
 
 /** Splits days into Sunday-first weeks. The first week starts with nulls if it is not a full one. */
 export function toWeeks(days: Day[]): (Day | null)[][] {

@@ -1,5 +1,6 @@
 export const site = {
   name: "Anderson Mwangi",
+  url: "https://anderson-mwangi-andymwangis-projects.vercel.app",
   role: "Full-stack, mobile, security, cloud",
   email: "mitamboandy@gmail.com",
   github: "https://github.com/Andymwangi",

@@ -1,5 +1,5 @@
 /** Display-only; update periodically for client-facing estimates. */
-export const USD_TO_KES = 130;
+const USD_TO_KES = 130;
 
 function formatKes(kes: number): string {
   if (kes >= 1_000_000) {
@@ -17,7 +17,7 @@ function formatUsdApprox(kes: number): string {
 }
 
 /** Engagement bands in Kenyan Shillings, with an indicative USD equivalent. */
-export const PRICE_BANDS = [
+const PRICE_BANDS = [
   { value: "50k_100k", min: 50_000, max: 100_000 },
   { value: "100k_500k", min: 100_000, max: 500_000 },
   { value: "500k_1m", min: 500_000, max: 1_000_000 },

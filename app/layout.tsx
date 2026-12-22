@@ -4,14 +4,18 @@ import { ThemeProvider } from "next-themes";
 import type { ReactNode } from "react";
 import { BottomBlur } from "@/components/bottom-blur";
 import { SignalProvider } from "@/components/signal";
+import { site } from "@/lib/site";
 import "./globals.css";
 
 const familjen = Familjen_Grotesk({ subsets: ["latin"], variable: "--font-familjen" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: { default: "Anderson Mwangi, full-stack developer in Nairobi", template: "%s | Anderson Mwangi" },
   description:
     "Full-stack developer in Nairobi building offline-first mobile apps, hardened backend APIs and cloud infrastructure.",
+  openGraph: { type: "website", siteName: site.name, locale: "en_KE" },
+  twitter: { card: "summary_large_image", creator: "@andymwangii" },
 };
 
 export const viewport: Viewport = {

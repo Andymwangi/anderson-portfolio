@@ -2,34 +2,34 @@
 
 Personal site for [Anderson Mwangi](https://github.com/Andymwangi), a full-stack developer focused on cybersecurity, cloud engineering, and enterprise systems. Based in Nairobi, Kenya.
 
-Live routes cover selected work, background, experience, certifications, and a contact form that emails enquiries directly.
+One page holds the work, experience, services, stack, education, about and contact sections. Each project opens in a window and also has its own address.
 
 ## Stack
 
 - [Next.js](https://nextjs.org/) 16 (App Router) and React 19
-- TypeScript
-- Tailwind CSS with shadcn-style primitives (Radix Select, CVA)
-- Framer Motion
+- TypeScript, with Zod for validation
+- Tailwind CSS
 - Nodemailer for contact mail
-- next-themes for light / dark
+- next-themes for light and dark
+- Vitest
 
 ## Pages
 
 | Path | Purpose |
 | --- | --- |
-| `/` | Home — intro, selected work, tech marquee |
-| `/projects` | Full project list |
-| `/about` | Background, skills, GitHub contributions |
-| `/experience` | Roles and timeline |
-| `/certifications` | Credentials |
-| `/contact` | Enquiry form (service, budget, timeline) |
+| `/` | Home, with every section |
+| `/work/[slug]` | One page per project |
 | `/privacy`, `/terms`, `/cookies` | Legal |
+| `POST /api/contact` | Checks an enquiry and sends it over SMTP |
 
-API routes:
+The older pages (`/about`, `/projects` and so on) redirect to the matching section.
 
-- `POST /api/contact` — sends the enquiry over SMTP
-- `GET /api/github-contributions` — last-year contribution graph
-- `GET /api/visitors` — footer visitor count
+## Editing content
+
+- Projects: `lib/content/projects.ts`
+- Roles, services, certificates and skills: `lib/content/profile.ts`
+- Rates and form choices: `lib/contact-form.ts`
+- Name, links and CV: `lib/site.ts`
 
 ## Getting started
 
@@ -53,6 +53,8 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run build` | Production build |
 | `npm start` | Serve the production build |
 | `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript |
+| `npm test` | Unit tests |
 
 ## Environment
 
@@ -63,10 +65,8 @@ Create `.env.local` (gitignored). Contact mail will fail until Gmail credentials
 GMAIL_EMAIL=
 GMAIL_APP_PASSWORD=
 
-# Optional — defaults exist in code
+# Optional, defaults to Andymwangi
 GITHUB_CONTRIBUTIONS_USER=Andymwangi
-COUNTAPI_NAMESPACE=andymwangi-portfolio
-COUNTAPI_KEY=site-visitors
 ```
 
 Use a [Gmail app password](https://support.google.com/accounts/answer/185833), not the account password.
@@ -74,13 +74,14 @@ Use a [Gmail app password](https://support.google.com/accounts/answer/185833), n
 ## Project layout
 
 ```
-app/            Routes, layout, global styles, API handlers
-components/     Chrome, page sections, ui primitives
-lib/            Site copy, project data, helpers
-public/         Images, resume PDF, static assets
+app/            Routes, layout, global styles, contact API
+components/     Shared parts, home sections, project window and page
+lib/            Content, validation, API clients
+public/         Images and CV
+design/         Approved pen.dev design and its images
 ```
 
-Design tokens live in `app/globals.css` (canvas, ink, brick accent). Type uses Cormorant Garamond, Instrument Sans, and DM Mono via `next/font`.
+Colours live in `app/globals.css`. Type is Familjen Grotesk through `next/font`.
 
 ## Licence
 
