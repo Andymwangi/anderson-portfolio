@@ -1,28 +1,25 @@
 import type { Metadata } from "next";
-import { LegalPageShell } from "@/components/legal-page-shell";
-import { SITE_METADATA } from "@/lib/constants";
+import Link from "next/link";
+import { LegalPage } from "@/components/legal-page";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Privacy policy — Anderson Mwangi",
+  title: "Privacy policy",
   description:
     "How this portfolio website handles information when you browse, use the contact form, and interact with linked services.",
 };
 
-const lastUpdated = "25 March 2026";
-
 export default function PrivacyPolicyPage() {
   return (
-    <LegalPageShell
-      sectionLabel="Privacy"
-      titleLine="Privacy"
-      titleAccent="policy"
+    <LegalPage
+      title="Privacy policy"
       intro="Plain-language summary of what this portfolio site collects, why, and how you can reach out about your information."
-      lastUpdated={lastUpdated}
+      updated="22 December 2026"
     >
       <h2>Who this applies to</h2>
       <p>
         This policy describes the personal portfolio website of <strong>Anderson Mwangi</strong> (the &quot;site&quot;),
-        operated from <strong>{SITE_METADATA.location}</strong>. It is meant for visitors reviewing work samples, reading
+        operated from <strong>Nairobi, Kenya</strong>. It is meant for visitors reviewing work samples, reading
         about experience and certifications, and optionally sending a message through the contact form. There are no user
         accounts, logins, or in-browser applications beyond what you see on these pages.
       </p>
@@ -32,6 +29,10 @@ export default function PrivacyPolicyPage() {
         If you use the contact form, you may provide your name, email address, and details about
         your enquiry (service interest, budget range, timeline, and a message). This information is sent to the site
         owner by email so they can respond to you. It is not used for marketing lists, sold, or shared for advertising.
+      </p>
+      <p>
+        If you press send without a connection, the message is kept in your browser on this device. It is sent when the
+        connection returns and removed from the device once it goes through.
       </p>
       <p>
         Do not submit confidential, regulated, or highly sensitive personal data through the form unless you have agreed
@@ -50,7 +51,7 @@ export default function PrivacyPolicyPage() {
       <p>
         Like most websites, hosting infrastructure may automatically log basic technical data (such as IP address,
         browser type, and request time) for security and reliability. This site does not use first-party analytics or
-        advertising trackers. See the <a href="/cookies">cookies</a> page for how theme preferences are stored.
+        advertising trackers. See the <Link href="/cookies">cookies</Link> page for what is stored on your device.
       </p>
 
       <h2>External links</h2>
@@ -63,14 +64,14 @@ export default function PrivacyPolicyPage() {
       <ul>
         <li>You can browse without using the contact form.</li>
         <li>You may request access to, correction of, or deletion of enquiry data tied to your email by writing to the address below, where applicable law allows.</li>
-        <li>You can clear site-related storage from your browser; see the cookies page for the theme preference and visitor counter session entry.</li>
+        <li>You can clear anything this site stored from your browser settings. The cookies page lists what that is.</li>
       </ul>
 
       <h2>Contact</h2>
       <p>
         Questions about this policy or your data:{" "}
-        <a href={`mailto:${SITE_METADATA.email}`}>{SITE_METADATA.email}</a>.
+        <a href={`mailto:${site.email}`}>{site.email}</a>.
       </p>
-    </LegalPageShell>
+    </LegalPage>
   );
 }

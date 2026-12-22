@@ -1,34 +1,25 @@
-export type ContactEnquiry = {
-  name: string;
-  email: string;
-  service: string;
-  budget: string;
-  timeline: string;
-  message: string;
-};
+import type { ContactDraft, ContactErrors } from "@/lib/contact";
 
-export type ContactResult = { ok: true } | { ok: false; message: string };
+/** `offline` means the browser had no connection, so the enquiry can be kept and sent later. */
+export type ContactResult =
+  | { ok: true }
+  | { ok: false; offline: boolean; message: string; errors?: ContactErrors };
 
-/** Sends an enquiry to the contact API route. Never throws; failures are returned as a result. */
-export async function sendContactEnquiry(payload: ContactEnquiry): Promise<ContactResult> {
+const FALLBACK = "Your message was not sent. Please try again, or email me directly.";
+
+/** Sends an enquiry to the contact API. Never throws; failures come back as a result. */
+export async function sendContactEnquiry(payload: ContactDraft): Promise<ContactResult> {
+  let response: Response;
   try {
-    const response = await fetch("/api/contact", {
+    response = await fetch("/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
-
-    if (response.ok) return { ok: true };
-
-    let message = "Could not send your message.";
-    try {
-      const data = (await response.json()) as { message?: string };
-      if (data?.message) message = data.message;
-    } catch {
-      /* non-JSON error body */
-    }
-    return { ok: false, message };
   } catch {
-    return { ok: false, message: "Network error. Please try again or email directly." };
+    return { ok: false, offline: !navigator.onLine, message: FALLBACK };
   }
+  if (response.ok) return { ok: true };
+  const body: { message?: string; errors?: ContactErrors } = await response.json().catch(() => ({}));
+  return { ok: false, offline: false, message: body.message ?? FALLBACK, errors: body.errors };
 }

@@ -1,23 +1,19 @@
 import type { Metadata } from "next";
-import { LegalPageShell } from "@/components/legal-page-shell";
-import { SITE_METADATA } from "@/lib/constants";
+import { LegalPage } from "@/components/legal-page";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Terms of use — Anderson Mwangi",
+  title: "Terms of use",
   description:
     "Terms for using this personal portfolio website: acceptable use, intellectual property, disclaimers, and limitations.",
 };
 
-const lastUpdated = "25 March 2026";
-
 export default function TermsOfUsePage() {
   return (
-    <LegalPageShell
-      sectionLabel="Terms"
-      titleLine="Terms of"
-      titleAccent="use"
+    <LegalPage
+      title="Terms of use"
       intro="Rules and expectations for visiting this portfolio, using its content, and using the contact form. This is a personal site, not a commercial platform."
-      lastUpdated={lastUpdated}
+      updated="22 December 2026"
     >
       <h2>Agreement</h2>
       <p>
@@ -83,8 +79,8 @@ export default function TermsOfUsePage() {
       <h2>Contact</h2>
       <p>
         For questions about these terms:{" "}
-        <a href={`mailto:${SITE_METADATA.email}`}>{SITE_METADATA.email}</a>.
+        <a href={`mailto:${site.email}`}>{site.email}</a>.
       </p>
-    </LegalPageShell>
+    </LegalPage>
   );
 }

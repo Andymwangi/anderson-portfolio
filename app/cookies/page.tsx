@@ -1,42 +1,33 @@
 import type { Metadata } from "next";
-import { LegalPageShell } from "@/components/legal-page-shell";
-import { SITE_METADATA } from "@/lib/constants";
+import Link from "next/link";
+import { LegalPage } from "@/components/legal-page";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Cookie & storage notice — Anderson Mwangi",
+  title: "Cookies and storage",
   description:
-    "How this portfolio site uses browser storage and cookies: theme preference, visitor counter session entry; no analytics or advertising cookies.",
+    "How this portfolio site uses browser storage and cookies: theme preference and messages waiting to send; no analytics or advertising cookies.",
 };
-
-const lastUpdated = "25 March 2026";
 
 export default function CookiesPage() {
   return (
-    <LegalPageShell
-      sectionLabel="Cookies"
-      titleLine="Cookie &"
-      titleAccent="storage"
+    <LegalPage
+      title="Cookies and storage"
       intro="This portfolio keeps things minimal: there are no analytics or ad cookies. Here is what your browser may store when you use the site."
-      lastUpdated={lastUpdated}
+      updated="22 December 2026"
     >
       <h2>Summary</h2>
       <p>
         This website is a static portfolio with a contact form. It does not load third-party advertising or analytics
-        scripts that set tracking cookies. Your browser may store your theme choice and, for the current session only, the
-        visitor number shown in the footer — both locally on your device as described below.
+        scripts that set tracking cookies. Your browser may store your theme choice, and a contact message that is waiting
+        for a connection. Both stay on your device as described below.
       </p>
 
-      <h2>Visitor counter (session storage)</h2>
+      <h2>Saved message (local storage)</h2>
       <p>
-        If the footer shows &quot;You are visitor #…&quot;, your browser stores that number in{" "}
-        <strong>sessionStorage</strong> (under a key such as <code>anderson-portfolio-visitor-count</code>) so that
-        moving between pages on this site in the same tab or session does not send another increment request every time.
-        Session storage is cleared when you close the tab or browser session (behaviour varies slightly by browser).
-      </p>
-      <p>
-        The increment itself is handled by this site&apos;s server, which may use a third-party counting service to hold
-        the running total. That is not a marketing cookie on your device; it is an aggregate count. See the{" "}
-        <a href="/privacy">privacy policy</a> for what that means in practice.
+        If you send the contact form without a connection, your message is kept in <strong>localStorage</strong> under the
+        key <code>saved-enquiry</code>. It is sent when the connection returns, then removed. Clearing this site&apos;s data
+        deletes it before it is sent.
       </p>
 
       <h2>Theme preference (local storage)</h2>
@@ -61,7 +52,7 @@ export default function CookiesPage() {
       <h2>Contact form</h2>
       <p>
         Submitting the contact form does not rely on advertising cookies. Your message is processed as described in the{" "}
-        <a href="/privacy">privacy policy</a>.
+        <Link href="/privacy">privacy policy</Link>.
       </p>
 
       <h2>External sites</h2>
@@ -73,8 +64,8 @@ export default function CookiesPage() {
       <h2>Contact</h2>
       <p>
         Questions about this notice:{" "}
-        <a href={`mailto:${SITE_METADATA.email}`}>{SITE_METADATA.email}</a>.
+        <a href={`mailto:${site.email}`}>{site.email}</a>.
       </p>
-    </LegalPageShell>
+    </LegalPage>
   );
 }

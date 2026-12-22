@@ -20,8 +20,6 @@ const eslintConfig = [
       "coverage/**",
       "next-env.d.ts",
       "*.config.js",
-      "replace-font.js",
-      "update-heading-fonts.js",
     ],
   },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
