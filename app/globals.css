@@ -46,10 +46,12 @@
   html:has(dialog[open]) {
     overflow: hidden;
     scrollbar-gutter: stable;
+    /* Dims the space kept for the scrollbar, which the backdrop does not cover. */
+    background: color-mix(in srgb, #1d1511 70%, var(--page));
   }
 
   body {
-    @apply bg-sheet font-sans text-[15px] leading-[1.45] text-ink antialiased md:bg-page;
+    @apply min-h-screen bg-sheet font-sans text-[15px] leading-[1.45] text-ink antialiased md:bg-page;
   }
 
   h2 {

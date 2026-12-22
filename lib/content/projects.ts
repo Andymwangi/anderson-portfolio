@@ -133,7 +133,7 @@ export const projects: Project[] = [
     client: "Vortex Digital Labs",
     category: "SaaS Platform",
     shots: [
-      { image: wakili3601, alt: "Wakili360 home page reading 'Run your entire practice from one calm, well-ordered set of chambers', beside a matter file where the AI layer flags a date mismatch and cites the two source documents it read.", caption: "Hero: the practice suite for Kenyan law" },
+      { image: wakili3601, alt: "Wakili360 home page reading 'Run your entire practice from one calm, well-ordered set of chambers', beside a matter file where the AI layer flags a date mismatch and cites the two source documents it read.", caption: "Home page: the practice suite for Kenyan law" },
       { image: wakili3602, alt: "Court diary section titled 'Never miss a court date', showing a week view with a Court of Appeal ruling and the nearest statutory limitation at 214 days.", caption: "Court diary: statutory limitation tracking" },
       { image: wakili3603, alt: "Matters and litigation feature page listing open matters by court, tagged Limitation of Actions Act (Cap 22), ARO fee scale and Advocates Act.", caption: "Matters & litigation: intake to judgment" },
     ],
@@ -200,7 +200,7 @@ export const projects: Project[] = [
     client: "Vortex Digital Labs",
     category: "AI & ML Platform",
     shots: [
-      { image: farmcred1, alt: "FarmCred home page over a wheat field at golden hour, reading 'Credit that starts with the farm, not the paperwork.'", caption: "Hero: credit from the farm, not the paperwork" },
+      { image: farmcred1, alt: "FarmCred home page over a wheat field at golden hour, reading 'Credit that starts with the farm, not the paperwork.'", caption: "Home page: credit from the farm, not the paperwork" },
       { image: farmcred2, alt: "Section titled 'What a FarmCred score is made of', listing the four evidence types: farm and crop records, sensor readings, field imagery and yield and risk models.", caption: "Scoring: the four kinds of evidence" },
       { image: farmcred3, alt: "Features page reading 'Everything a season leaves behind, kept', describing how records, sensors and imagery feed a score and the score feeds a lending workflow.", caption: "Features: four connected tools" },
     ],
@@ -265,7 +265,7 @@ export const projects: Project[] = [
     client: "Vortex Digital Labs",
     category: "AI & ML Platform",
     shots: [
-      { image: utulivu1, alt: "Utulivu home page reading 'You deserve to feel better. Peace begins here.', with Crisis Support pinned in the navigation and the promise of compassionate, personalised mental health support.", caption: "Hero: peace begins here" },
+      { image: utulivu1, alt: "Utulivu home page reading 'You deserve to feel better. Peace begins here.', with Crisis Support pinned in the navigation and the promise of compassionate, personalised mental health support.", caption: "Home page: peace begins here" },
       { image: utulivu2, alt: "Features overview titled 'Everything You Need for Mental Wellness', spanning AI, therapy, community and growth, with 24/7 AI availability, six or more integrated tools and everything encrypted by default.", caption: "Features: AI, therapy, community, growth" },
       { image: utulivu3, alt: "AI companion section explaining an evidence-based assistant that is always available and never judgmental, adapts to the user's needs, and is grounded in CBT and mindfulness.", caption: "AI companion: grounded in CBT" },
     ],
@@ -330,7 +330,7 @@ export const projects: Project[] = [
     client: "Vortex Digital Labs",
     category: "Full Stack App",
     shots: [
-      { image: jitumeOmoka1, alt: "Jitume Omoka home page reading 'Film your dream. Win cash to learn the skill for it', with the three-step Record, Submit and Win cards and a KES 113,500 prize pool paid via M-PESA.", caption: "Hero: record, submit, win" },
+      { image: jitumeOmoka1, alt: "Jitume Omoka home page reading 'Film your dream. Win cash to learn the skill for it', with the three-step Record, Submit and Win cards and a KES 113,500 prize pool paid via M-PESA.", caption: "Home page: record, submit, win" },
       { image: jitumeOmoka2, alt: "Section titled 'Your story deserves a national stage', reaching young Kenyans from Nairobi to Kisumu and Mombasa to Eldoret.", caption: "Built for Kenya: Nairobi to Eldoret" },
       { image: jitumeOmoka3, alt: "Strong answer examples across agribusiness, tech and e-commerce, creative and fashion, and trade and services, each naming a dream and the one skill needed to reach it.", caption: "What wins: specific beats generic" },
     ],

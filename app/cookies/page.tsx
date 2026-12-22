@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LegalPage } from "@/components/legal-page";
 import { site } from "@/lib/site";
 
@@ -51,7 +52,7 @@ export default function CookiesPage() {
       <h2>Contact form</h2>
       <p>
         Submitting the contact form does not rely on advertising cookies. Your message is processed as described in the{" "}
-        <a href="/privacy">privacy policy</a>.
+        <Link href="/privacy">privacy policy</Link>.
       </p>
 
       <h2>External sites</h2>

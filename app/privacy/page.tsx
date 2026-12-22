@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LegalPage } from "@/components/legal-page";
 import { site } from "@/lib/site";
 
@@ -50,7 +51,7 @@ export default function PrivacyPolicyPage() {
       <p>
         Like most websites, hosting infrastructure may automatically log basic technical data (such as IP address,
         browser type, and request time) for security and reliability. This site does not use first-party analytics or
-        advertising trackers. See the <a href="/cookies">cookies</a> page for what is stored on your device.
+        advertising trackers. See the <Link href="/cookies">cookies</Link> page for what is stored on your device.
       </p>
 
       <h2>External links</h2>

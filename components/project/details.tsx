@@ -13,6 +13,21 @@ export function ProjectDetails({ project, inWindow }: { project: Project; inWind
   const [first, second, third] = project.shots;
   const next = nextProject(project.slug);
   const Main = inWindow ? "div" : "main";
+  const nextStyle =
+    "group flex items-center gap-4 border-t border-line px-[18px] py-[18px] -outline-offset-2 md:px-7";
+  const nextLink = (
+    <>
+      <span className="aspect-[2.32] w-[110px] shrink-0 overflow-hidden rounded-md md:w-[150px]">
+        <Screenshot shot={{ ...next.shots[0], alt: "" }} sizes="150px" />
+      </span>
+      <span className="flex-1">
+        <span className="block text-[13px] text-muted">Next project</span>
+        <span className="block text-base font-semibold group-hover:text-accent">{next.name}</span>
+        <span className="hidden text-sm text-muted md:block">{next.tagline}</span>
+      </span>
+      <Icon name="next" size={20} />
+    </>
+  );
 
   return (
     <>
@@ -56,20 +71,17 @@ export function ProjectDetails({ project, inWindow }: { project: Project; inWind
           </section>
         </div>
       </Main>
-      <Link
-        href={`/work/${next.slug}`}
-        className="group flex items-center gap-4 border-t border-line px-[18px] py-[18px] -outline-offset-2 md:px-7"
-      >
-        <span className="aspect-[2.32] w-[110px] shrink-0 overflow-hidden rounded-md md:w-[150px]">
-          <Screenshot shot={{ ...next.shots[0], alt: "" }} sizes="150px" />
-        </span>
-        <span className="flex-1">
-          <span className="block text-[13px] text-muted">Next project</span>
-          <span className="block text-base font-semibold group-hover:text-accent">{next.name}</span>
-          <span className="hidden text-sm text-muted md:block">{next.tagline}</span>
-        </span>
-        <Icon name="next" size={20} />
-      </Link>
+      {inWindow ? (
+        // Replaces this project in history, so closing always returns to the page behind.
+        <Link href={`/work/${next.slug}`} replace scroll={false} className={nextStyle}>
+          {nextLink}
+        </Link>
+      ) : (
+        // A plain link, because an in-app one would open a window over this page.
+        <a href={`/work/${next.slug}`} className={nextStyle}>
+          {nextLink}
+        </a>
+      )}
       <Footer />
     </>
   );
