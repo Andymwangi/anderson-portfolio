@@ -5,7 +5,7 @@ export const site = {
   email: "mitamboandy@gmail.com",
   github: "https://github.com/Andymwangi",
   githubUser: "Andymwangi",
-  cv: encodeURI("/Anderson Mwangi Junior Full stack  Resume (1).pdf"),
+  cv: "/Anderson-Mwangi-Resume.pdf",
 };
 
 export const profiles = [
