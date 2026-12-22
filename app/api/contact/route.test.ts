@@ -1,5 +1,6 @@
 import type { SendMailOptions } from "nodemailer";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { BUDGET_OPTIONS } from "@/lib/contact-form";
 
 const sent: string[] = [];
 let failWith: Error | null = null;
@@ -40,6 +41,12 @@ async function post(body: unknown, ip = "1.1.1.1") {
   return { status: response.status, body: await response.json() };
 }
 
+const decodeQuotedPrintable = (text: string) =>
+  Buffer.from(
+    text.replace(/=\r\n/g, "").replace(/=([0-9A-F]{2})/g, (_, hex) => String.fromCharCode(parseInt(hex, 16))),
+    "latin1",
+  ).toString("utf8");
+
 beforeEach(() => {
   vi.resetModules();
   sent.length = 0;
@@ -63,6 +70,13 @@ describe("POST /api/contact", () => {
     expect(sent[0]).toContain("Subject: Cloud & DevOps: enquiry from Jane Doe");
     expect(sent[0]).toContain("When to talk: Within 30 days");
     expect(sent[0]).toContain(valid.message);
+  });
+
+  it.each(BUDGET_OPTIONS)("accepts the budget $value and shows its label in the email", async ({ value, label }) => {
+    expect((await post({ ...valid, budget: value })).status).toBe(200);
+    const encoded = sent[0].split("\r\n\r\n").slice(1).join("");
+    const body = /base64/i.test(sent[0]) ? Buffer.from(encoded, "base64").toString() : decodeQuotedPrintable(encoded);
+    expect(body).toContain(`Budget: ${label}`);
   });
 
   it("names every field that needs fixing", async () => {
