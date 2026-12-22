@@ -15,7 +15,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { SITE_METADATA, SOCIAL_LINKS } from "@/lib/constants";
-import { sendContactEnquiry, type ContactEnquiry } from "@/lib/api/contact";
+import { sendContactEnquiry } from "@/lib/api/contact";
+import type { ContactDraft } from "@/lib/contact";
 import {
   BUDGET_OPTIONS,
   ENGAGEMENT_RATES,
@@ -24,7 +25,7 @@ import {
   USD_TO_KES,
 } from "@/lib/contact-form";
 
-const EMPTY: ContactEnquiry = {
+const EMPTY: ContactDraft = {
   name: "",
   email: "",
   service: "",
@@ -57,7 +58,7 @@ function Field({
 }
 
 export default function ContactPage() {
-  const [form, setForm] = useState<ContactEnquiry>(EMPTY);
+  const [form, setForm] = useState<ContactDraft>(EMPTY);
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
 
@@ -66,7 +67,7 @@ export default function ContactPage() {
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const setField = (name: keyof ContactEnquiry) => (value: string) => {
+  const setField = (name: keyof ContactDraft) => (value: string) => {
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
