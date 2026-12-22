@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { Icon } from "@/components/icons";
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useSignal } from "@/components/signal";
-import { sendContactEnquiry, type ContactResult } from "@/lib/api/contact";
+import { Select } from "@/components/ui/select";
+import { sendContactEnquiry } from "@/lib/api/contact";
 import { CONTACT_FIELDS, type ContactDraft, type ContactErrors, type ContactField } from "@/lib/contact";
 import { BUDGET_OPTIONS, SERVICE_OPTIONS, TIMELINE_OPTIONS } from "@/lib/contact-form";
 import { clearSavedEnquiry, readSavedEnquiry, saveEnquiry, sendSavedEnquiry } from "@/lib/saved-enquiry";
@@ -13,6 +13,9 @@ const NOTE = "I reply within a day.";
 const SENT = "Sent. I reply within a day.";
 const RESUMING = "Signal’s back. Sending your saved message.";
 const SAVED = "Saved here. It sends when the signal returns.";
+
+/** The browser checks the typed fields. The dropdowns need their own check. */
+const CHOICES = { service: "Choose a service.", budget: "Choose a budget.", timeline: "Choose when to talk." };
 
 const toOptions = (list: readonly string[]) => list.map((label) => ({ value: label, label }));
 
@@ -40,12 +43,12 @@ export function ContactForm() {
   const [sending, setSending] = useState(false);
   const form = useRef<HTMLFormElement>(null);
 
-  const showFailure = (result: Extract<ContactResult, { ok: false }>) => {
-    setErrors(result.errors ?? {});
-    setStatus(result.message);
-    const first = CONTACT_FIELDS.find((field) => result.errors?.[field]);
+  const showErrors = useCallback((message: string, found: ContactErrors = {}) => {
+    setErrors(found);
+    setStatus(message);
+    const first = CONTACT_FIELDS.find((field) => found[field]);
     if (first) form.current?.querySelector<HTMLElement>(`#${first}`)?.focus();
-  };
+  }, []);
 
   // Sends anything waiting on this device when the page opens with a signal, and each time it returns.
   useEffect(() => {
@@ -70,9 +73,9 @@ export function ContactForm() {
       }
       setDraft((now) => (now === EMPTY ? outcome.draft : now));
       if (outcome.result.offline) setStatus(SAVED);
-      else showFailure(outcome.result);
+      else showErrors(outcome.result.message, outcome.result.errors);
     });
-  }, [on]);
+  }, [on, showErrors]);
 
   const save = () => {
     setErrors({});
@@ -82,6 +85,8 @@ export function ContactForm() {
   const onSubmit = async (event: FormEvent) => {
     event.preventDefault();
     if (sending) return;
+    const missing = Object.entries(CHOICES).filter(([id]) => !draft[id as ContactField]);
+    if (missing.length) return showErrors("Check the highlighted fields.", Object.fromEntries(missing));
     if (!on) return save();
     setSending(true);
     setStatus("Sending.");
@@ -95,8 +100,13 @@ export function ContactForm() {
     } else if (result.offline) {
       save();
     } else {
-      showFailure(result);
+      showErrors(result.message, result.errors);
     }
+  };
+
+  const change = (id: ContactField, value: string) => {
+    setDraft((now) => ({ ...now, [id]: value }));
+    setErrors((now) => ({ ...now, [id]: undefined }));
   };
 
   const field = (id: ContactField) => ({
@@ -106,25 +116,19 @@ export function ContactForm() {
     value: draft[id],
     "aria-invalid": Boolean(errors[id]),
     "aria-describedby": errors[id] ? `${id}-error` : undefined,
-    onChange: (event: { target: { value: string } }) => {
-      const { value } = event.target;
-      setDraft((now) => ({ ...now, [id]: value }));
-      setErrors((now) => ({ ...now, [id]: undefined }));
-    },
+    onChange: (event: { target: { value: string } }) => change(id, event.target.value),
   });
 
-  const select = (id: ContactField, placeholder: string, options: readonly { value: string; label: string }[]) => (
-    <div className="relative">
-      <select {...field(id)} className={`field cursor-pointer appearance-none pr-8 ${draft[id] ? "" : "text-muted"}`}>
-        <option value="">{placeholder}</option>
-        {options.map(({ value, label }) => (
-          <option key={value} value={value} className="bg-sheet text-ink">
-            {label}
-          </option>
-        ))}
-      </select>
-      <Icon name="alt-arrow-down" className="pointer-events-none absolute right-[11px] top-[11px] text-muted" />
-    </div>
+  const select = (id: keyof typeof CHOICES, placeholder: string, options: readonly { value: string; label: string }[]) => (
+    <Select
+      id={id}
+      value={draft[id]}
+      onChange={(value) => change(id, value)}
+      placeholder={placeholder}
+      options={options}
+      invalid={Boolean(errors[id])}
+      describedBy={errors[id] ? `${id}-error` : undefined}
+    />
   );
 
   return (
