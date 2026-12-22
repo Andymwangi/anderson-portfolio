@@ -1,0 +1,2 @@
+# Stops line-ending conversion from damaging PDFs.
+*.pdf binary
