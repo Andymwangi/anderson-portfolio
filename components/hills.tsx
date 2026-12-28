@@ -1,19 +1,6 @@
 import type { ReactNode } from "react";
-
-const WIDTH = 1920;
-const HEIGHT = 640;
-
-type Ridge = { base: number; waves: [size: number, length: number, shift: number][] };
-
-/** From the furthest ridge to the nearest field. */
-const FAR: Ridge = { base: 150, waves: [[16, 620, 0.4], [7, 240, 2]] };
-const BLUE: Ridge = { base: 215, waves: [[26, 760, 2.2], [9, 290, 0.6]] };
-const MIDDLE: Ridge = { base: 300, waves: [[34, 900, 4.1], [11, 330, 1.4]] };
-const FIELDS: Ridge = { base: 395, waves: [[38, 1050, 0.9], [12, 380, 3.2]] };
-const NEAR: Ridge = { base: 490, waves: [[36, 1300, 3.4], [10, 420, 0.5]] };
-
-const heightAt = ({ base, waves }: Ridge, x: number) =>
-  waves.reduce((y, [size, length, shift]) => y + size * Math.sin((x / length) * Math.PI * 2 + shift), base);
+import { Chase } from "@/components/chase";
+import { BLUE, FAR, FIELDS, HEIGHT, heightAt, MIDDLE, NEAR, WIDTH, type Ridge } from "@/lib/ridges";
 
 const along = (ridge: Ridge, drop = 0) =>
   Array.from({ length: 81 }, (_, i) => {
@@ -43,13 +30,13 @@ type Plant = { art: string; x: number; down: number; size: number; flip?: boolea
 
 const TREES: Plant[] = [
   { art: "acacia-2", x: 62, down: 5, size: 0.62 },
-  { art: "acacia-3", x: 178, down: 12, size: 1 },
-  { art: "acacia-1", x: 372, down: 20, size: 1.3 },
+  { art: "acacia-3", x: 178, down: 9, size: 1 },
+  { art: "acacia-1", x: 372, down: 11, size: 1.3 },
   { art: "acacia-2", x: 492, down: 4, size: 0.7, flip: true },
   { art: "acacia-3", x: 1408, down: 4, size: 0.6 },
   { art: "acacia-1", x: 1500, down: 8, size: 0.75, flip: true },
-  { art: "acacia-2", x: 1668, down: 20, size: 1.2 },
-  { art: "acacia-3", x: 1826, down: 14, size: 1.15, flip: true },
+  { art: "acacia-2", x: 1668, down: 11, size: 1.2 },
+  { art: "acacia-3", x: 1826, down: 10, size: 1.15, flip: true },
 ];
 const SHRUBS: Plant[] = [
   { art: "shrub-1", x: 24, down: 10, size: 0.8 },
@@ -160,6 +147,7 @@ function Animals() {
         {SPECIES[kind].map(({ art, joint, move }: Part) => (
           <svg
             key={art}
+            data-wary={art === "gazelle-graze" || undefined}
             viewBox={`${FRAME.left} ${FRAME.top} ${FRAME.size} ${FRAME.size}`}
             className={`absolute inset-0 h-full w-full overflow-visible ${move ? `hills-move ${move}` : ""}`}
             style={
@@ -280,6 +268,7 @@ export function Hills() {
           <span className="absolute -left-[3px] -top-[3px] h-1.5 w-1.5 rounded-full bg-accent" />
         </span>
         <Mist layer={2} />
+        <Chase />
         <Layer>
           <path d={hill(NEAR)} fill="var(--hill-5)" />
           <Rows ridge={NEAR} count={7} width={3} />
