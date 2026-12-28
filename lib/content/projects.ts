@@ -50,6 +50,7 @@ import jitumeHowPhoneScreen from "@/public/projects/screens/jitume-how-phone.jpg
 import jitumeHowScreen from "@/public/projects/screens/jitume-how.jpg";
 import jitumeBriefScreen from "@/public/projects/screens/jitume-brief.jpg";
 import ictaSignInScreen from "@/public/projects/screens/icta-sign-in.jpg";
+import ictaSignInPhoneScreen from "@/public/projects/screens/icta-sign-in-phone.jpg";
 import regisvaultDashboardScreen from "@/public/projects/screens/regisvault-dashboard.jpg";
 import regisvaultDashboardPhoneScreen from "@/public/projects/screens/regisvault-dashboard-phone.jpg";
 import regisvaultWelcomePhoneScreen from "@/public/projects/screens/regisvault-welcome-phone.jpg";
@@ -518,12 +519,13 @@ export const projects: Project[] = [
     status: "Live",
     client: "Information and Communications Technology Authority (ICTA)",
     category: "Enterprise System",
-    shot: { image: ictaSignInScreen, alt: "ICT Authority EDRMS sign-in screen with email, password and biometric login options." },
+    shot: { image: ictaSignInScreen, alt: "ICT Authority EDRMS sign-in page, with the email and password form beside cards on document management, collaboration and security." },
     scenes: [
       {
-        background: "linear-gradient(150deg, #0066b3, #06304f)",
+        background: "linear-gradient(150deg, #1c7f38, #0a3319)",
         devices: [
-          { kind: "laptop", image: ictaSignInScreen, alt: "ICT Authority EDRMS sign-in screen with email, password and biometric login options.", caption: "Sign in" },
+          { kind: "laptop", image: ictaSignInScreen, alt: "ICT Authority EDRMS sign-in page, with the email and password form beside cards on document management, collaboration and security.", caption: "Sign in" },
+          { kind: "phone", image: ictaSignInPhoneScreen, alt: "The ICT Authority EDRMS sign-in form on a phone.", caption: "Sign in on a phone" },
         ],
       },
     ],
