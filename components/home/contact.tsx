@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { Icon } from "@/components/icons";
-import { profiles, site } from "@/lib/site";
-
-const linkedIn = profiles.find(({ label }) => label === "LinkedIn");
+import { site } from "@/lib/site";
 
 export function Contact() {
   return (
@@ -13,16 +11,6 @@ export function Contact() {
         <Link href="/contact" data-contact-button className="btn btn-fill">
           Send a message
         </Link>
-        <a href={`mailto:${site.email}`} className="btn">
-          <Icon name="letter" />
-          {site.email}
-        </a>
-        {linkedIn && (
-          <a href={linkedIn.href} className="btn">
-            <Icon name={linkedIn.icon} />
-            {linkedIn.label}
-          </a>
-        )}
         <a href={site.cv} download className="btn">
           <Icon name="download-minimalistic" />
           Download CV
