@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState, type PointerEvent } from "react";
+import { FullView } from "@/components/project/full-view";
 import { Laptop } from "@/components/project/laptop";
 import type { Scene } from "@/lib/content/projects";
 
@@ -25,8 +26,10 @@ function place(index: number, front: number, count: number) {
 /** Project screens on 3D devices. Moving the mouse or dragging tilts them, and selecting one brings it forward. */
 export function Stage({ scene, eager }: { scene: Scene; eager?: boolean }) {
   const [front, setFront] = useState(0);
+  const [full, setFull] = useState(false);
   const turntable = useRef<HTMLDivElement>(null);
   const drag = useRef<number | null>(null);
+  const dragged = useRef(false);
   const { devices } = scene;
   const laptopInFront = devices[front].kind === "laptop";
 
@@ -39,6 +42,7 @@ export function Stage({ scene, eager }: { scene: Scene; eager?: boolean }) {
   };
 
   const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (drag.current !== null && Math.abs(event.clientX - drag.current) > 8) dragged.current = true;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const box = event.currentTarget.getBoundingClientRect();
     if (event.pointerType === "mouse") {
@@ -58,9 +62,11 @@ export function Stage({ scene, eager }: { scene: Scene; eager?: boolean }) {
         style={{ background: scene.background }}
         onPointerDown={(event) => {
           drag.current = event.clientX;
+          dragged.current = false;
         }}
         onPointerMove={onPointerMove}
         onPointerUp={(event) => {
+          drag.current = null;
           if (event.pointerType !== "mouse") rest();
         }}
         onPointerCancel={rest}
@@ -78,25 +84,32 @@ export function Stage({ scene, eager }: { scene: Scene; eager?: boolean }) {
               const position = place(i, front, devices.length);
               // Laptops stand further back to leave room for the keyboard, and what is beside one stays behind its lid.
               const back = position === FRONT ? (laptop ? 16 : 0) : laptop ? (laptopInFront ? 52 : 44) : laptopInFront ? 24 : 0;
+              // Drawn at twice the size and scaled back down, so the text stays crisp once it is tilted.
               const picture = (
-                <Image
-                  src={image}
-                  alt={alt}
-                  sizes={laptop ? "(min-width: 768px) 560px, 84vw" : "(min-width: 768px) 220px, 44vw"}
-                  quality={85}
-                  loading={eager ? "eager" : "lazy"}
-                  draggable={false}
-                  placeholder="blur"
-                  className={`h-auto w-full ${laptop ? "rounded-[0.4cqw]" : "rounded-[5.4cqw] md:rounded-[3.3cqw]"}`}
-                />
+                <div className="relative" style={{ aspectRatio: `${image.width} / ${image.height}` }}>
+                  <Image
+                    src={image}
+                    alt={alt}
+                    sizes={laptop ? "(min-width: 768px) 880px, 140vw" : "(min-width: 768px) 350px, 74vw"}
+                    quality={85}
+                    loading={eager ? "eager" : "lazy"}
+                    draggable={false}
+                    placeholder="blur"
+                    className={`absolute left-0 top-0 h-[200%] w-[200%] max-w-none origin-top-left scale-50 will-change-transform ${laptop ? "rounded-[0.8cqw]" : "rounded-[10.8cqw] md:rounded-[6.6cqw]"}`}
+                  />
+                </div>
               );
               const control = (
                 <button
                   type="button"
-                  aria-label={`Show ${caption}`}
-                  aria-pressed={i === front}
+                  aria-label={i === front ? `Open ${caption} at full size` : `Show ${caption}`}
                   tabIndex={position === BEHIND ? -1 : undefined}
-                  onClick={() => setFront(i)}
+                  onClick={(event) => {
+                    // Letting go of a drag is not a selection. Keyboard presses have no click count.
+                    if (event.detail > 0 && dragged.current) return;
+                    if (i === front) setFull(true);
+                    else setFront(i);
+                  }}
                   className={`absolute inset-0 focus-visible:!outline-white ${position === BEHIND ? "" : "pointer-events-auto"} ${laptop ? "rounded-t-[1.5cqw]" : PHONE}`}
                   style={{ transform: "translateZ(0.1cqw)" }}
                 />
@@ -104,7 +117,7 @@ export function Stage({ scene, eager }: { scene: Scene; eager?: boolean }) {
               return (
                 <div
                   key={caption}
-                  className={`absolute inset-x-0 top-0 m-auto h-fit transition-[transform,opacity] duration-500 [transform-style:preserve-3d] ${laptop ? "bottom-[16cqw] w-[66cqw] md:bottom-[13cqw] md:w-[54cqw]" : "bottom-0 w-[37cqw] md:w-[22.5cqw]"} ${position === BEHIND ? "opacity-0" : ""}`}
+                  className={`absolute inset-x-0 top-0 m-auto h-fit transition-[transform,opacity] duration-500 [transform-style:preserve-3d] ${laptop ? "bottom-[16cqw] w-[66cqw] md:bottom-[15cqw] md:w-[56cqw]" : "bottom-0 w-[37cqw] md:w-[22.5cqw]"} ${position === BEHIND ? "opacity-0" : ""}`}
                   style={{ transform: `translateZ(${-back}cqw) ${position}` }}
                 >
                   {laptop ? (
@@ -131,9 +144,16 @@ export function Stage({ scene, eager }: { scene: Scene; eager?: boolean }) {
         </div>
       </div>
       <figcaption className="mt-1.5 flex flex-wrap justify-between gap-x-4 text-[13px] text-muted">
-        <span aria-live="polite">{devices[front].caption}</span>
+        <span>
+          <span aria-live="polite">{devices[front].caption}</span>
+          {" · "}
+          <button type="button" className="link" onClick={() => setFull(true)}>
+            View full size
+          </button>
+        </span>
         <span>Move or drag to tilt. Select a screen to bring it forward.</span>
       </figcaption>
+      {full && <FullView device={devices[front]} onClose={() => setFull(false)} />}
     </figure>
   );
 }
