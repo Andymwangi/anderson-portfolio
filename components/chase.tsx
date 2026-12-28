@@ -14,6 +14,22 @@ const RUNNERS = [
 ];
 const DUST = Array.from({ length: 34 }, (_, i) => 10 + i * 56).filter((x) => x < 700 || x > 1220);
 
+/** How each part of a still gazelle answers. The sleeping head lifts as the raised one takes over from it. */
+export type Wary = keyof typeof WARY;
+const WARY = {
+  graze: { calm: { transform: "rotate(0deg)" }, raised: { transform: "rotate(-58deg)" }, held: { transform: "rotate(-55deg)" } },
+  asleep: {
+    calm: { transform: "rotate(0deg)", opacity: 1 },
+    raised: { transform: "rotate(-40deg)", opacity: 0 },
+    held: { transform: "rotate(-40deg)", opacity: 0 },
+  },
+  awake: {
+    calm: { transform: "rotate(40deg)", opacity: 0 },
+    raised: { transform: "rotate(0deg)", opacity: 1 },
+    held: { transform: "rotate(3deg)", opacity: 1 },
+  },
+};
+
 /** Kept in memory only, so it runs once per visit and nothing is stored. */
 let seen = false;
 
@@ -86,18 +102,22 @@ function Run({ onEnd }: { onEnd: () => void }) {
       );
     });
 
-    // The grazing gazelles hear them first, and only go back to the grass once it is quiet.
+    // The still gazelles hear them first, and only go back to the grass or to sleep once it is quiet.
     const length = READY + (CHEETAH.start + route(CHEETAH).total) * 1000;
-    element.parentElement?.querySelectorAll("[data-wary]").forEach((head, i) => {
+    const heads = [...(element.parentElement?.querySelectorAll<SVGElement>("[data-wary]") ?? [])];
+    const gazelles = [...new Set(heads.map((head) => head.parentElement))];
+    heads.forEach((head) => {
+      const i = gazelles.indexOf(head.parentElement);
+      const { calm, raised, held } = WARY[head.dataset.wary as Wary];
       const begin = READY - 500 + i * 260;
       const duration = length - begin + 1_500 + i * 700;
       animate(
         head,
         [
-          { transform: "rotate(0deg)", easing: "cubic-bezier(0.3, 0, 0.2, 1)" },
-          { transform: "rotate(-58deg)", offset: 420 / duration },
-          { transform: "rotate(-55deg)", offset: 1 - 1_300 / duration, easing: "ease-in-out" },
-          { transform: "rotate(0deg)" },
+          { ...calm, easing: "cubic-bezier(0.3, 0, 0.2, 1)" },
+          { ...raised, offset: 420 / duration },
+          { ...held, offset: 1 - 1_300 / duration, easing: "ease-in-out" },
+          calm,
         ],
         { duration, delay: begin, fill: "none" },
       );

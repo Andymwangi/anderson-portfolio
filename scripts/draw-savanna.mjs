@@ -113,11 +113,11 @@ const gazelleBody =
   shape("shine", limb([[-22, -58.4, 0.6], [-8, -57.6, 1.7], [8, -57.6, 1.5], [17, -59, 0.6]]));
 const gazelleTail = shape("stripe", limb([[-27.4, -54, 2.2], [-30, -49, 2.4], [-30.4, -43, 0.8]]));
 
-const head = (dark) =>
+const head = (dark, asleep) =>
   shape("coat", limb([[-1.5, -0.5, 6], [1, 0, 7.6], [5.5, 0.6, 6.8], [10, 1.8, 4.4], [14, 2.8, 3.4], [15.2, 3.1, 1.6]])) +
   shape("coat-pale", limb([[4.5, -1.2, 0.5], [8.5, 0.4, 1.4], [12.5, 1.9, 0.6]])) +
   shape("stripe", limb([[5, 0.6, 0.5], [9, 2, 1.3], [12, 3, 0.5]]), limb([[14, 2.2, 1], [15.4, 2.8, 1.5]].concat([[15.8, 3.2, 0.6]]))) +
-  dabs("stripe", 1.5, [[4.4, -0.7]]) +
+  (asleep ? shape("stripe", limb([[3, -0.9, 0.4], [4.4, -0.3, 0.8], [5.6, -0.7, 0.4]])) : dabs("stripe", 1.5, [[4.4, -0.7]])) +
   shape(dark, limb([[-0.5, -2.5, 1.2], [-4.5, -5, 3.4], [-8.5, -7.4, 0.5]])) +
   shape("stripe", limb([[2, -3, 2.1], [1.6, -10, 1.7], [-1.4, -17, 1.2], [-0.6, -22.5, 0.4]]), limb([[3.4, -3, 1.7], [4, -10, 1.4], [1.6, -17, 1], [2.8, -22, 0.4]]));
 
@@ -130,13 +130,30 @@ const gazelleGraze =
   shape("coat-pale", limb([[23, -42, 0.6], [28, -36, 2], [33, -26, 1.6], [34.6, -20, 0.5]])) +
   `<g transform="translate(37.4 -19.5) rotate(60)">${head("coat-dark")}</g>`;
 
+/* At night they lie with their legs folded under them, on the same ground line. */
+const gazelleLying =
+  shape("coat-dark", limb([[13, -9, 7], [23, -5.4, 4], [28, -3, 3], [20, -1.6, 2.4], [13, -1.2, 2]])) +
+  shape("coat", outline([[-31, -11], [-27.5, -19], [-17, -24], [-3, -22.6], [9, -23.6], [19, -25.4], [26, -20], [26.6, -11], [20, -3.4], [6, -0.8], [-12, -0.4], [-27, -1.4]])) +
+  shape("coat-pale", outline([[18, -7], [9, -9.4], [-3, -9], [-5, -4], [3, -1.2], [15, -2.4]]), outline([[-31, -11], [-28.6, -14.6], [-27, -8], [-28, -2.4], [-30.4, -4]])) +
+  shape("stripe", limb([[20, -10.6, 1.2], [12, -11.8, 3.4], [2, -11.8, 3.6], [-6, -13, 0.8]])) +
+  shape("coat", outline([[-28, -5], [-24.6, -14.6], [-15, -18], [-5.4, -12.6], [-2.6, -5.4], [-9, -2], [-22, -1.4]]), limb([[17, -11, 10], [24, -7, 5.4], [30.4, -3.4, 3.6], [23, -1.8, 2.6], [15, -1.4, 2.2]])) +
+  shape("coat-dark", limb([[-14, -17.6, 0.5], [-5.4, -12.4, 1.4], [-3, -5.4, 1.2], [-9, -2.8, 0.5]]), limb([[-25, -2.6, 3], [-12, -1.6, 2.4], [-1, -1.2, 2], [2, -1, 1.6]])) +
+  shape("stripe", limb([[1, -1.1, 2], [3, -1, 2.2], [5, -0.8, 0.8]]), limb([[16, -1.4, 2], [13.6, -1.2, 2.2], [12, -1, 0.8]])) +
+  shape("shine", limb([[-26, -19.4, 0.5], [-16, -23, 1.6], [-2, -21.8, 1.4], [10, -22.8, 1.5], [18, -24.4, 0.5]]));
+const gazelleLyingTail = shape("stripe", limb([[-29.6, -13, 2], [-33, -8, 2.2], [-34, -2.4, 0.8]]));
+const gazelleAsleep =
+  shape("coat", limb([[13, -17, 15], [22, -15.4, 10.6], [31, -10, 7.4], [38, -6, 6]])) +
+  shape("coat-pale", limb([[22, -9, 0.5], [28, -7.4, 1.8], [34, -4.4, 1.4], [38, -3, 0.4]])) +
+  `<g transform="translate(38.4 -5) rotate(5)">${head("coat-dark", true)}</g>`;
+const gazelleAwake = `<g transform="translate(2.5 33)">${gazelleAlert}</g>`;
+
 const fowlSpots = [];
 for (let row = 0; row < 5; row++) for (let i = 0; i < 9; i++) {
   const [x, y] = [-13 + i * 2.7 + (row % 2) * 1.3, -19 + row * 2.9];
   if (((x + 1) / 12.5) ** 2 + ((y + 12.6) / 8) ** 2 < 0.86) fowlSpots.push([x, y]);
 }
-const fowlBody =
-  shape("bark", limb([[-2, -6, 1.8], [-2.4, -2.6, 1], [-1.6, 0, 1], [1, 0.2, 0.7]]), limb([[3, -6, 1.8], [3.6, -2.6, 1], [3.4, 0, 1], [6, 0.2, 0.7]])) +
+const fowlLegs = shape("bark", limb([[-2, -6, 1.8], [-2.4, -2.6, 1], [-1.6, 0, 1], [1, 0.2, 0.7]]), limb([[3, -6, 1.8], [3.6, -2.6, 1], [3.4, 0, 1], [6, 0.2, 0.7]]));
+const fowlFeathers =
   shape("fowl", outline([[-19, -6.5], [-15, -14], [-8, -19.6], [0, -21.6], [7, -20], [11.6, -15.6], [11, -9.6], [6, -5.6], [-2, -4.4], [-11, -5]])) +
   dabs("fowl-spot", 0.75, fowlSpots);
 const fowlHead =
@@ -145,6 +162,10 @@ const fowlHead =
   shape("tusk", limb([[15.4, -28.2, 2], [17.4, -27.2, 1.3], [18.6, -26.2, 0.4]]), limb([[13, -29, 2.4], [12, -31, 1.6], [11, -32.6, 0.4]])) +
   dabs("stripe", 0.9, [[14.2, -28.2]]);
 
+const fowlBody = fowlLegs + fowlFeathers;
+const fowlRoosting = `<g transform="translate(0 4.4)">${fowlFeathers}</g>`;
+const fowlTucked = `<g transform="translate(-3 11.4)">${fowlHead}</g>`;
+
 const hogLeg = (x, back) => limb([[x, -26, 12], [x + (back ? 2 : 0), -17, 7], [x - (back ? 2 : 0), -10, 3.8], [x - (back ? 1 : 0), -3, 3], [x + 1, 0, 3.8]]);
 const hogBody =
   shape("hog-dark", hogLeg(-16, true), hogLeg(9, false)) +
@@ -152,11 +173,19 @@ const hogBody =
   shape("hog-dark", limb([[-14, -42, 0.8], [-4, -43.6, 3], [8, -46.4, 4.6], [17, -47, 5], [23, -43, 1]]), limb([[13, -43, 1], [8, -36, 3.4], [5, -29, 0.6]])) +
   shape("hog-light", limb([[-25, -38, 0.6], [-14, -40.4, 1.6], [0, -41.6, 0.7]]));
 const hogTail = shape("hog-dark", limb([[-28, -34, 1.8], [-31.6, -28, 1.3], [-31.4, -20, 1], [-32, -16, 2.6], [-32, -13, 0.6]]));
-const hogHead =
+const hogFace =
   shape("hog", limb([[14, -36, 21], [24, -33, 17], [32, -27, 12.4], [40, -20.6, 8.4], [45, -16.6, 8], [46.8, -15.2, 5]])) +
   shape("hog-dark", limb([[20, -42, 2], [16.6, -47.6, 4.6], [15.4, -52, 0.6]]), limb([[25, -41, 1.6], [24.6, -47, 4], [25.6, -51, 0.6]]), limb([[28, -25, 1], [31, -22, 3.6], [33.6, -20.6, 1]])) +
   shape("tusk", limb([[38.6, -18.4, 2], [42, -21.6, 1.8], [41.4, -26.2, 0.4]])) +
-  dabs("stripe", 1.5, [[27.4, -34]]) + dabs("stripe", 1.2, [[46.2, -15.6]]);
+  dabs("stripe", 1.2, [[46.2, -15.6]]);
+const hogHead = hogFace + dabs("stripe", 1.5, [[27.4, -34]]);
+const hogLying =
+  shape("hog-dark", limb([[13, -8, 9], [23, -4.4, 5], [31, -2.4, 3.8], [35, -1.8, 2]])) +
+  shape("hog", outline([[-31, -9], [-27, -18], [-14, -22.4], [2, -24], [16, -26], [25, -20], [26, -9], [18, -2], [2, -0.4], [-14, -0.4], [-27, -1.2]]), limb([[14, -9, 11], [21, -4.6, 6], [29, -2, 4], [32, -1.6, 2]])) +
+  shape("hog-dark", limb([[-14, -22, 0.8], [-3, -23.4, 3], [9, -25.8, 4.4], [18, -26, 4.4], [23, -22, 1]]), limb([[-16, -17.6, 0.6], [-7, -12.6, 1.5], [-4, -5.6, 1.2], [-9, -2.6, 0.5]]), limb([[-25, -2.4, 3.4], [-12, -1.6, 3], [-3, -1.4, 2.6], [0, -1.2, 1]])) +
+  shape("hog-light", limb([[-26, -17, 0.6], [-15, -20.6, 1.6], [-1, -21.8, 0.7]]));
+const hogLyingTail = shape("hog-dark", limb([[-30, -12, 1.8], [-34, -7, 1.3], [-35, -2.6, 2.2], [-36, -0.8, 0.6]]));
+const hogAsleep = `<g transform="translate(-2 11.6)">${hogFace}${shape("stripe", limb([[25.8, -34.2, 0.5], [27.4, -33.4, 0.9], [29, -33.8, 0.5]]))}</g>`;
 
 const symbols = {
   "acacia-1": acacia({ seed: 7, spread: 62, height: 88, lean: 12, limbs: 4 }),
@@ -170,11 +199,20 @@ const symbols = {
   "gazelle-tail": gazelleTail,
   "gazelle-alert": gazelleAlert,
   "gazelle-graze": gazelleGraze,
+  "gazelle-lying": gazelleLying,
+  "gazelle-lying-tail": gazelleLyingTail,
+  "gazelle-asleep": gazelleAsleep,
+  "gazelle-awake": gazelleAwake,
   "fowl-body": fowlBody,
   "fowl-head": fowlHead,
+  "fowl-roosting": fowlRoosting,
+  "fowl-tucked": fowlTucked,
   "hog-body": hogBody,
   "hog-tail": hogTail,
   "hog-head": hogHead,
+  "hog-lying": hogLying,
+  "hog-lying-tail": hogLyingTail,
+  "hog-asleep": hogAsleep,
 };
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg">${Object.entries(symbols).map(([id, art]) => `<g id="${id}">${art}</g>`).join("\n")}</svg>\n`;

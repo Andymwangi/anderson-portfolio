@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Chase } from "@/components/chase";
+import { Chase, type Wary } from "@/components/chase";
 import { BLUE, FAR, FIELDS, HEIGHT, heightAt, MIDDLE, NEAR, WIDTH, type Ridge } from "@/lib/ridges";
 
 const along = (ridge: Ridge, drop = 0) =>
@@ -58,19 +58,44 @@ const GRASS: Plant[] = [30, 96, 158, 180, 298, 322, 398, 420, 470, 530, 1390, 14
   flip: i % 3 === 0,
 }));
 
-/** A moving part turns about its joint. */
-type Part = { art: string; joint?: [x: number, y: number]; move?: string };
+/** A moving part turns about its joint. A wary part answers to the chase, in components/chase.tsx. */
+type Part = { art: string; joint?: [x: number, y: number]; move?: string; wary?: Wary };
 const TAIL: Part = { art: "gazelle-tail", joint: [-27, -54], move: "hills-tail" };
+const LYING: Part[] = [
+  { art: "gazelle-lying-tail", joint: [-30, -13], move: "hills-tail" },
+  { art: "gazelle-lying", joint: [0, 0], move: "hills-breathe" },
+];
+/** By day they feed and look about. By night they lie down, and one of the gazelles keeps watch. */
 const SPECIES = {
-  watching: [TAIL, { art: "gazelle-alert", joint: [16, -50], move: "hills-look" }, { art: "gazelle-body" }],
-  grazing: [TAIL, { art: "gazelle-graze", joint: [15, -51], move: "hills-graze" }, { art: "gazelle-body" }],
-  warthog: [
-    { art: "hog-tail", joint: [-28, -34], move: "hills-tail" },
-    { art: "hog-body" },
-    { art: "hog-head", joint: [14, -34], move: "hills-graze" },
-  ],
-  guineaFowl: [{ art: "fowl-head", joint: [8, -15], move: "hills-peck" }, { art: "fowl-body" }],
-} satisfies Record<string, Part[]>;
+  watching: {
+    day: [TAIL, { art: "gazelle-alert", joint: [16, -50], move: "hills-look" }, { art: "gazelle-body" }],
+    night: [{ art: "gazelle-awake", joint: [18, -17], move: "hills-look" }, ...LYING],
+  },
+  grazing: {
+    day: [TAIL, { art: "gazelle-graze", joint: [15, -51], move: "hills-graze", wary: "graze" }, { art: "gazelle-body" }],
+    night: [
+      { art: "gazelle-asleep", joint: [15, -18], wary: "asleep" },
+      { art: "gazelle-awake", joint: [18, -17], wary: "awake" },
+      ...LYING,
+    ],
+  },
+  warthog: {
+    day: [
+      { art: "hog-tail", joint: [-28, -34], move: "hills-tail" },
+      { art: "hog-body" },
+      { art: "hog-head", joint: [14, -34], move: "hills-graze" },
+    ],
+    night: [{ art: "hog-lying-tail" }, { art: "hog-lying", joint: [0, 0], move: "hills-breathe" }, { art: "hog-asleep" }],
+  },
+  guineaFowl: {
+    day: [{ art: "fowl-head", joint: [8, -15], move: "hills-peck" }, { art: "fowl-body" }],
+    night: [{ art: "fowl-tucked" }, { art: "fowl-roosting", joint: [0, 0], move: "hills-breathe" }],
+  },
+} satisfies Record<string, Record<"day" | "night", Part[]>>;
+const TIMES = [
+  { time: "day", shown: "dark:hidden" },
+  { time: "night", shown: "hidden dark:block" },
+] as const;
 
 const ANIMALS: { kind: keyof typeof SPECIES; x: number; down: number; size: number; flip?: boolean; delay: number }[] = [
   { kind: "grazing", x: 196, down: 6, size: 0.44, delay: 0 },
@@ -144,22 +169,24 @@ function Animals() {
         <svg viewBox={`${FRAME.left} ${FRAME.top} ${FRAME.size} ${FRAME.size}`} className="absolute inset-0 h-full w-full overflow-visible">
           <ellipse cx="0" cy="0" rx={kind === "guineaFowl" ? 16 : 34} ry="3" fill="var(--hill-shade)" />
         </svg>
-        {SPECIES[kind].map(({ art, joint, move }: Part) => (
-          <svg
-            key={art}
-            data-wary={art === "gazelle-graze" || undefined}
-            viewBox={`${FRAME.left} ${FRAME.top} ${FRAME.size} ${FRAME.size}`}
-            className={`absolute inset-0 h-full w-full overflow-visible ${move ? `hills-move ${move}` : ""}`}
-            style={
-              joint && {
-                transformOrigin: `${((joint[0] - FRAME.left) / FRAME.size) * 100}% ${((joint[1] - FRAME.top) / FRAME.size) * 100}%`,
-                animationDelay: `${delay}s`,
+        {TIMES.map(({ time, shown }) =>
+          SPECIES[kind][time].map(({ art, joint, move, wary }: Part) => (
+            <svg
+              key={art}
+              data-wary={wary}
+              viewBox={`${FRAME.left} ${FRAME.top} ${FRAME.size} ${FRAME.size}`}
+              className={`absolute inset-0 h-full w-full overflow-visible ${shown} ${move ? `hills-move ${move}` : ""} ${wary === "awake" ? "opacity-0" : ""}`}
+              style={
+                joint && {
+                  transformOrigin: `${((joint[0] - FRAME.left) / FRAME.size) * 100}% ${((joint[1] - FRAME.top) / FRAME.size) * 100}%`,
+                  animationDelay: `${delay}s`,
+                }
               }
-            }
-          >
-            <use href={`/savanna.svg#${art}`} />
-          </svg>
-        ))}
+            >
+              <use href={`/savanna.svg#${art}`} />
+            </svg>
+          )),
+        )}
       </span>
     );
   });
@@ -265,7 +292,7 @@ export function Hills() {
               style={{ animationDelay: `${ring * -1.6}s` }}
             />
           ))}
-          <span className="absolute -left-[3px] -top-[3px] h-1.5 w-1.5 rounded-full bg-accent" />
+          <span className="absolute -left-[3px] -top-[3px] h-1.5 w-1.5 hills-lamp rounded-full" />
         </span>
         <Mist layer={2} />
         <Chase />

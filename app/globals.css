@@ -107,6 +107,9 @@
 
 /* The hills behind the page. They fade into the page colour with distance. */
 .hills {
+  /* Its own sky, so the sky dulls with the rest when the signal is off. */
+  background: var(--page);
+  transition: filter 0.6s;
   --hill-1: #c3d6df;
   --hill-2: #aec7d3;
   --hill-3: #97b3c0;
@@ -218,6 +221,15 @@
   animation: hills-tail 5s ease-in-out infinite;
 }
 
+.hills-breathe {
+  animation: hills-breathe 2.6s ease-in-out infinite alternate;
+}
+
+.hills-lamp {
+  background: var(--accent);
+  transition: background 0.4s;
+}
+
 .hills-signal {
   animation: hills-signal 4.8s ease-out infinite;
 }
@@ -315,6 +327,15 @@
   }
 }
 
+@keyframes hills-breathe {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(1.04);
+  }
+}
+
 @keyframes hills-signal {
   from {
     opacity: 0.7;
@@ -335,7 +356,19 @@
   }
 }
 
-/* With the signal switched off, the tower goes quiet and everything holds still. */
+/* With the signal switched off, the light on the mast goes out, the colour drains away and everything holds still. */
+[data-signal="off"] .hills {
+  filter: saturate(0.15) brightness(0.94) contrast(0.9);
+}
+
+.dark[data-signal="off"] .hills {
+  filter: saturate(0.12) brightness(0.72);
+}
+
+[data-signal="off"] .hills-lamp {
+  background: var(--hill-tree);
+}
+
 [data-signal="off"] .hills-move {
   animation-play-state: paused;
 }
