@@ -12,7 +12,7 @@ export const generateStaticParams = () => projects.map(({ slug }) => ({ slug }))
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getProject((await params).slug);
   if (!project) return {};
-  const { image, alt } = project.shots[0];
+  const { image, alt } = project.shot;
 
   return {
     title: project.name,

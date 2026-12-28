@@ -4,15 +4,14 @@ import { Footer } from "@/components/footer";
 import { Icon } from "@/components/icons";
 import { PageBar } from "@/components/page-bar";
 import { CopyLink } from "@/components/project/copy-link";
-import { Features, Picture, ProjectFacts } from "@/components/project/parts";
+import { Features, ProjectFacts } from "@/components/project/parts";
 import { Stage } from "@/components/project/stage";
 import { Screenshot } from "@/components/screenshot";
 import { nextProject, type Project } from "@/lib/content/projects";
 
 /** The full project page. `inWindow` is for phones, where it opens over the home page. */
 export function ProjectDetails({ project, inWindow }: { project: Project; inWindow?: boolean }) {
-  const [first, second, third] = project.shots;
-  const [top, lower] = project.scenes ?? [];
+  const [top, lower] = project.scenes;
   const next = nextProject(project.slug);
   const Main = inWindow ? "div" : "main";
   const nextStyle =
@@ -20,7 +19,7 @@ export function ProjectDetails({ project, inWindow }: { project: Project; inWind
   const nextLink = (
     <>
       <span className="aspect-[2.32] w-[110px] shrink-0 overflow-hidden rounded-md md:w-[150px]">
-        <Screenshot shot={{ ...next.shots[0], alt: "" }} sizes="150px" />
+        <Screenshot shot={{ ...next.shot, alt: "" }} sizes="150px" />
       </span>
       <span className="flex-1">
         <span className="block text-[13px] text-muted">Next project</span>
@@ -50,19 +49,18 @@ export function ProjectDetails({ project, inWindow }: { project: Project; inWind
           </div>
         </div>
         <div className="mt-[18px] space-y-[18px] md:mt-6 md:space-y-6">
-          {top ? <Stage scene={top} eager={!inWindow} /> : <Picture shot={first} eager={!inWindow} />}
+          <Stage scene={top} eager={!inWindow} />
           <ProjectFacts project={project} className="flex-col gap-2.5 md:flex-row md:gap-11" />
           <p className="max-w-[640px] text-base leading-[1.5] md:text-[17px]">{project.overview}</p>
           <section className="max-w-[640px] leading-[1.55] md:text-base">
             <h2 className="mb-1">Challenge</h2>
             <p>{project.challenge}</p>
           </section>
-          {lower ? <Stage scene={lower} /> : second && <Picture shot={second} />}
+          {lower && <Stage scene={lower} />}
           <section className="max-w-[640px] leading-[1.55] md:text-base">
             <h2 className="mb-1">Solution</h2>
             <p>{project.solution}</p>
           </section>
-          {!lower && third && <Picture shot={third} />}
           <section>
             <h2 className="mb-2">What it does</h2>
             <Features project={project} />
