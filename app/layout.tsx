@@ -29,7 +29,7 @@ export default function RootLayout({ children, modal }: { children: ReactNode; m
   return (
     <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth" className={familjen.variable}>
       <body>
-        <ThemeProvider attribute="class" defaultTheme="system" storageKey="theme">
+        <ThemeProvider attribute="class" defaultTheme="system" storageKey="theme" disableTransitionOnChange>
           <SignalProvider>
             {children}
             {modal}

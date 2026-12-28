@@ -19,7 +19,7 @@ function CardText({ project, stacked }: { project: Project; stacked?: boolean })
 
 export function Work() {
   return (
-    <section id="work" className="section !border-t-0">
+    <section id="work" className="section">
       <h2>Work</h2>
       <ul className="mt-3.5 grid grid-cols-2 gap-x-4 gap-y-[18px] md:grid-cols-[repeat(18,minmax(0,1fr))]">
         {projects.map((project, i) => (
