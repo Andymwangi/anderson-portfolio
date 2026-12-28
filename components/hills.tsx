@@ -73,9 +73,9 @@ const SPECIES = {
 } satisfies Record<string, Part[]>;
 
 const ANIMALS: { kind: keyof typeof SPECIES; x: number; down: number; size: number; flip?: boolean; delay: number }[] = [
-  { kind: "grazing", x: 196, down: 12, size: 0.52, delay: 0 },
-  { kind: "watching", x: 276, down: 20, size: 0.58, flip: true, delay: -4 },
-  { kind: "grazing", x: 372, down: 13, size: 0.48, flip: true, delay: -3 },
+  { kind: "grazing", x: 196, down: 6, size: 0.44, delay: 0 },
+  { kind: "watching", x: 276, down: 10, size: 0.49, flip: true, delay: -4 },
+  { kind: "grazing", x: 372, down: 6, size: 0.41, flip: true, delay: -3 },
   { kind: "warthog", x: 1548, down: 18, size: 0.62, delay: -2 },
   { kind: "warthog", x: 1500, down: 16, size: 0.34, delay: -5 },
   { kind: "guineaFowl", x: 1652, down: 20, size: 0.62, flip: true, delay: -1 },
