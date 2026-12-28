@@ -172,42 +172,86 @@ export const services = [
   }
 ];
 
-export const certificates = [
+export type Certificate = {
+  title: string;
+  issuer: string;
+  date: string;
+  detail: string;
+  /** The PDF in `public`. */
+  file?: string;
+  /** The issuer's public record of it. */
+  badge?: string;
+};
+
+/** Newest first. */
+export const certificates: Certificate[] = [
   {
-    title: "Junior Cybersecurity Certificate",
+    title: "Ethical Hacker",
     issuer: "Cisco",
-    year: "2024",
-    detail: "Threat analysis, network security and incident response."
-  },
-  {
-    title: "Endpoint Security Certificate",
-    issuer: "Cisco",
-    year: "2024",
-    detail: "Securing endpoints, operating systems and networks against common attacks."
-  },
-  {
-    title: "Python for Data Science",
-    issuer: "IBM",
-    year: "2024",
-    detail: "Analysis, visualisation and machine learning basics."
-  },
-  {
-    title: "IBM Data Engineering Certificate",
-    issuer: "IBM",
-    year: "2024",
-    detail: "ETL, data warehousing and big data technologies."
+    date: "Jul 2025",
+    detail: "Penetration testing, from scoping and scanning to exploitation and reporting.",
+    file: "/certificates/Anderson-Mwangi-Ethical-Hacker.pdf",
+    badge: "https://www.credly.com/badges/169912b1-f2e4-40db-bf2a-bb70cb18756e"
   },
   {
     title: "CyberOps Associate",
     issuer: "Cisco",
-    year: "In progress",
-    detail: "Monitoring, threat hunting, digital forensics and SOC workflows."
+    date: "May 2025",
+    detail: "Network monitoring, intrusion analysis and incident response.",
+    file: "/certificates/Anderson-Mwangi-CyberOps-Associate.pdf",
+    badge: "https://www.credly.com/badges/98f62c88-97e2-4fb8-9ae5-187b42d2bc26"
+  },
+  {
+    title: "Endpoint Security",
+    issuer: "Cisco",
+    date: "Feb 2025",
+    detail: "Threat mitigation, malware analysis and securing endpoints and networks.",
+    file: "/certificates/Anderson-Mwangi-Endpoint-Security.pdf",
+    badge: "https://www.credly.com/badges/add3c2c4-4320-4c4b-9cd5-a6e6cbae1c67"
+  },
+  {
+    title: "Junior Cybersecurity Analyst Career Path",
+    issuer: "Cisco",
+    date: "Nov 2024",
+    detail: "Security controls, vulnerability and risk assessment, and incident response planning.",
+    file: "/certificates/Anderson-Mwangi-Junior-Cybersecurity-Analyst.pdf",
+    badge: "https://www.credly.com/badges/d629fc11-75a1-47d1-b357-6cdf1c730095"
+  },
+  {
+    title: "Big Data Engineer",
+    issuer: "IBM",
+    date: "May 2024",
+    detail: "ETL, data warehousing and big data technologies.",
+    file: "/certificates/Anderson-Mwangi-Big-Data-Engineer.pdf",
+    badge: "https://www.credly.com/badges/29c9989b-f96c-4fea-b39a-f7792f327681"
+  },
+  {
+    title: "Big Data Engineer: Explorer",
+    issuer: "IBM",
+    date: "May 2024",
+    detail: "Big data concepts, tools and foundations.",
+    file: "/certificates/Anderson-Mwangi-Big-Data-Engineer-Explorer.pdf",
+    badge: "https://www.credly.com/badges/6e1e9f4f-bcfe-4aa2-90f5-1d0a7055296e"
+  },
+  {
+    title: "Python for Data Science",
+    issuer: "IBM",
+    date: "2024",
+    detail: "Analysis, visualisation and machine learning basics."
+  }
+];
+
+/** Every certificate that has a file, in one PDF. */
+export const allCertificates = "/certificates/Anderson-Mwangi-Certificates.pdf";
+
+export const courses = [
+  {
+    title: "Cybersecurity Analyst Professional Certificate",
+    issuer: "IBM, Coursera"
   },
   {
     title: "Backend Development Programme",
-    issuer: "ALX",
-    year: "In progress",
-    detail: "Scalable system design and modern engineering practice."
+    issuer: "ALX Africa"
   }
 ];
 
