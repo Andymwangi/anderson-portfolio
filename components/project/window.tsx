@@ -17,7 +17,10 @@ export function ProjectWindow({ name, wide, phone }: { name: string; wide: React
     <dialog
       ref={dialog}
       aria-label={name}
-      onClose={() => router.back()}
+      onClose={(event) => {
+        // A full size screen opened from here also reports its closing to this window.
+        if (event.target === event.currentTarget) router.back();
+      }}
       onClick={(event) => {
         const target = event.target as HTMLElement;
         if (target === event.currentTarget || target.closest("[data-close]")) dialog.current?.close();
