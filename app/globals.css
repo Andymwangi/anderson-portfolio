@@ -105,6 +105,13 @@
   }
 }
 
+/* The theme change draws its own circle over the old page, so the browser's cross-fade is off. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 /* The hills behind the page. They fade into the page colour with distance. */
 .hills {
   /* Its own sky, so the sky dulls with the rest when the signal is off. */
