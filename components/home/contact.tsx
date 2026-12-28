@@ -10,7 +10,7 @@ export function Contact() {
       <h2>Get in touch</h2>
       <p className="mt-1.5">Hiring, or have something to build? I reply within a day.</p>
       <div className="mt-3.5 flex flex-wrap gap-2">
-        <Link href="/contact" className="btn btn-fill">
+        <Link href="/contact" data-contact-button className="btn btn-fill">
           Send a message
         </Link>
         <a href={`mailto:${site.email}`} className="btn">

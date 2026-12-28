@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { facts } from "@/lib/content/profile";
 
 export function Intro() {
@@ -7,6 +8,9 @@ export function Intro() {
         I build production-grade systems, from offline-first mobile apps to hardened backend APIs and cloud
         infrastructure. Based in Nairobi, working globally.
       </p>
+      <Link href="/contact" data-contact-button className="btn btn-fill mt-3.5">
+        Contact me
+      </Link>
       <dl className="mt-3.5 grid grid-cols-2 gap-x-5 gap-y-3 text-sm md:mt-5 md:grid-cols-[230px_180px_140px_100px] md:gap-x-6">
         {facts.map(({ label, value }) => (
           <div key={label}>
