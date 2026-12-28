@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
+import { Week } from "@/components/contributions";
 import { Icon } from "@/components/icons";
 import { toWeeks } from "@/lib/activity";
 import { getActivity } from "@/lib/api/github";
 import { hobbies, strengths } from "@/lib/content/profile";
 import { site } from "@/lib/site";
 
-const levels = ["bg-raise", "bg-[var(--level-1)]", "bg-blue", "bg-[var(--level-3)]", "bg-accent"];
 const PHONE_WEEKS = 26;
 
 async function CodingRhythm() {
@@ -24,18 +24,7 @@ async function CodingRhythm() {
     <>
       <div role="img" aria-label={`Calendar of ${total} GitHub contributions in the last year`} className="flex gap-[2.5px]">
         {weeks.map((week, i) => (
-          <div
-            key={i}
-            className={`flex-1 flex-col gap-[2.5px] ${i < weeks.length - PHONE_WEEKS ? "hidden md:flex" : "flex"}`}
-          >
-            {week.map((day, j) => (
-              <span
-                key={day?.date ?? j}
-                title={day ? `${day.count} on ${day.date}` : undefined}
-                className={`aspect-square rounded-sm ${day ? levels[day.level] : ""}`}
-              />
-            ))}
-          </div>
+          <Week key={i} days={week} className={i < weeks.length - PHONE_WEEKS ? "hidden md:flex" : "flex"} />
         ))}
       </div>
       <p className="mt-3 text-sm text-muted">
