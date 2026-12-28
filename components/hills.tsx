@@ -38,15 +38,67 @@ function Rows({ ridge, count, width }: { ridge: Ridge; count: number; width: num
   ));
 }
 
-const TREES = [
-  { x: 120, size: 0.9 },
-  { x: 335, size: 1.25 },
-  { x: 405, size: 0.7 },
-  { x: 1500, size: 0.75 },
-  { x: 1652, size: 1.1 },
-  { x: 1800, size: 1.3 },
+/** Drawn by scripts/draw-savanna.mjs. `down` is how far below the ridge line something stands. */
+type Plant = { art: string; x: number; down: number; size: number; flip?: boolean };
+
+const TREES: Plant[] = [
+  { art: "acacia-2", x: 62, down: 5, size: 0.62 },
+  { art: "acacia-3", x: 178, down: 12, size: 1 },
+  { art: "acacia-1", x: 372, down: 20, size: 1.3 },
+  { art: "acacia-2", x: 492, down: 4, size: 0.7, flip: true },
+  { art: "acacia-3", x: 1408, down: 4, size: 0.6 },
+  { art: "acacia-1", x: 1500, down: 8, size: 0.75, flip: true },
+  { art: "acacia-2", x: 1668, down: 20, size: 1.2 },
+  { art: "acacia-3", x: 1826, down: 14, size: 1.15, flip: true },
 ];
-const BUSHES = [40, 190, 262, 300, 470, 640, 980, 1280, 1455, 1530, 1600, 1625, 1730, 1880];
+const SHRUBS: Plant[] = [
+  { art: "shrub-1", x: 24, down: 10, size: 0.8 },
+  { art: "shrub-2", x: 118, down: 6, size: 0.7 },
+  { art: "shrub-1", x: 268, down: 9, size: 0.9, flip: true },
+  { art: "shrub-2", x: 300, down: 14, size: 1 },
+  { art: "shrub-2", x: 446, down: 8, size: 0.8 },
+  { art: "shrub-1", x: 1450, down: 6, size: 0.7 },
+  { art: "shrub-2", x: 1556, down: 8, size: 0.9 },
+  { art: "shrub-1", x: 1596, down: 10, size: 0.8, flip: true },
+  { art: "shrub-2", x: 1742, down: 12, size: 1 },
+  { art: "shrub-1", x: 1894, down: 9, size: 0.9 },
+];
+const GRASS: Plant[] = [30, 96, 158, 180, 298, 322, 398, 420, 470, 530, 1390, 1452, 1480, 1522, 1612, 1670, 1710, 1790, 1846, 1900].map((x, i) => ({
+  art: `grass-${(i % 2) + 1}`,
+  x,
+  down: 6 + ((i * 7) % 5) * 5,
+  size: 0.8 + ((i * 3) % 4) * 0.15,
+  flip: i % 3 === 0,
+}));
+
+/** A moving part turns about its joint. */
+type Part = { art: string; joint?: [x: number, y: number]; move?: string };
+const TAIL: Part = { art: "gazelle-tail", joint: [-27, -54], move: "hills-tail" };
+const SPECIES = {
+  watching: [TAIL, { art: "gazelle-alert", joint: [16, -50], move: "hills-look" }, { art: "gazelle-body" }],
+  grazing: [TAIL, { art: "gazelle-graze", joint: [15, -51], move: "hills-graze" }, { art: "gazelle-body" }],
+  warthog: [
+    { art: "hog-tail", joint: [-28, -34], move: "hills-tail" },
+    { art: "hog-body" },
+    { art: "hog-head", joint: [14, -34], move: "hills-graze" },
+  ],
+  guineaFowl: [{ art: "fowl-head", joint: [8, -15], move: "hills-peck" }, { art: "fowl-body" }],
+} satisfies Record<string, Part[]>;
+
+const ANIMALS: { kind: keyof typeof SPECIES; x: number; down: number; size: number; flip?: boolean; delay: number }[] = [
+  { kind: "grazing", x: 196, down: 12, size: 0.52, delay: 0 },
+  { kind: "watching", x: 276, down: 20, size: 0.58, flip: true, delay: -4 },
+  { kind: "grazing", x: 372, down: 13, size: 0.48, flip: true, delay: -3 },
+  { kind: "warthog", x: 1548, down: 18, size: 0.62, delay: -2 },
+  { kind: "warthog", x: 1500, down: 16, size: 0.34, delay: -5 },
+  { kind: "guineaFowl", x: 1652, down: 20, size: 0.62, flip: true, delay: -1 },
+  { kind: "guineaFowl", x: 1688, down: 14, size: 0.56, delay: -3.4 },
+  { kind: "guineaFowl", x: 1732, down: 24, size: 0.64, flip: true, delay: -4.8 },
+];
+
+/** The square each animal is drawn in, with its feet on y = 0. */
+const FRAME = { left: -60, top: -112, size: 120 };
+
 const TOWER = { x: 1572, height: 168 };
 const towerFoot = heightAt(FIELDS, TOWER.x);
 
@@ -77,6 +129,52 @@ function Layer({ children }: { children: ReactNode }) {
       {children}
     </svg>
   );
+}
+
+function Plants({ ridge, plants }: { ridge: Ridge; plants: Plant[] }) {
+  return plants.map(({ art, x, down, size, flip }) => (
+    <g key={x} transform={`translate(${x} ${(heightAt(ridge, x) + down).toFixed(1)}) scale(${flip ? -size : size} ${size})`}>
+      {art.startsWith("acacia") && <ellipse cx="14" cy="2" rx="48" ry="4.5" fill="var(--hill-shade)" />}
+      <use href={`/savanna.svg#${art}`} />
+    </g>
+  ));
+}
+
+function Animals() {
+  return ANIMALS.map(({ kind, x, down, size, flip, delay }) => {
+    const width = FRAME.size * size;
+    return (
+      <span
+        key={x}
+        className="absolute aspect-square"
+        style={{
+          left: `${((x - width / 2) / WIDTH) * 100}%`,
+          top: `${((heightAt(NEAR, x) + down + FRAME.top * size) / HEIGHT) * 100}%`,
+          width: `${(width / WIDTH) * 100}%`,
+          transform: flip ? "scaleX(-1)" : undefined,
+        }}
+      >
+        <svg viewBox={`${FRAME.left} ${FRAME.top} ${FRAME.size} ${FRAME.size}`} className="absolute inset-0 h-full w-full overflow-visible">
+          <ellipse cx="0" cy="0" rx={kind === "guineaFowl" ? 16 : 34} ry="3" fill="var(--hill-shade)" />
+        </svg>
+        {SPECIES[kind].map(({ art, joint, move }: Part) => (
+          <svg
+            key={art}
+            viewBox={`${FRAME.left} ${FRAME.top} ${FRAME.size} ${FRAME.size}`}
+            className={`absolute inset-0 h-full w-full overflow-visible ${move ? `hills-move ${move}` : ""}`}
+            style={
+              joint && {
+                transformOrigin: `${((joint[0] - FRAME.left) / FRAME.size) * 100}% ${((joint[1] - FRAME.top) / FRAME.size) * 100}%`,
+                animationDelay: `${delay}s`,
+              }
+            }
+          >
+            <use href={`/savanna.svg#${art}`} />
+          </svg>
+        ))}
+      </span>
+    );
+  });
 }
 
 function Mist({ layer }: { layer: number }) {
@@ -163,18 +261,10 @@ export function Hills() {
             <path d={`M0 ${-TOWER.height}V${-TOWER.height - 16}`} strokeWidth="2" />
             <path d={`M-7 ${-TOWER.height + 4}V${-TOWER.height + 22}M7 ${-TOWER.height + 4}V${-TOWER.height + 22}M-8 -128V-114M8 -128V-114`} strokeWidth="3.4" />
           </g>
-          {TREES.map(({ x, size }) => (
-            <g key={x} transform={`translate(${x} ${(heightAt(FIELDS, x) + 3).toFixed(1)}) scale(${size})`}>
-              <path d="M0 0C-1-12 1-18-2-26M-1-16L-14-33M0-18L13-35M0-22L4-37" fill="none" stroke="var(--hill-tree)" strokeWidth="2.4" />
-              <path d="M-33-34C-26-44-10-47 2-46C16-47 30-42 35-33C24-36 12-34 2-35C-10-33-22-36-33-34Z" fill="var(--hill-tree)" />
-              <path d="M-20-42C-12-51 10-53 21-43Z" fill="var(--hill-tree)" />
-            </g>
-          ))}
-          {BUSHES.map((x, i) => (
-            <ellipse key={x} cx={x} cy={heightAt(FIELDS, x).toFixed(1)} rx={9 + (i % 3) * 4} ry={5 + (i % 2) * 3} fill="var(--hill-tree)" />
-          ))}
           <path d={hill(FIELDS)} fill="var(--hill-4)" />
           <Rows ridge={FIELDS} count={8} width={2.2} />
+          <Plants ridge={FIELDS} plants={TREES} />
+          <Plants ridge={FIELDS} plants={SHRUBS} />
         </Layer>
         <span
           className="absolute h-0 w-0"
@@ -193,6 +283,10 @@ export function Hills() {
         <Layer>
           <path d={hill(NEAR)} fill="var(--hill-5)" />
           <Rows ridge={NEAR} count={7} width={3} />
+        </Layer>
+        <Animals />
+        <Layer>
+          <Plants ridge={NEAR} plants={GRASS} />
         </Layer>
       </div>
     </div>

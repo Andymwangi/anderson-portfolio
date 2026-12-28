@@ -114,6 +114,25 @@
   --hill-5: #9d8678;
   --hill-row: #6a4f4138;
   --hill-tree: #5b463b;
+  --hill-shade: #4a352a40;
+  --hill-bark: #66503f;
+  --hill-leaf-dark: #56624a;
+  --hill-leaf: #717d57;
+  --hill-leaf-light: #98a272;
+  --hill-grass: #85734b;
+  --hill-grass-light: #b8a670;
+  --hill-coat: #b38255;
+  --hill-coat-dark: #8a6043;
+  --hill-coat-pale: #f1e8dc;
+  --hill-shine: #d0a67b;
+  --hill-stripe: #3a2a21;
+  --hill-hog: #75645a;
+  --hill-hog-dark: #4d3e36;
+  --hill-hog-light: #948175;
+  --hill-tusk: #efe6d5;
+  --hill-fowl: #3d434d;
+  --hill-fowl-spot: #c9d0d6;
+  --hill-fowl-neck: #5f93b0;
   --mist: #eef5f7;
 }
 
@@ -125,6 +144,25 @@
   --hill-5: #1b130f;
   --hill-row: #6b5a5033;
   --hill-tree: #0e0907;
+  --hill-shade: #00000059;
+  --hill-bark: #0f0b09;
+  --hill-leaf-dark: #0d110f;
+  --hill-leaf: #151c19;
+  --hill-leaf-light: #24302f;
+  --hill-grass: #2f261d;
+  --hill-grass-light: #40362a;
+  --hill-coat: #4a382b;
+  --hill-coat-dark: #33261e;
+  --hill-coat-pale: #766c63;
+  --hill-shine: #6b5747;
+  --hill-stripe: #0d0907;
+  --hill-hog: #3b322d;
+  --hill-hog-dark: #241c18;
+  --hill-hog-light: #574b44;
+  --hill-tusk: #8d857a;
+  --hill-fowl: #20262c;
+  --hill-fowl-spot: #6f7b84;
+  --hill-fowl-neck: #37566a;
   --mist: #a9cddb2e;
 }
 
@@ -139,6 +177,23 @@
 
 .hills-wings {
   animation: hills-wings 1.1s ease-in-out infinite alternate;
+}
+
+/* The animals mostly keep still, and move a head or a tail for a moment. */
+.hills-graze {
+  animation: hills-graze 7s ease-in-out infinite;
+}
+
+.hills-look {
+  animation: hills-look 13s ease-in-out infinite;
+}
+
+.hills-peck {
+  animation: hills-peck 6s ease-in-out infinite;
+}
+
+.hills-tail {
+  animation: hills-tail 5s ease-in-out infinite;
 }
 
 .hills-signal {
@@ -170,6 +225,71 @@
 @keyframes hills-wings {
   to {
     transform: scaleY(0.45);
+  }
+}
+
+@keyframes hills-graze {
+  0%,
+  30%,
+  62%,
+  100% {
+    transform: rotate(0deg);
+  }
+  38%,
+  50% {
+    transform: rotate(-5deg);
+  }
+  44%,
+  56% {
+    transform: rotate(-1deg);
+  }
+}
+
+@keyframes hills-look {
+  0%,
+  45%,
+  100% {
+    transform: rotate(0deg);
+  }
+  52%,
+  80% {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes hills-peck {
+  0%,
+  40%,
+  78%,
+  100% {
+    transform: rotate(0deg);
+  }
+  46%,
+  54%,
+  62%,
+  70% {
+    transform: rotate(128deg);
+  }
+  50%,
+  58%,
+  66% {
+    transform: rotate(108deg);
+  }
+}
+
+@keyframes hills-tail {
+  0%,
+  72%,
+  88%,
+  100% {
+    transform: rotate(0deg);
+  }
+  76%,
+  84% {
+    transform: rotate(26deg);
+  }
+  80% {
+    transform: rotate(-10deg);
   }
 }
 
