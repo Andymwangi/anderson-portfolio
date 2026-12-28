@@ -1,0 +1,396 @@
+{
+  "version": "2.28",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "Page 1",
+      "children": [
+        {
+          "type": "frame",
+          "id": "So3Rm",
+          "x": 0,
+          "y": 0,
+          "name": "Home · laptop",
+          "width": 1427.2,
+          "height": 892,
+          "fill": "#f9fafb",
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "o1plBG",
+              "x": 0,
+              "y": 92,
+              "name": "Hero",
+              "width": 1427.2,
+              "height": 616,
+              "fill": "#f9fafc",
+              "layout": "none",
+              "clip": true,
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "PYfst",
+                  "x": -240,
+                  "y": 1,
+                  "name": "Photo",
+                  "width": 1907,
+                  "height": 575,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "images/src-legal/scales.jpg",
+                    "mode": "stretch"
+                  }
+                },
+                {
+                  "type": "text",
+                  "id": "G2fjA",
+                  "x": 0,
+                  "y": 152,
+                  "name": "Legal & Contract Management Sy",
+                  "width": 1427.2,
+                  "fill": "#ffffff",
+                  "fontFamily": "Noto Sans",
+                  "fontSize": 71,
+                  "fontWeight": "700",
+                  "letterSpacing": -0.8,
+                  "lineHeight": 1.25,
+                  "textAlign": "center",
+                  "content": "Legal & Contract Management System",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "M5SQI",
+                  "x": 213.6,
+                  "y": 266,
+                  "name": "A bespoke digital solution cus",
+                  "width": 1000,
+                  "fill": "#ffffffeb",
+                  "fontFamily": "Noto Sans",
+                  "fontSize": 28.5,
+                  "fontWeight": "400",
+                  "lineHeight": 1.33,
+                  "textAlign": "center",
+                  "content": "A bespoke digital solution custom-built to meet the specific operational needs of the Salaries and Remuneration Commission of Kenya",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "frame",
+                  "id": "qD5US",
+                  "x": 472,
+                  "y": 395,
+                  "name": "Access System",
+                  "width": 245,
+                  "height": 60,
+                  "fill": "#c99b12",
+                  "cornerRadius": 10,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Tilbd",
+                      "x": 39,
+                      "y": 17,
+                      "name": "Access System",
+                      "width": 150,
+                      "fill": "#ffffff",
+                      "fontFamily": "Noto Sans",
+                      "fontSize": 18.8,
+                      "fontWeight": "600",
+                      "lineHeight": 1.33,
+                      "content": "Access System",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "path",
+                      "id": "UJh0p",
+                      "x": 180,
+                      "y": 18,
+                      "name": "arrow-right",
+                      "width": 25,
+                      "height": 25,
+                      "stroke": "#ffffff",
+                      "strokeWidth": 2.0833333333333335,
+                      "geometry": "M5 12h14m-7-7l7 7-7 7",
+                      "viewBox": [
+                        0,
+                        0,
+                        24,
+                        24
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "QiBPW",
+                  "x": 737,
+                  "y": 395,
+                  "name": "Create Account",
+                  "width": 218,
+                  "height": 60,
+                  "fill": "#f0eeed",
+                  "cornerRadius": 10,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Ix6XM",
+                      "x": 0,
+                      "y": 17,
+                      "name": "Create Account",
+                      "width": 218,
+                      "fill": "#d4a412",
+                      "fontFamily": "Noto Sans",
+                      "fontSize": 18.8,
+                      "fontWeight": "600",
+                      "lineHeight": 1.33,
+                      "textAlign": "center",
+                      "content": "Create Account",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "lAEUI",
+              "x": 0,
+              "y": 708,
+              "name": "Features",
+              "width": 1427.2,
+              "height": 184,
+              "fill": "#e8e7e6",
+              "layout": "none",
+              "clip": true,
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "h0FN6",
+                  "x": -240,
+                  "y": 0,
+                  "name": "Book photo",
+                  "width": 1907,
+                  "height": 184,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "images/src-legal/features.jpg",
+                    "mode": "stretch"
+                  }
+                },
+                {
+                  "type": "text",
+                  "id": "R041wu",
+                  "x": 0,
+                  "y": 98,
+                  "name": "Comprehensive Legal Management",
+                  "width": 1427.2,
+                  "fill": "#111827",
+                  "fontFamily": "Noto Sans",
+                  "fontSize": 35,
+                  "fontWeight": "700",
+                  "lineHeight": 1.33,
+                  "textAlign": "center",
+                  "content": "Comprehensive Legal Management Features",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "tfcNQ",
+                  "x": 0,
+                  "y": 166,
+                  "name": "Everything you need to manage ",
+                  "width": 1427.2,
+                  "fill": "#4b5563",
+                  "fontFamily": "Noto Sans",
+                  "fontSize": 23.2,
+                  "fontWeight": "400",
+                  "lineHeight": 1.33,
+                  "textAlign": "center",
+                  "content": "Everything you need to manage legal cases and contracts efficiently in one…",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "DfiZI",
+              "x": 0,
+              "y": 0,
+              "name": "Header",
+              "width": 1427.2,
+              "height": 92,
+              "fill": "#ffffff",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "Kr9iT",
+                  "x": 36,
+                  "y": 12,
+                  "name": "SRC logo",
+                  "width": 66,
+                  "height": 58,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "images/src-legal/logo.png",
+                    "mode": "contain"
+                  }
+                },
+                {
+                  "type": "text",
+                  "id": "BiJse",
+                  "x": 113,
+                  "y": 15,
+                  "name": "SRC Kenya",
+                  "width": 260,
+                  "fill": "#111827",
+                  "fontFamily": "Noto Sans",
+                  "fontSize": 24,
+                  "fontWeight": "700",
+                  "lineHeight": 1.33,
+                  "content": "SRC Kenya",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "viQFg",
+                  "x": 113,
+                  "y": 49,
+                  "name": "Salaries and Remuneration Comm",
+                  "width": 320,
+                  "fill": "#4b5563",
+                  "fontFamily": "Noto Sans",
+                  "fontSize": 14,
+                  "fontWeight": "400",
+                  "lineHeight": 1.33,
+                  "content": "Salaries and Remuneration Commission",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "Z8YNGB",
+                  "x": 932,
+                  "y": 20,
+                  "name": "Light mode",
+                  "width": 43,
+                  "height": 42,
+                  "fill": "#fbf4e0",
+                  "cornerRadius": 10
+                },
+                {
+                  "type": "path",
+                  "id": "gASY3",
+                  "x": 942.5,
+                  "y": 30,
+                  "name": "sun",
+                  "width": 22,
+                  "height": 22,
+                  "stroke": "#d4a412",
+                  "strokeWidth": 1.8333333333333333,
+                  "geometry": "M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0m-4-10v2m0 16v2m-7.07-17.07l1.41 1.41m11.32 11.32l1.41 1.41m-17.07-7.07h2m16 0h2m-15.66 5.66l-1.41 1.41m14.14-14.14l-1.41 1.41",
+                  "viewBox": [
+                    0,
+                    0,
+                    24,
+                    24
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "lpx4h",
+                  "x": 995,
+                  "y": 30,
+                  "name": "moon",
+                  "width": 22,
+                  "height": 22,
+                  "stroke": "#4b5563",
+                  "strokeWidth": 1.8333333333333333,
+                  "geometry": "M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z",
+                  "viewBox": [
+                    0,
+                    0,
+                    24,
+                    24
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "n4YHzM",
+                  "x": 1047,
+                  "y": 30,
+                  "name": "monitor",
+                  "width": 22,
+                  "height": 22,
+                  "stroke": "#4b5563",
+                  "strokeWidth": 1.8333333333333333,
+                  "geometry": "M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-16a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2z m4 18h8m-4-4v4",
+                  "viewBox": [
+                    0,
+                    0,
+                    24,
+                    24
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "n6kJS",
+                  "x": 1100,
+                  "y": 28,
+                  "name": "Sign In",
+                  "width": 100,
+                  "fill": "#d4a412",
+                  "fontFamily": "Noto Sans",
+                  "fontSize": 18.8,
+                  "fontWeight": "600",
+                  "lineHeight": 1.33,
+                  "textAlign": "center",
+                  "content": "Sign In",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "frame",
+                  "id": "L4HQkF",
+                  "x": 1222,
+                  "y": 16,
+                  "name": "Get Started",
+                  "width": 164,
+                  "height": 50,
+                  "fill": "#d4a412",
+                  "cornerRadius": 10,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "mMDHl",
+                      "x": 0,
+                      "y": 12,
+                      "name": "Get Started",
+                      "width": 164,
+                      "fill": "#ffffff",
+                      "fontFamily": "Noto Sans",
+                      "fontSize": 18.8,
+                      "fontWeight": "600",
+                      "lineHeight": 1.33,
+                      "textAlign": "center",
+                      "content": "Get Started",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fileToken": "05f846e6-e22d-44be-8899-8ed2331ba6e1"
+}
