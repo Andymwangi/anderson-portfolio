@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState, type PointerEvent } from "react";
+import { Laptop } from "@/components/project/laptop";
 import type { Scene } from "@/lib/content/projects";
 
 /** Where a device stands by its place in the ring: front, right, then left. Any others wait behind the front one. */
@@ -11,9 +12,7 @@ const LEFT = "translate3d(calc(var(--side) * -1), 0, -8cqw) rotateY(24deg)";
 const BEHIND = "translate3d(0, 0, -30cqw)";
 
 const REST = { x: -4, y: -10 };
-/** Laptop keys: five rows of fourteen, with the gaps drawn in the colour of the base. */
-const KEYS =
-  "repeating-linear-gradient(90deg, transparent 0 6%, #868b98 6% 7.143%), repeating-linear-gradient(transparent 0 16%, #868b98 16% 20%), #1b1f2a";
+const PHONE = "rounded-[6.2cqw] md:rounded-[3.8cqw]";
 const LAYERS = [1, 2, 3, 4, 5];
 
 function place(index: number, front: number, count: number) {
@@ -29,6 +28,7 @@ export function Stage({ scene, eager }: { scene: Scene; eager?: boolean }) {
   const turntable = useRef<HTMLDivElement>(null);
   const drag = useRef<number | null>(null);
   const { devices } = scene;
+  const laptopInFront = devices[front].kind === "laptop";
 
   const tilt = (x: number, y: number) => {
     turntable.current?.style.setProperty("transform", `rotateX(${x}deg) rotateY(${y}deg)`);
@@ -54,7 +54,7 @@ export function Stage({ scene, eager }: { scene: Scene; eager?: boolean }) {
   return (
     <figure>
       <div
-        className="relative aspect-square touch-pan-y select-none overflow-hidden rounded-[9px] [--side:27cqw] [container-type:inline-size] md:aspect-[1.75] md:[--side:29cqw]"
+        className={`relative aspect-square touch-pan-y select-none overflow-hidden rounded-[9px] [container-type:inline-size] md:aspect-[1.75] ${laptopInFront ? "[--side:34cqw] md:[--side:40cqw]" : "[--side:27cqw] md:[--side:29cqw]"}`}
         style={{ background: scene.background }}
         onPointerDown={(event) => {
           drag.current = event.clientX;
@@ -76,54 +76,54 @@ export function Stage({ scene, eager }: { scene: Scene; eager?: boolean }) {
             {devices.map(({ kind, image, alt, caption }, i) => {
               const laptop = kind === "laptop";
               const position = place(i, front, devices.length);
-              const shape = laptop ? "rounded-[1.6cqw]" : "rounded-[7cqw] md:rounded-[4.2cqw]";
+              // Laptops stand further back to leave room for the keyboard, and what is beside one stays behind its lid.
+              const back = position === FRONT ? (laptop ? 16 : 0) : laptop ? (laptopInFront ? 52 : 44) : laptopInFront ? 24 : 0;
+              const picture = (
+                <Image
+                  src={image}
+                  alt={alt}
+                  sizes={laptop ? "(min-width: 768px) 560px, 84vw" : "(min-width: 768px) 220px, 44vw"}
+                  quality={85}
+                  loading={eager ? "eager" : "lazy"}
+                  draggable={false}
+                  placeholder="blur"
+                  className={`h-auto w-full ${laptop ? "rounded-[0.4cqw]" : "rounded-[5.4cqw] md:rounded-[3.3cqw]"}`}
+                />
+              );
+              const control = (
+                <button
+                  type="button"
+                  aria-label={`Show ${caption}`}
+                  aria-pressed={i === front}
+                  tabIndex={position === BEHIND ? -1 : undefined}
+                  onClick={() => setFront(i)}
+                  className={`absolute inset-0 focus-visible:!outline-white ${position === BEHIND ? "" : "pointer-events-auto"} ${laptop ? "rounded-t-[1.5cqw]" : PHONE}`}
+                  style={{ transform: "translateZ(0.1cqw)" }}
+                />
+              );
               return (
                 <div
                   key={caption}
-                  className={`absolute inset-x-0 top-0 m-auto h-fit transition-[transform,opacity] duration-500 [transform-style:preserve-3d] ${laptop ? "bottom-[13cqw] w-[70cqw] md:bottom-[10cqw] md:w-[60cqw]" : "bottom-0 w-[40cqw] md:w-[25cqw]"} ${position === BEHIND ? "opacity-0" : ""}`}
-                  // A laptop at the side stands further back, so its base stays clear of the front device.
-                  style={{ transform: laptop && position !== FRONT ? `translateZ(-34cqw) ${position}` : position }}
+                  className={`absolute inset-x-0 top-0 m-auto h-fit transition-[transform,opacity] duration-500 [transform-style:preserve-3d] ${laptop ? "bottom-[16cqw] w-[66cqw] md:bottom-[13cqw] md:w-[54cqw]" : "bottom-0 w-[37cqw] md:w-[22.5cqw]"} ${position === BEHIND ? "opacity-0" : ""}`}
+                  style={{ transform: `translateZ(${-back}cqw) ${position}` }}
                 >
-                  {/* Stacked copies of the outline give the device its thickness. */}
-                  {LAYERS.map((layer) => (
-                    <span
-                      key={layer}
-                      aria-hidden="true"
-                      className={`absolute inset-0 bg-[#3b3f4a] ${shape}`}
-                      style={{ transform: `translateZ(${layer * -0.35}cqw)` }}
-                    />
-                  ))}
-                  <div className={`relative bg-[#10131c] p-[1cqw] md:p-[0.6cqw] ${shape}`}>
-                    <Image
-                      src={image}
-                      alt={alt}
-                      sizes={laptop ? "(min-width: 768px) 480px, 76vw" : "(min-width: 768px) 200px, 42vw"}
-                      quality={85}
-                      loading={eager ? "eager" : "lazy"}
-                      draggable={false}
-                      placeholder="blur"
-                      className={`h-auto w-full ${laptop ? "rounded-[0.8cqw]" : "rounded-[6cqw] md:rounded-[3.6cqw]"}`}
-                    />
-                  </div>
-                  {laptop && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute left-0 top-full flex h-[32cqw] w-full origin-top flex-col items-center justify-between rounded-b-[1.6cqw] bg-gradient-to-b from-[#7b808d] to-[#a3a8b4] py-[2cqw] md:h-[25cqw]"
-                      style={{ transform: "rotateX(72deg)" }}
-                    >
-                      <span className="h-[52%] w-[88%] rounded-[0.6cqw]" style={{ background: KEYS }} />
-                      <span className="h-[32%] w-[34%] rounded-[0.6cqw] bg-[#8d929f]" />
-                    </span>
+                  {laptop ? (
+                    <Laptop control={control}>{picture}</Laptop>
+                  ) : (
+                    <>
+                      {/* Stacked copies of the outline give the phone its thickness. */}
+                      {LAYERS.map((layer) => (
+                        <span
+                          key={layer}
+                          aria-hidden="true"
+                          className={`absolute inset-0 bg-[#3b3f4a] ${PHONE}`}
+                          style={{ transform: `translateZ(${layer * -0.35}cqw)` }}
+                        />
+                      ))}
+                      <div className={`relative bg-[#10131c] p-[0.9cqw] md:p-[0.55cqw] ${PHONE}`}>{picture}</div>
+                      {control}
+                    </>
                   )}
-                  <button
-                    type="button"
-                    aria-label={`Show ${caption}`}
-                    aria-pressed={i === front}
-                    tabIndex={position === BEHIND ? -1 : undefined}
-                    onClick={() => setFront(i)}
-                    className={`absolute inset-0 focus-visible:!outline-white ${position === BEHIND ? "" : "pointer-events-auto"} ${shape}`}
-                    style={{ transform: "translateZ(0.1cqw)" }}
-                  />
                 </div>
               );
             })}
