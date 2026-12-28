@@ -61,11 +61,13 @@ const GRASS: Plant[] = [30, 96, 158, 180, 298, 322, 398, 420, 470, 530, 1390, 14
 /** A moving part turns about its joint. A wary part answers to the chase, in components/chase.tsx. */
 type Part = { art: string; joint?: [x: number, y: number]; move?: string; wary?: Wary };
 const TAIL: Part = { art: "gazelle-tail", joint: [-27, -54], move: "hills-tail" };
+const GIRAFFE_TAIL: Part = { art: "giraffe-tail", joint: [-24, -71], move: "hills-tail" };
+const ZEBRA_TAIL: Part = { art: "zebra-tail", joint: [-29, -51], move: "hills-tail" };
 const LYING: Part[] = [
   { art: "gazelle-lying-tail", joint: [-30, -13], move: "hills-tail" },
   { art: "gazelle-lying", joint: [0, 0], move: "hills-breathe" },
 ];
-/** By day they feed and look about. By night they lie down, and one of the gazelles keeps watch. */
+/** By day they feed and look about. By night they lie down, and one of each herd keeps watch. */
 const SPECIES = {
   watching: {
     day: [TAIL, { art: "gazelle-alert", joint: [16, -50], move: "hills-look" }, { art: "gazelle-body" }],
@@ -87,9 +89,26 @@ const SPECIES = {
     ],
     night: [{ art: "hog-lying-tail" }, { art: "hog-lying", joint: [0, 0], move: "hills-breathe" }, { art: "hog-asleep" }],
   },
-  guineaFowl: {
-    day: [{ art: "fowl-head", joint: [8, -15], move: "hills-peck" }, { art: "fowl-body" }],
-    night: [{ art: "fowl-tucked" }, { art: "fowl-roosting", joint: [0, 0], move: "hills-breathe" }],
+  giraffe: {
+    day: [GIRAFFE_TAIL, { art: "giraffe-body" }, { art: "giraffe-head", joint: [13, -80], move: "hills-graze" }],
+    night: [{ art: "giraffe-lying-tail" }, { art: "giraffe-lying" }, { art: "giraffe-resting", joint: [14, -21] }],
+  },
+  giraffeWatching: {
+    day: [GIRAFFE_TAIL, { art: "giraffe-body" }, { art: "giraffe-head", joint: [13, -80], move: "hills-look" }],
+    night: [GIRAFFE_TAIL, { art: "giraffe-body" }, { art: "giraffe-head", joint: [13, -80] }],
+  },
+  zebra: {
+    day: [ZEBRA_TAIL, { art: "zebra-body" }, { art: "zebra-graze", joint: [16, -48], move: "hills-graze", wary: "graze" }],
+    night: [
+      { art: "zebra-lying-tail" },
+      { art: "zebra-lying", joint: [0, 0], move: "hills-breathe" },
+      { art: "zebra-asleep", joint: [16, -18], wary: "asleep" },
+      { art: "zebra-awake", joint: [18, -17], wary: "awake" },
+    ],
+  },
+  zebraWatching: {
+    day: [ZEBRA_TAIL, { art: "zebra-body" }, { art: "zebra-alert", joint: [17, -48], move: "hills-look" }],
+    night: [ZEBRA_TAIL, { art: "zebra-body" }, { art: "zebra-alert", joint: [17, -48], move: "hills-look" }],
   },
 } satisfies Record<string, Record<"day" | "night", Part[]>>;
 const TIMES = [
@@ -97,15 +116,24 @@ const TIMES = [
   { time: "night", shown: "hidden dark:block" },
 ] as const;
 
-const ANIMALS: { kind: keyof typeof SPECIES; x: number; down: number; size: number; flip?: boolean; delay: number }[] = [
+type Animal = { kind: keyof typeof SPECIES; x: number; down: number; size: number; flip?: boolean; delay: number };
+
+const ANIMALS: Animal[] = [
   { kind: "grazing", x: 196, down: 6, size: 0.44, delay: 0 },
   { kind: "watching", x: 276, down: 10, size: 0.49, flip: true, delay: -4 },
   { kind: "grazing", x: 372, down: 6, size: 0.41, flip: true, delay: -3 },
   { kind: "warthog", x: 1548, down: 18, size: 0.62, delay: -2 },
   { kind: "warthog", x: 1500, down: 16, size: 0.34, delay: -5 },
-  { kind: "guineaFowl", x: 1652, down: 20, size: 0.62, flip: true, delay: -1 },
-  { kind: "guineaFowl", x: 1688, down: 14, size: 0.56, delay: -3.4 },
-  { kind: "guineaFowl", x: 1732, down: 24, size: 0.64, flip: true, delay: -4.8 },
+];
+/** Far off, and faded by the mist in front of them. */
+const GIRAFFES: Animal[] = [
+  { kind: "giraffeWatching", x: 218, down: 3, size: 0.36, delay: -6 },
+  { kind: "giraffe", x: 262, down: 5, size: 0.31, flip: true, delay: -2 },
+];
+const ZEBRAS: Animal[] = [
+  { kind: "zebra", x: 1622, down: 60, size: 0.38, flip: true, delay: -1 },
+  { kind: "zebraWatching", x: 1676, down: 54, size: 0.37, delay: -9 },
+  { kind: "zebra", x: 1730, down: 60, size: 0.36, delay: -4 },
 ];
 
 /** The square each animal is drawn in, with its feet on y = 0. */
@@ -152,8 +180,8 @@ function Plants({ ridge, plants }: { ridge: Ridge; plants: Plant[] }) {
   ));
 }
 
-function Animals() {
-  return ANIMALS.map(({ kind, x, down, size, flip, delay }) => {
+function Animals({ ridge, animals, fade = 1 }: { ridge: Ridge; animals: Animal[]; fade?: number }) {
+  return animals.map(({ kind, x, down, size, flip, delay }) => {
     const width = FRAME.size * size;
     return (
       <span
@@ -161,13 +189,14 @@ function Animals() {
         className="absolute aspect-square"
         style={{
           left: `${((x - width / 2) / WIDTH) * 100}%`,
-          top: `${((heightAt(NEAR, x) + down + FRAME.top * size) / HEIGHT) * 100}%`,
+          top: `${((heightAt(ridge, x) + down + FRAME.top * size) / HEIGHT) * 100}%`,
           width: `${(width / WIDTH) * 100}%`,
           transform: flip ? "scaleX(-1)" : undefined,
+          opacity: fade,
         }}
       >
         <svg viewBox={`${FRAME.left} ${FRAME.top} ${FRAME.size} ${FRAME.size}`} className="absolute inset-0 h-full w-full overflow-visible">
-          <ellipse cx="0" cy="0" rx={kind === "guineaFowl" ? 16 : 34} ry="3" fill="var(--hill-shade)" />
+          <ellipse cx="0" cy="0" rx="34" ry="3" fill="var(--hill-shade)" />
         </svg>
         {TIMES.map(({ time, shown }) =>
           SPECIES[kind][time].map(({ art, joint, move, wary }: Part) => (
@@ -266,6 +295,7 @@ export function Hills() {
         <Layer>
           <path d={hill(MIDDLE)} fill="var(--hill-3)" />
         </Layer>
+        <Animals ridge={MIDDLE} animals={GIRAFFES} fade={0.8} />
         <Mist layer={1} />
         <Layer>
           <g transform={`translate(${TOWER.x} ${towerFoot + 4})`} fill="none" stroke="var(--hill-tree)">
@@ -294,13 +324,14 @@ export function Hills() {
           ))}
           <span className="absolute -left-[3px] -top-[3px] h-1.5 w-1.5 hills-lamp rounded-full" />
         </span>
+        <Animals ridge={FIELDS} animals={ZEBRAS} />
         <Mist layer={2} />
         <Chase />
         <Layer>
           <path d={hill(NEAR)} fill="var(--hill-5)" />
           <Rows ridge={NEAR} count={7} width={3} />
         </Layer>
-        <Animals />
+        <Animals ridge={NEAR} animals={ANIMALS} />
         <Layer>
           <Plants ridge={NEAR} plants={GRASS} />
         </Layer>

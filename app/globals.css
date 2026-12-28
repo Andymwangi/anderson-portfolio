@@ -134,9 +134,12 @@
   --hill-hog-dark: #4d3e36;
   --hill-hog-light: #948175;
   --hill-tusk: #efe6d5;
-  --hill-fowl: #3d434d;
-  --hill-fowl-spot: #c9d0d6;
-  --hill-fowl-neck: #5f93b0;
+  --hill-giraffe: #d8b98c;
+  --hill-giraffe-far: #b7946a;
+  --hill-giraffe-patch: #94633f;
+  --hill-zebra: #ded5ca;
+  --hill-zebra-far: #b0a398;
+  --hill-zebra-stripe: #46382f;
   --mist: #eef5f7;
 }
 
@@ -165,9 +168,12 @@
   --hill-hog-dark: #241c18;
   --hill-hog-light: #574b44;
   --hill-tusk: #8d857a;
-  --hill-fowl: #20262c;
-  --hill-fowl-spot: #6f7b84;
-  --hill-fowl-neck: #37566a;
+  --hill-giraffe: #564939;
+  --hill-giraffe-far: #42372b;
+  --hill-giraffe-patch: #2e211a;
+  --hill-zebra: #655d56;
+  --hill-zebra-far: #453e39;
+  --hill-zebra-stripe: #1b1512;
   --mist: #a9cddb2e;
 }
 
@@ -211,10 +217,6 @@
 
 .hills-look {
   animation: hills-look 13s ease-in-out infinite;
-}
-
-.hills-peck {
-  animation: hills-peck 6s ease-in-out infinite;
 }
 
 .hills-tail {
@@ -288,26 +290,6 @@
   52%,
   80% {
     transform: rotate(9deg);
-  }
-}
-
-@keyframes hills-peck {
-  0%,
-  40%,
-  78%,
-  100% {
-    transform: rotate(0deg);
-  }
-  46%,
-  54%,
-  62%,
-  70% {
-    transform: rotate(128deg);
-  }
-  50%,
-  58%,
-  66% {
-    transform: rotate(108deg);
   }
 }
 

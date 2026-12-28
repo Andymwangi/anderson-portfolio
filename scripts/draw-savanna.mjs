@@ -147,25 +147,6 @@ const gazelleAsleep =
   `<g transform="translate(38.4 -5) rotate(5)">${head("coat-dark", true)}</g>`;
 const gazelleAwake = `<g transform="translate(2.5 33)">${gazelleAlert}</g>`;
 
-const fowlSpots = [];
-for (let row = 0; row < 5; row++) for (let i = 0; i < 9; i++) {
-  const [x, y] = [-13 + i * 2.7 + (row % 2) * 1.3, -19 + row * 2.9];
-  if (((x + 1) / 12.5) ** 2 + ((y + 12.6) / 8) ** 2 < 0.86) fowlSpots.push([x, y]);
-}
-const fowlLegs = shape("bark", limb([[-2, -6, 1.8], [-2.4, -2.6, 1], [-1.6, 0, 1], [1, 0.2, 0.7]]), limb([[3, -6, 1.8], [3.6, -2.6, 1], [3.4, 0, 1], [6, 0.2, 0.7]]));
-const fowlFeathers =
-  shape("fowl", outline([[-19, -6.5], [-15, -14], [-8, -19.6], [0, -21.6], [7, -20], [11.6, -15.6], [11, -9.6], [6, -5.6], [-2, -4.4], [-11, -5]])) +
-  dabs("fowl-spot", 0.75, fowlSpots);
-const fowlHead =
-  shape("fowl", limb([[6.6, -15.5, 8], [10, -20.6, 4.2], [11.8, -25, 2.5]])) +
-  shape("fowl-neck", limb([[10.6, -22, 2.8], [12, -26, 2.4], [13, -28, 3.4], [15.4, -27.8, 2.6]])) +
-  shape("tusk", limb([[15.4, -28.2, 2], [17.4, -27.2, 1.3], [18.6, -26.2, 0.4]]), limb([[13, -29, 2.4], [12, -31, 1.6], [11, -32.6, 0.4]])) +
-  dabs("stripe", 0.9, [[14.2, -28.2]]);
-
-const fowlBody = fowlLegs + fowlFeathers;
-const fowlRoosting = `<g transform="translate(0 4.4)">${fowlFeathers}</g>`;
-const fowlTucked = `<g transform="translate(-3 11.4)">${fowlHead}</g>`;
-
 const hogLeg = (x, back) => limb([[x, -26, 12], [x + (back ? 2 : 0), -17, 7], [x - (back ? 2 : 0), -10, 3.8], [x - (back ? 1 : 0), -3, 3], [x + 1, 0, 3.8]]);
 const hogBody =
   shape("hog-dark", hogLeg(-16, true), hogLeg(9, false)) +
@@ -187,6 +168,118 @@ const hogLying =
 const hogLyingTail = shape("hog-dark", limb([[-30, -12, 1.8], [-34, -7, 1.3], [-35, -2.6, 2.2], [-36, -0.8, 0.6]]));
 const hogAsleep = `<g transform="translate(-2 11.6)">${hogFace}${shape("stripe", limb([[25.8, -34.2, 0.5], [27.4, -33.4, 0.9], [29, -33.8, 0.5]]))}</g>`;
 
+/** Height of an outline's top or bottom edge at x, for markings that follow the body. */
+function edges(points, x) {
+  const ys = points.flatMap(([ax, ay], i) => {
+    const [bx, by] = points[(i + 1) % points.length];
+    return (ax <= x && bx > x) || (bx <= x && ax > x) ? [lerp(ay, by, (x - ax) / (bx - ax))] : [];
+  });
+  return [Math.min(...ys), Math.max(...ys)];
+}
+/** Bands across a limb, like the stripes on a zebra's neck and legs. */
+const bands = (points, count, thick, from = 0.08, to = 0.95) =>
+  Array.from({ length: count }, (_, i) => {
+    const place = lerp(from, to, i / (count - 1)) * (points.length - 1);
+    const k = Math.min(points.length - 2, Math.floor(place));
+    const [p, q] = [points[k], points[k + 1]];
+    const [x, y, width] = [0, 1, 2].map((j) => lerp(p[j], q[j], place - k));
+    const length = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    const [ox, oy] = [(-(q[1] - p[1]) / length) * width * 0.43, ((q[0] - p[0]) / length) * width * 0.43];
+    return limb([[x - ox, y - oy, thick], [x, y, thick * 0.85], [x + ox, y + oy, thick * 0.6]]);
+  });
+
+const zebraHind = (x) => [[x, -43, 16], [x + 3, -33, 9.6], [x - 1, -24, 5.6], [x - 3.4, -17.6, 4.6], [x - 2.4, -9, 3], [x - 1.8, -3, 3], [x - 0.4, 0, 4.2]];
+const zebraFore = (x) => [[x, -43, 13], [x, -32, 7.4], [x, -23, 5], [x, -18, 4.6], [x, -9, 3], [x, -3, 3], [x + 1.2, 0, 4.2]];
+const zebraTrunk = [[-30, -46], [-27, -54], [-18, -57.4], [-4, -55], [10, -56], [19, -58], [26, -51], [26.4, -43], [19, -35], [4, -31.4], [-12, -32.4], [-25, -37]];
+const zebraStripes = (trunk) =>
+  [-10, -5, 0, 5, 10, 15, 20].map((x, i) => {
+    const [top, bottom] = edges(trunk, x);
+    const lean = (3 - i) * 0.7;
+    return limb([[x, top + 0.6, 2.5], [x - lean * 0.4, lerp(top, bottom, 0.45), 2.1], [x - lean, lerp(top, bottom, 0.86), 0.5]]);
+  });
+/** On the haunch the stripes sweep back towards the tail. */
+const haunch = (drop) => [0, 1, 2, 3].map((i) => limb([[-12 - i * 1.6, -52 + i * 5 + drop, 0.6], [-20 - i * 0.6, -50 + i * 5.2 + drop, 2.3], [-28 + i * 0.6, -45.4 + i * 4.4 + drop, 0.8]]));
+const zebraBody =
+  shape("zebra-far", limb(zebraHind(-13)), limb(zebraFore(11))) +
+  shape("zebra", outline(zebraTrunk), limb(zebraHind(-21)), limb(zebraFore(18))) +
+  shape("zebra-stripe", ...zebraStripes(zebraTrunk), ...haunch(0), ...bands(zebraHind(-21), 7, 1.5, 0.3, 0.86), ...bands(zebraFore(18), 7, 1.5, 0.2, 0.86)) +
+  shape("zebra-stripe", ...[-21.6, 18.4].map((x) => limb([[x - 1, -1.6, 2.6], [x + 0.6, -0.4, 3.8], [x + 2, 0, 1.6]])));
+const zebraTail = shape("zebra", limb([[-28.6, -51, 2.6], [-32, -44, 2], [-32.6, -37, 1.6]])) + shape("zebra-stripe", limb([[-32.4, -38, 2], [-33.4, -31, 3.2], [-33, -25, 0.8]]));
+const zebraHead = (asleep) =>
+  shape("zebra", limb([[-1.4, -0.6, 7], [2.4, 0, 9.4], [8, 1.4, 7.8], [13.4, 3, 5.6], [17.4, 4, 4.6], [18.8, 4.3, 2.6]]), limb([[0, -3.6, 3], [-1.6, -7.6, 3.6], [-2.4, -11, 0.7]])) +
+  shape("zebra-stripe", limb([[13.8, 3.1, 5], [17.4, 4, 4.7], [19, 4.4, 2.4]]), limb([[1, -4.4, 0.7], [3.4, 0, 1.4], [3, 4, 0.5]]), limb([[5.6, -3.2, 0.6], [7.4, 1, 1.4], [6.8, 4.6, 0.5]]), limb([[9.6, -1.8, 0.5], [11, 2, 1.2], [10.4, 5, 0.4]]), limb([[-1.4, -7.4, 0.8], [-2, -9.6, 2], [-2.4, -11, 0.5]])) +
+  (asleep ? "" : dabs("zebra-stripe", 1.7, [[4.8, -1.4]]));
+const zebraNeck = (points, turn, asleep) => {
+  const [x, y] = points[points.length - 1];
+  const mane = points.map(([px, py, width], i) => {
+    const [ax, ay] = points[Math.max(0, i - 1)];
+    const [bx, by] = points[Math.min(points.length - 1, i + 1)];
+    const length = Math.hypot(bx - ax, by - ay);
+    return [px + ((by - ay) / length) * width * 0.47, py - ((bx - ax) / length) * width * 0.47, i ? 3.2 : 1];
+  });
+  return shape("zebra-stripe", limb(mane)) + shape("zebra", limb(points)) + shape("zebra-stripe", ...bands(points, 6, 2, 0.2, 0.96)) + `<g transform="translate(${x} ${y}) rotate(${turn})">${zebraHead(asleep)}</g>`;
+};
+const zebraAlert = zebraNeck([[16, -48, 19], [22, -59, 14], [28, -70, 10.4], [31.4, -78, 8]], 14);
+const zebraGraze = zebraNeck([[15, -48, 19], [26, -41, 14], [34, -30, 10.4], [39, -19.4, 8]], 62);
+const zebraLyingTrunk = [[-34, -12], [-30, -21], [-18, -26.6], [-3, -25], [10, -26], [20, -28], [28, -22], [28.6, -12], [21, -3.6], [6, -0.8], [-13, -0.4], [-30, -1.4]];
+const zebraLyingLeg = [[18, -12, 11], [26, -7.6, 6], [33, -3.8, 4], [25, -2, 3], [16, -1.6, 2.6]];
+const zebraLying =
+  shape("zebra-far", limb([[14, -10, 8], [25, -6, 4.6], [31, -3.4, 3.4], [21, -1.8, 2.8]])) +
+  shape("zebra", outline(zebraLyingTrunk), limb(zebraLyingLeg)) +
+  shape("zebra-stripe", ...zebraStripes(zebraLyingTrunk), ...[0, 1, 2, 3].map((i) => limb([[-10 - i * 1.4, -20 + i * 4, 0.6], [-20 - i, -20.6 + i * 4.8, 2.3], [-31 + i * 0.4, -14 + i * 3.4, 0.7]])), ...bands(zebraLyingLeg, 5, 1.3, 0.25, 0.9)) +
+  shape("zebra-far", limb([[-27, -2.8, 3.4], [-13, -1.8, 2.8], [-1, -1.4, 2.4], [3, -1.2, 1.8]])) +
+  shape("zebra-stripe", limb([[2, -1.2, 2.2], [4, -1.1, 2.4], [6, -0.9, 0.8]]));
+const zebraLyingTail = shape("zebra-stripe", limb([[-32, -14, 1.8], [-36, -8, 2.2], [-37, -2, 1]]));
+const zebraAsleep = zebraNeck([[15, -18, 17], [25, -16.4, 12.6], [34, -11.4, 9.4], [40, -7.6, 7.6]], 6, true);
+const zebraAwake = `<g transform="translate(2 31)">${zebraAlert}</g>`;
+
+const giraffeTrunk = [[-25, -65], [-23, -73], [-15, -78], [-4, -82], [8, -88], [18, -90], [23.6, -80], [21, -68], [12, -61.4], [-3, -59.6], [-16, -60]];
+const giraffeLeg = (x) => [[x, -65, 13], [x + 0.4, -51, 7.2], [x, -37, 4.8], [x, -32.6, 5], [x, -19, 3.1], [x, -4, 3.1], [x + 1.2, 0, 4.6]];
+const giraffeNeck = [[12, -80, 21], [21, -94, 12.6], [28, -109, 9], [33, -122, 7.4]];
+/** The brown patches: uneven, close together, and smaller towards the edges. */
+const patches = (() => {
+  const chance = seeded(19);
+  const patch = (x, y, size) => outline(Array.from({ length: 6 }, (_, i) => {
+    const angle = (i / 6) * Math.PI * 2 + chance(-0.25, 0.25);
+    return [x + Math.cos(angle) * size * chance(0.85, 1.15), y + Math.sin(angle) * size * chance(0.8, 1.1)];
+  }));
+  return {
+    trunk: (points) => [-20.5, -14, -7.5, -1, 5.5, 12, 18].flatMap((x, column) => {
+      const [top, bottom] = edges(points, x);
+      const rows = Math.max(2, Math.round((bottom - top) / 7));
+      return Array.from({ length: rows }, (_, i) => patch(x + (i % 2 ? 1.4 : -1), lerp(top + 3.2, bottom - 4.4, i / (rows - 1)) + (column % 2), 2.9));
+    }),
+    along: (points, count, share, from, to) => Array.from({ length: count }, (_, i) => {
+      const place = lerp(from, to, i / (count - 1)) * (points.length - 1);
+      const k = Math.min(points.length - 2, Math.floor(place));
+      const [x, y, width] = [0, 1, 2].map((j) => lerp(points[k][j], points[k + 1][j], place - k));
+      return patch(x + (i % 2 ? 1 : -1) * width * 0.21, y, width * share);
+    }),
+  };
+})();
+const giraffeBody =
+  shape("giraffe-far", limb(giraffeLeg(-12)), limb(giraffeLeg(10))) +
+  shape("giraffe", outline(giraffeTrunk), limb(giraffeLeg(-19)), limb(giraffeLeg(17))) +
+  shape("giraffe-patch", ...patches.trunk(giraffeTrunk), ...patches.along(giraffeLeg(-19), 5, 0.26, 0.1, 0.42), ...patches.along(giraffeLeg(17), 5, 0.26, 0.12, 0.42));
+const giraffeTail = shape("giraffe-far", limb([[-24, -71, 2.4], [-28, -62, 1.7], [-28.6, -52, 1.3]])) + shape("stripe", limb([[-28.6, -53, 1.4], [-29.4, -46, 2.8], [-29, -40, 0.7]]));
+const giraffeHead =
+  shape("giraffe-patch", limb([[4, -86, 1], [13.6, -99, 2.8], [22.4, -112, 2.6], [29, -124, 1.6]])) +
+  shape("giraffe", limb(giraffeNeck)) +
+  shape("giraffe-patch", ...patches.along(giraffeNeck, 11, 0.25, 0.14, 0.95)) +
+  `<g transform="translate(33.4 -124) rotate(12)">${
+    shape("giraffe", limb([[-1.6, -0.6, 6], [2, 0, 7.6], [7, 1, 6], [12, 2.4, 4.6], [16, 3.2, 4], [17.2, 3.4, 2]]), limb([[0.6, -2.6, 1.8], [-0.4, -8, 1.5]]), limb([[2.8, -3, 1.8], [2.4, -8.4, 1.5]])) +
+    shape("giraffe-far", limb([[-1.4, -2, 1.4], [-5, -3.6, 3], [-8.4, -4.4, 0.5]])) +
+    dabs("stripe", 2, [[-0.5, -8.6], [2.4, -9]]) + dabs("stripe", 1.5, [[4.4, -0.9]])}</g>`;
+const giraffeLyingTrunk = giraffeTrunk.map(([x, y]) => [x * 1.08, (y + 59.6) * 1.04]);
+const giraffeLyingLeg = [[17, -12, 13], [27, -8, 6.6], [36, -4, 4.6], [26, -2.2, 3.2], [15, -1.8, 2.8]];
+const giraffeLying =
+  shape("giraffe-far", limb([[13, -11, 9], [30, -7, 5], [40, -3.6, 3.8], [28, -1.8, 3]])) +
+  shape("giraffe", outline(giraffeLyingTrunk), limb(giraffeLyingLeg)) +
+  shape("giraffe-patch", ...patches.trunk(giraffeLyingTrunk), ...patches.along(giraffeLyingLeg, 4, 0.26, 0.1, 0.5)) +
+  shape("giraffe-far", limb([[-24, -3.4, 4.4], [-10, -2.2, 3.4], [4, -1.6, 2.8], [9, -1.4, 1.8]]));
+const giraffeLyingTail = shape("stripe", limb([[-27, -11, 1.4], [-31, -5, 2.2], [-32, -1.4, 0.8]]));
+const giraffeResting = `<g transform="translate(1 59)">${giraffeHead}</g>`;
+
 const symbols = {
   "acacia-1": acacia({ seed: 7, spread: 62, height: 88, lean: 12, limbs: 4 }),
   "acacia-2": acacia({ seed: 41, spread: 50, height: 96, lean: -14, limbs: 3 }),
@@ -203,16 +296,26 @@ const symbols = {
   "gazelle-lying-tail": gazelleLyingTail,
   "gazelle-asleep": gazelleAsleep,
   "gazelle-awake": gazelleAwake,
-  "fowl-body": fowlBody,
-  "fowl-head": fowlHead,
-  "fowl-roosting": fowlRoosting,
-  "fowl-tucked": fowlTucked,
   "hog-body": hogBody,
   "hog-tail": hogTail,
   "hog-head": hogHead,
   "hog-lying": hogLying,
   "hog-lying-tail": hogLyingTail,
   "hog-asleep": hogAsleep,
+  "zebra-body": zebraBody,
+  "zebra-tail": zebraTail,
+  "zebra-alert": zebraAlert,
+  "zebra-graze": zebraGraze,
+  "zebra-lying": zebraLying,
+  "zebra-lying-tail": zebraLyingTail,
+  "zebra-asleep": zebraAsleep,
+  "zebra-awake": zebraAwake,
+  "giraffe-body": giraffeBody,
+  "giraffe-tail": giraffeTail,
+  "giraffe-head": giraffeHead,
+  "giraffe-lying": giraffeLying,
+  "giraffe-lying-tail": giraffeLyingTail,
+  "giraffe-resting": giraffeResting,
 };
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg">${Object.entries(symbols).map(([id, art]) => `<g id="${id}">${art}</g>`).join("\n")}</svg>\n`;
