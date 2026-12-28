@@ -105,6 +105,103 @@
   }
 }
 
+/* The hills behind the page. They fade into the page colour with distance. */
+.hills {
+  --hill-1: #c3d6df;
+  --hill-2: #aec7d3;
+  --hill-3: #97b3c0;
+  --hill-4: #b3a094;
+  --hill-5: #9d8678;
+  --hill-row: #6a4f4138;
+  --hill-tree: #5b463b;
+  --mist: #eef5f7;
+}
+
+.dark .hills {
+  --hill-1: #1d2325;
+  --hill-2: #232b2e;
+  --hill-3: #1e2224;
+  --hill-4: #251b15;
+  --hill-5: #1b130f;
+  --hill-row: #6b5a5033;
+  --hill-tree: #0e0907;
+  --mist: #a9cddb2e;
+}
+
+.hills-mist {
+  background: radial-gradient(closest-side, var(--mist), color-mix(in srgb, var(--mist) 55%, transparent) 45%, transparent);
+  animation: hills-mist 26s ease-in-out infinite alternate;
+}
+
+.hills-birds {
+  animation: hills-birds 52s linear infinite;
+}
+
+.hills-wings {
+  animation: hills-wings 1.1s ease-in-out infinite alternate;
+}
+
+.hills-signal {
+  animation: hills-signal 4.8s ease-out infinite;
+}
+
+.hills-stars {
+  animation: hills-stars 6s ease-in-out infinite alternate;
+}
+
+@keyframes hills-mist {
+  from {
+    transform: translateX(-13%);
+  }
+  to {
+    transform: translateX(13%);
+  }
+}
+
+@keyframes hills-birds {
+  from {
+    transform: translate(-80px, 40px);
+  }
+  to {
+    transform: translate(100vw, -60px);
+  }
+}
+
+@keyframes hills-wings {
+  to {
+    transform: scaleY(0.45);
+  }
+}
+
+@keyframes hills-signal {
+  from {
+    opacity: 0.7;
+    transform: scale(0.1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes hills-stars {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 0.8;
+  }
+}
+
+/* With the signal switched off, the tower goes quiet and everything holds still. */
+[data-signal="off"] .hills-move {
+  animation-play-state: paused;
+}
+
+[data-signal="off"] .hills-signal {
+  display: none;
+}
+
 @media (max-width: 767px) {
   /* Smaller text in a field makes iPhones zoom the page in. */
   .field {
@@ -121,5 +218,14 @@
   ::before,
   ::after {
     transition-duration: 0s !important;
+  }
+
+  .hills-move {
+    animation: none;
+  }
+
+  .hills-birds,
+  .hills-signal {
+    display: none;
   }
 }

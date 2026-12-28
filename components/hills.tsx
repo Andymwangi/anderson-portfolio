@@ -1,0 +1,200 @@
+import type { ReactNode } from "react";
+
+const WIDTH = 1920;
+const HEIGHT = 640;
+
+type Ridge = { base: number; waves: [size: number, length: number, shift: number][] };
+
+/** From the furthest ridge to the nearest field. */
+const FAR: Ridge = { base: 150, waves: [[16, 620, 0.4], [7, 240, 2]] };
+const BLUE: Ridge = { base: 215, waves: [[26, 760, 2.2], [9, 290, 0.6]] };
+const MIDDLE: Ridge = { base: 300, waves: [[34, 900, 4.1], [11, 330, 1.4]] };
+const FIELDS: Ridge = { base: 395, waves: [[38, 1050, 0.9], [12, 380, 3.2]] };
+const NEAR: Ridge = { base: 490, waves: [[36, 1300, 3.4], [10, 420, 0.5]] };
+
+const heightAt = ({ base, waves }: Ridge, x: number) =>
+  waves.reduce((y, [size, length, shift]) => y + size * Math.sin((x / length) * Math.PI * 2 + shift), base);
+
+const along = (ridge: Ridge, drop = 0) =>
+  Array.from({ length: 81 }, (_, i) => {
+    const x = (i / 80) * WIDTH;
+    return `${x} ${(heightAt(ridge, x) + drop).toFixed(1)}`;
+  }).join("L");
+
+const hill = (ridge: Ridge) => `M${along(ridge)}L${WIDTH} ${HEIGHT}L0 ${HEIGHT}Z`;
+
+/** The ploughed rows, further apart towards the front of the hill. */
+function Rows({ ridge, count, width }: { ridge: Ridge; count: number; width: number }) {
+  return Array.from({ length: count }, (_, i) => (
+    <path
+      key={i}
+      d={`M${along(ridge, 14 + i * 13 + i * i * 1.6)}`}
+      fill="none"
+      stroke="var(--hill-row)"
+      strokeWidth={width}
+      strokeDasharray="190 16 90 10 260 22"
+      strokeDashoffset={i * 137}
+    />
+  ));
+}
+
+const TREES = [
+  { x: 120, size: 0.9 },
+  { x: 335, size: 1.25 },
+  { x: 405, size: 0.7 },
+  { x: 1500, size: 0.75 },
+  { x: 1652, size: 1.1 },
+  { x: 1800, size: 1.3 },
+];
+const BUSHES = [40, 190, 262, 300, 470, 640, 980, 1280, 1455, 1530, 1600, 1625, 1730, 1880];
+const TOWER = { x: 1572, height: 168 };
+const towerFoot = heightAt(FIELDS, TOWER.x);
+
+const STARS = [
+  [3, 9], [8, 24], [13, 6], [17, 33], [21, 15], [25, 41], [5, 44], [11, 52], [19, 56], [2, 63],
+  [76, 12], [81, 30], [85, 7], [89, 21], [94, 36], [97, 11], [79, 47], [87, 43], [92, 55], [98, 61],
+];
+
+const MIST: { top: number; left: number; width: number; height: number; seconds: number; delay: number }[][] = [
+  [
+    { top: 26, left: -6, width: 52, height: 15, seconds: 26, delay: 0 },
+    { top: 28, left: 56, width: 50, height: 15, seconds: 31, delay: -12 },
+  ],
+  [
+    { top: 40, left: -12, width: 48, height: 18, seconds: 22, delay: -7 },
+    { top: 42, left: 60, width: 54, height: 18, seconds: 27, delay: -18 },
+  ],
+  [
+    { top: 57, left: -4, width: 44, height: 17, seconds: 24, delay: -15 },
+    { top: 58, left: 62, width: 46, height: 17, seconds: 20, delay: -4 },
+  ],
+];
+
+/** Each one is its own layer, so the browser only slides the mist and never redraws the hills. */
+function Layer({ children }: { children: ReactNode }) {
+  return (
+    <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className="absolute inset-0 h-full w-full">
+      {children}
+    </svg>
+  );
+}
+
+function Mist({ layer }: { layer: number }) {
+  return MIST[layer].map(({ top, left, width, height, seconds, delay }) => (
+    <span
+      key={left}
+      className="hills-move hills-mist absolute"
+      style={{
+        top: `${top}%`,
+        left: `${left}%`,
+        width: `${width}%`,
+        height: `${height}%`,
+        animationDuration: `${seconds}s`,
+        animationDelay: `${delay}s`,
+      }}
+    />
+  ));
+}
+
+function Birds({ top, seconds, delay, size }: { top: string; seconds: number; delay: number; size: number }) {
+  return (
+    <span
+      className="hills-move hills-birds absolute left-0 dark:hidden"
+      style={{ top, animationDuration: `${seconds}s`, animationDelay: `${delay}s` }}
+    >
+      {[[0, 14], [26, 0], [44, 20]].map(([x, y], i) => (
+        <svg
+          key={x}
+          width={size}
+          height={size / 2}
+          viewBox="0 0 24 12"
+          className="hills-move hills-wings absolute"
+          style={{ left: x, top: y, animationDelay: `${i * -0.35}s` }}
+        >
+          <path d="M1 8Q7 0 12 8Q17 0 23 8" fill="none" stroke="var(--hill-tree)" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      ))}
+    </span>
+  );
+}
+
+/** The header painting carried on behind the page: hills in moving mist. Decoration only, where there is room for it. */
+export function Hills() {
+  return (
+    <div
+      aria-hidden="true"
+      className="hills pointer-events-none fixed inset-0 hidden overflow-hidden min-[1080px]:block print:hidden"
+    >
+      {[0, 1].map((half) => (
+        <span key={half} className="hills-move hills-stars absolute inset-0 hidden dark:block" style={{ animationDelay: `${half * -3}s` }}>
+          {STARS.filter((_, i) => i % 2 === half).map(([left, top], i) => (
+            <span
+              key={left}
+              className="absolute rounded-full bg-[#dbe9ee]"
+              style={{ left: `${left}%`, top: `${top}%`, width: i % 3 ? 2 : 3, height: i % 3 ? 2 : 3 }}
+            />
+          ))}
+        </span>
+      ))}
+      <span className="hills-move hills-mist absolute dark:opacity-50 -left-[6%] top-[9%] h-[13%] w-[32%]" style={{ animationDuration: "34s" }} />
+      <span className="hills-move hills-mist absolute dark:opacity-50 left-[74%] top-[17%] h-[12%] w-[34%]" style={{ animationDuration: "40s", animationDelay: "-14s" }} />
+      <Birds top="24%" seconds={52} delay={-6} size={20} />
+      <Birds top="13%" seconds={70} delay={-55} size={15} />
+
+      <div
+        className="absolute bottom-0 left-1/2 w-[max(100%,1500px)] -translate-x-1/2"
+        style={{ aspectRatio: `${WIDTH} / ${HEIGHT}` }}
+      >
+        <Layer>
+          <path d={hill(FAR)} fill="var(--hill-1)" />
+          <path d={hill(BLUE)} fill="var(--hill-2)" />
+        </Layer>
+        <Mist layer={0} />
+        <Layer>
+          <path d={hill(MIDDLE)} fill="var(--hill-3)" />
+        </Layer>
+        <Mist layer={1} />
+        <Layer>
+          <g transform={`translate(${TOWER.x} ${towerFoot + 4})`} fill="none" stroke="var(--hill-tree)">
+            <path
+              d={`M-13 0L-3 ${-TOWER.height}M13 0L3 ${-TOWER.height}M-13 0L10 -36L-8 -72L6 -106L-4 -138M13 0L-10 -36L8 -72L-6 -106L4 -138M-10 -36H10M-8 -72H8M-6 -106H6M-4 -138H4`}
+              strokeWidth="1.8"
+            />
+            <path d={`M0 ${-TOWER.height}V${-TOWER.height - 16}`} strokeWidth="2" />
+            <path d={`M-7 ${-TOWER.height + 4}V${-TOWER.height + 22}M7 ${-TOWER.height + 4}V${-TOWER.height + 22}M-8 -128V-114M8 -128V-114`} strokeWidth="3.4" />
+          </g>
+          {TREES.map(({ x, size }) => (
+            <g key={x} transform={`translate(${x} ${(heightAt(FIELDS, x) + 3).toFixed(1)}) scale(${size})`}>
+              <path d="M0 0C-1-12 1-18-2-26M-1-16L-14-33M0-18L13-35M0-22L4-37" fill="none" stroke="var(--hill-tree)" strokeWidth="2.4" />
+              <path d="M-33-34C-26-44-10-47 2-46C16-47 30-42 35-33C24-36 12-34 2-35C-10-33-22-36-33-34Z" fill="var(--hill-tree)" />
+              <path d="M-20-42C-12-51 10-53 21-43Z" fill="var(--hill-tree)" />
+            </g>
+          ))}
+          {BUSHES.map((x, i) => (
+            <ellipse key={x} cx={x} cy={heightAt(FIELDS, x).toFixed(1)} rx={9 + (i % 3) * 4} ry={5 + (i % 2) * 3} fill="var(--hill-tree)" />
+          ))}
+          <path d={hill(FIELDS)} fill="var(--hill-4)" />
+          <Rows ridge={FIELDS} count={8} width={2.2} />
+        </Layer>
+        <span
+          className="absolute h-0 w-0"
+          style={{ left: `${(TOWER.x / WIDTH) * 100}%`, top: `${((towerFoot - TOWER.height - 10) / HEIGHT) * 100}%` }}
+        >
+          {[0, 1, 2].map((ring) => (
+            <span
+              key={ring}
+              className="hills-move hills-signal absolute -left-[38px] -top-[38px] h-[76px] w-[76px] rounded-full border-[1.5px] border-accent"
+              style={{ animationDelay: `${ring * -1.6}s` }}
+            />
+          ))}
+          <span className="absolute -left-[3px] -top-[3px] h-1.5 w-1.5 rounded-full bg-accent" />
+        </span>
+        <Mist layer={2} />
+        <Layer>
+          <path d={hill(NEAR)} fill="var(--hill-5)" />
+          <Rows ridge={NEAR} count={7} width={3} />
+        </Layer>
+      </div>
+    </div>
+  );
+}
