@@ -5,6 +5,7 @@ import { Icon } from "@/components/icons";
 import { PageBar } from "@/components/page-bar";
 import { CopyLink } from "@/components/project/copy-link";
 import { Features, Picture, ProjectFacts } from "@/components/project/parts";
+import { Stage } from "@/components/project/stage";
 import { Screenshot } from "@/components/screenshot";
 import { nextProject, type Project } from "@/lib/content/projects";
 
@@ -48,9 +49,10 @@ export function ProjectDetails({ project, inWindow }: { project: Project; inWind
           </div>
         </div>
         <div className="mt-[18px] space-y-[18px] md:mt-6 md:space-y-6">
-          <Picture shot={first} eager={!inWindow} />
+          {project.scene ? <Stage scene={project.scene} eager={!inWindow} /> : <Picture shot={first} eager={!inWindow} />}
           <ProjectFacts project={project} className="flex-col gap-2.5 md:flex-row md:gap-11" />
           <p className="max-w-[640px] text-base leading-[1.5] md:text-[17px]">{project.overview}</p>
+          {project.scene && <Picture shot={first} />}
           <section className="max-w-[640px] leading-[1.55] md:text-base">
             <h2 className="mb-1">Challenge</h2>
             <p>{project.challenge}</p>

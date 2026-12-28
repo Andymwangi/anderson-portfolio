@@ -2,6 +2,7 @@ import { Chips } from "@/components/chips";
 import { Icon } from "@/components/icons";
 import { Gallery } from "@/components/project/gallery";
 import { Features, ProjectFacts } from "@/components/project/parts";
+import { Stage } from "@/components/project/stage";
 import type { Project } from "@/lib/content/projects";
 
 export function WindowBody({ project }: { project: Project }) {
@@ -27,7 +28,7 @@ export function WindowBody({ project }: { project: Project }) {
         </button>
       </header>
       <div className="space-y-4 px-[22px] pb-[22px] pt-[18px] leading-[1.5]">
-        <Gallery shots={project.shots} />
+        {project.scene ? <Stage scene={project.scene} /> : <Gallery shots={project.shots} />}
         <ProjectFacts project={project} className="gap-9" />
         <p>{project.overview}</p>
         <section>
@@ -38,6 +39,7 @@ export function WindowBody({ project }: { project: Project }) {
           <h3 className="mb-[3px]">Solution</h3>
           <p>{project.solution}</p>
         </section>
+        {project.scene && <Gallery shots={project.shots} />}
         <section>
           <h3 className="mb-1.5">What it does</h3>
           <Features project={project} />
