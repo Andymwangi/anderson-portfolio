@@ -1,12 +1,11 @@
 import { Chips } from "@/components/chips";
 import { Icon } from "@/components/icons";
-import { Gallery } from "@/components/project/gallery";
 import { Features, ProjectFacts } from "@/components/project/parts";
 import { Stage } from "@/components/project/stage";
 import type { Project } from "@/lib/content/projects";
 
 export function WindowBody({ project }: { project: Project }) {
-  const [top, lower] = project.scenes ?? [];
+  const [top, lower] = project.scenes;
 
   return (
     <>
@@ -30,7 +29,7 @@ export function WindowBody({ project }: { project: Project }) {
         </button>
       </header>
       <div className="space-y-4 px-[22px] pb-[22px] pt-[18px] leading-[1.5]">
-        {top ? <Stage scene={top} /> : <Gallery shots={project.shots} />}
+        <Stage scene={top} />
         <ProjectFacts project={project} className="gap-9" />
         <p>{project.overview}</p>
         <section>

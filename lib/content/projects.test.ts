@@ -7,9 +7,9 @@ it("gives every project its own address", () => {
   for (const slug of slugs) expect(slug).toMatch(/^[a-z0-9-]+$/);
 });
 
-it.each(projects)("$name has a client or owner, and described screenshots", (project) => {
+it.each(projects)("$name has a client or owner, and a described screenshot", (project) => {
   expect(Boolean(project.client)).not.toBe(Boolean(project.owner));
-  for (const shot of project.shots) expect(shot.alt.length).toBeGreaterThan(20);
+  expect(project.shot.alt.length).toBeGreaterThan(20);
 });
 
 it("goes round every project and back to the first", () => {

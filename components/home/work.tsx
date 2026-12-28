@@ -34,7 +34,7 @@ export function Work() {
                 >
                   <Image
                     src={project.cover}
-                    alt={project.shots[0].alt}
+                    alt={project.shot.alt}
                     sizes={i === 0 ? "(min-width: 768px) 502px, 100vw" : "(min-width: 768px) 243px, 50vw"}
                     quality={85}
                     placeholder="blur"
@@ -43,7 +43,7 @@ export function Work() {
                 </div>
               ) : (
                 <div className="aspect-[2.32] overflow-hidden rounded-[7px] ring-1 ring-line">
-                  <Screenshot shot={project.shots[0]} sizes="(min-width: 768px) 243px, 50vw" />
+                  <Screenshot shot={project.shot} sizes="(min-width: 768px) 243px, 50vw" />
                 </div>
               )}
               <CardText project={project} stacked={i > 0} />

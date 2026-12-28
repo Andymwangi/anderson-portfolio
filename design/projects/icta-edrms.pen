@@ -1,0 +1,411 @@
+{
+  "version": "2.28",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "Page 1",
+      "children": [
+        {
+          "type": "frame",
+          "id": "Jcqkz",
+          "x": 0,
+          "y": 0,
+          "name": "Sign in · laptop",
+          "width": 1427.2,
+          "height": 892,
+          "fill": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "enabled": true,
+            "rotation": 180,
+            "size": {
+              "height": 1
+            },
+            "colors": [
+              {
+                "color": "#f9fafb",
+                "position": 0
+              },
+              {
+                "color": "#fefefe",
+                "position": 1
+              }
+            ]
+          },
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "gZPsr",
+              "x": 583.6,
+              "y": 45,
+              "name": "ICT Authority logo",
+              "width": 260,
+              "height": 95,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/icta-edrms/logo.png",
+                "mode": "contain"
+              }
+            },
+            {
+              "type": "text",
+              "id": "f8hVRW",
+              "x": 0,
+              "y": 162,
+              "name": "Electronic Document & Records ",
+              "width": 1427.2,
+              "fill": "#0066b3",
+              "fontFamily": "Arimo",
+              "fontSize": 31.2,
+              "fontWeight": "700",
+              "lineHeight": 1.25,
+              "textAlign": "center",
+              "content": "Electronic Document & Records Management System",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "text",
+              "id": "OXQGR",
+              "x": 0,
+              "y": 209,
+              "name": "Information & Communication Te",
+              "width": 1427.2,
+              "fill": "#4b5563",
+              "fontFamily": "Noto Sans",
+              "fontSize": 16.537499999999998,
+              "fontWeight": "400",
+              "lineHeight": 1.33,
+              "textAlign": "center",
+              "content": "Information & Communication Technology Authority",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "frame",
+              "id": "RD64x",
+              "x": 433.6,
+              "y": 272,
+              "name": "Sign in card",
+              "width": 560,
+              "height": 660,
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#0000001a",
+                "offset": {
+                  "x": 0,
+                  "y": 10
+                },
+                "blur": 25
+              },
+              "fill": "#ffffff",
+              "cornerRadius": 15,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "wXEPr",
+                  "x": 0,
+                  "y": 41,
+                  "name": "Welcome Back",
+                  "width": 560,
+                  "fill": "#111827",
+                  "fontFamily": "Arimo",
+                  "fontSize": 30,
+                  "fontWeight": "700",
+                  "lineHeight": 1.25,
+                  "textAlign": "center",
+                  "content": "Welcome Back",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "C4YjCW",
+                  "x": 0,
+                  "y": 92,
+                  "name": "Sign in to access the EDRMS",
+                  "width": 560,
+                  "fill": "#4b5563",
+                  "fontFamily": "Noto Sans",
+                  "fontSize": 16.537499999999998,
+                  "fontWeight": "400",
+                  "lineHeight": 1.33,
+                  "textAlign": "center",
+                  "content": "Sign in to access the EDRMS",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "path",
+                  "id": "THX0h",
+                  "x": 40,
+                  "y": 158,
+                  "name": "mail",
+                  "width": 20,
+                  "height": 20,
+                  "stroke": "#374151",
+                  "strokeWidth": 1.6666666666666667,
+                  "geometry": "M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-16a2 2 0 0 1-2-2v-12a2 2 0 0 1 2-2z m18 3l-8.97 5.7a1.94 1.94 0 0 1-2.06 0l-8.97-5.7",
+                  "viewBox": [
+                    0,
+                    0,
+                    24,
+                    24
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "CKHq2",
+                  "x": 67,
+                  "y": 157,
+                  "name": "Email Address",
+                  "width": 200,
+                  "fill": "#374151",
+                  "fontFamily": "Noto Sans",
+                  "fontSize": 16.537499999999998,
+                  "fontWeight": "600",
+                  "lineHeight": 1.33,
+                  "content": "Email Address",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "frame",
+                  "id": "T3mcM",
+                  "x": 40,
+                  "y": 188,
+                  "name": "Email field",
+                  "width": 480,
+                  "height": 52,
+                  "stroke": "#d1d5db",
+                  "strokeWidth": 1.25,
+                  "fill": "#ffffff",
+                  "cornerRadius": 10,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ui44G",
+                      "x": 16,
+                      "y": 14,
+                      "name": "firstname.lastname@ministry.go",
+                      "width": 400,
+                      "fill": "#6b7280",
+                      "fontFamily": "Noto Sans",
+                      "fontSize": 16.537499999999998,
+                      "fontWeight": "400",
+                      "lineHeight": 1.33,
+                      "content": "firstname.lastname@ministry.go.ke",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "qTPxr",
+                  "x": 40,
+                  "y": 272,
+                  "name": "lock",
+                  "width": 20,
+                  "height": 20,
+                  "stroke": "#374151",
+                  "strokeWidth": 1.6666666666666667,
+                  "geometry": "M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-14a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z m2 0v-4a5 5 0 0 1 10 0v4",
+                  "viewBox": [
+                    0,
+                    0,
+                    24,
+                    24
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "EX3qr",
+                  "x": 67,
+                  "y": 272,
+                  "name": "Password",
+                  "width": 200,
+                  "fill": "#374151",
+                  "fontFamily": "Noto Sans",
+                  "fontSize": 16.537499999999998,
+                  "fontWeight": "600",
+                  "lineHeight": 1.33,
+                  "content": "Password",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "frame",
+                  "id": "KhTS2",
+                  "x": 39,
+                  "y": 301,
+                  "name": "Password field",
+                  "width": 482,
+                  "height": 54,
+                  "stroke": "#0066b3",
+                  "strokeWidth": 3.5,
+                  "fill": "#ffffff",
+                  "cornerRadius": 11,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "path",
+                      "id": "xCTTC",
+                      "x": 446,
+                      "y": 17,
+                      "name": "eye",
+                      "width": 20,
+                      "height": 20,
+                      "stroke": "#9ca3af",
+                      "strokeWidth": 1.6666666666666667,
+                      "geometry": "M2.062 12.348a1 1 0 0 1 0-0.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 0.696 10.75 10.75 0 0 1-19.876 0m12.938-0.348a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
+                      "viewBox": [
+                        0,
+                        0,
+                        24,
+                        24
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "lieEY",
+                  "x": 40,
+                  "y": 384,
+                  "name": "Sign In",
+                  "width": 480,
+                  "height": 52,
+                  "fill": "#0066b3",
+                  "cornerRadius": 10,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "path",
+                      "id": "s0rDuj",
+                      "x": 195,
+                      "y": 14,
+                      "name": "log-in",
+                      "width": 24,
+                      "height": 24,
+                      "stroke": "#ffffff",
+                      "strokeWidth": 2,
+                      "geometry": "M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4m-5-4l5-5-5-5m5 5h-12",
+                      "viewBox": [
+                        0,
+                        0,
+                        24,
+                        24
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "PYb5D",
+                      "x": 229,
+                      "y": 14,
+                      "name": "Sign In",
+                      "width": 100,
+                      "fill": "#ffffff",
+                      "fontFamily": "Noto Sans",
+                      "fontSize": 16.537499999999998,
+                      "fontWeight": "600",
+                      "lineHeight": 1.33,
+                      "content": "Sign In",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "yXIRj",
+                  "x": 40,
+                  "y": 478,
+                  "name": "Line",
+                  "width": 166,
+                  "height": 1.25,
+                  "fill": "#d1d5db"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "lBMCB",
+                  "x": 353,
+                  "y": 478,
+                  "name": "Line",
+                  "width": 167,
+                  "height": 1.25,
+                  "fill": "#d1d5db"
+                },
+                {
+                  "type": "text",
+                  "id": "Eqq0e",
+                  "x": 0,
+                  "y": 467,
+                  "name": "or continue with",
+                  "width": 560,
+                  "fill": "#6b7280",
+                  "fontFamily": "Noto Sans",
+                  "fontSize": 16.537499999999998,
+                  "fontWeight": "400",
+                  "lineHeight": 1.33,
+                  "textAlign": "center",
+                  "content": "or continue with",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "frame",
+                  "id": "e5StJ",
+                  "x": 40,
+                  "y": 521,
+                  "name": "Login with Biometrics",
+                  "width": 480,
+                  "height": 64,
+                  "stroke": "#e5e7eb",
+                  "strokeWidth": 2.5,
+                  "fill": "#ffffff",
+                  "cornerRadius": 10,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "path",
+                      "id": "uUiwQ",
+                      "x": 127,
+                      "y": 20,
+                      "name": "fingerprint",
+                      "width": 25,
+                      "height": 25,
+                      "stroke": "#8b9099",
+                      "strokeWidth": 2.0833333333333335,
+                      "geometry": "M12 10a2 2 0 0 0-2 2c0 1.02-0.1 2.51-0.26 4m4.26-2.88c0 2.38 0 6.38-1 8.88m4.29-0.98c0.12-0.6 0.43-2.3 0.5-3.02m-15.79-6a10 10 0 0 1 18-6m-18 10h0.01m19.79 0c0.2-2 0.131-5.354 0-6m-16.8 9.5c0.5-1.5 1-4.5 1-7.5a6 6 0 0 1 0.34-2m2.31 12c0.21-0.66 0.45-1.32 0.57-2m-0.22-13.2a6 6 0 0 1 9 5.2v2",
+                      "viewBox": [
+                        0,
+                        0,
+                        24,
+                        24
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "LALyA",
+                      "x": 162,
+                      "y": 19,
+                      "name": "Login with Biometrics",
+                      "width": 260,
+                      "fill": "#8b9099",
+                      "fontFamily": "Noto Sans",
+                      "fontSize": 18.9,
+                      "fontWeight": "400",
+                      "lineHeight": 1.33,
+                      "content": "Login with Biometrics",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fileToken": "b0b3183e-4dec-421e-8e7c-37944eda5acd"
+}

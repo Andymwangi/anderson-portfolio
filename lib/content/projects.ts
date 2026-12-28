@@ -1,10 +1,6 @@
 import type { StaticImageData } from "next/image";
 import fdpCover from "@/public/projects/fdp-cover.jpg";
-import fdpFarmer from "@/public/projects/fdp-farmer.jpg";
-import fdpStaff from "@/public/projects/fdp-staff.jpg";
 import kanisaPhones from "@/public/projects/kanisa-phones.jpg";
-import kanisaHome from "@/public/projects/kanisa-home.jpg";
-import kanisaHousehold from "@/public/projects/kanisa-household.jpg";
 import kanisaCover from "@/public/projects/kanisa-cover.jpg";
 import fdpFarmerScreen from "@/public/projects/screens/fdp-farmer-home.jpg";
 import fdpScoutingScreen from "@/public/projects/screens/fdp-scouting.jpg";
@@ -15,13 +11,6 @@ import fdpFarmersScreen from "@/public/projects/screens/fdp-farmers.jpg";
 import fdpSyncScreen from "@/public/projects/screens/fdp-sync.jpg";
 import fdpMyFarmScreen from "@/public/projects/screens/fdp-my-farm.jpg";
 import fdpApprovalsScreen from "@/public/projects/screens/fdp-approvals.jpg";
-import kanisaPublicScreen from "@/public/projects/screens/kanisa-public.jpg";
-import kanisaMembersScreen from "@/public/projects/screens/kanisa-members.jpg";
-import kanisaJoinScreen from "@/public/projects/screens/kanisa-join.jpg";
-import kanisaProfileScreen from "@/public/projects/screens/kanisa-profile.jpg";
-import kanisaRollScreen from "@/public/projects/screens/kanisa-roll.jpg";
-import kanisaHouseholdScreen from "@/public/projects/screens/kanisa-household.jpg";
-import kanisaMyHouseholdScreen from "@/public/projects/screens/kanisa-my-household.jpg";
 import wakiliMatterScreen from "@/public/projects/screens/wakili-matter.jpg";
 import wakiliDocumentsScreen from "@/public/projects/screens/wakili-documents.jpg";
 import wakiliReviewScreen from "@/public/projects/screens/wakili-review.jpg";
@@ -29,31 +18,49 @@ import wakiliNewMatterScreen from "@/public/projects/screens/wakili-new-matter.j
 import wakiliCaseFileScreen from "@/public/projects/screens/wakili-case-file.jpg";
 import wakiliAffidavitScreen from "@/public/projects/screens/wakili-affidavit.jpg";
 import wakiliEngagementScreen from "@/public/projects/screens/wakili-engagement.jpg";
+import kanisaHomeScreen from "@/public/projects/screens/kanisa-home.jpg";
+import kanisaHomePhoneScreen from "@/public/projects/screens/kanisa-home-phone.jpg";
+import kanisaMembersPhoneScreen from "@/public/projects/screens/kanisa-members-phone.jpg";
+import kanisaBaptismsPhoneScreen from "@/public/projects/screens/kanisa-baptisms-phone.jpg";
+import kanisaMembersScreen from "@/public/projects/screens/kanisa-members.jpg";
+import kanisaMyHouseholdScreen from "@/public/projects/screens/kanisa-my-household.jpg";
+import kanisaBaptismsScreen from "@/public/projects/screens/kanisa-baptisms.jpg";
+import srcHomeScreen from "@/public/projects/screens/src-home.jpg";
+import farmcredHomeScreen from "@/public/projects/screens/farmcred-home.jpg";
+import farmcredHomePhoneScreen from "@/public/projects/screens/farmcred-home-phone.jpg";
+import farmcredSignUpScreen from "@/public/projects/screens/farmcred-sign-up.jpg";
+import farmcredFeaturesScreen from "@/public/projects/screens/farmcred-features.jpg";
+import farmcredPricingScreen from "@/public/projects/screens/farmcred-pricing.jpg";
+import farmcredHowScreen from "@/public/projects/screens/farmcred-how.jpg";
+import clmHomeScreen from "@/public/projects/screens/clm-home.jpg";
+import clmSignInPhoneScreen from "@/public/projects/screens/clm-sign-in-phone.jpg";
+import clmSignUpScreen from "@/public/projects/screens/clm-sign-up.jpg";
+import clmTeamScreen from "@/public/projects/screens/clm-team.jpg";
+import clmSignInScreen from "@/public/projects/screens/clm-sign-in.jpg";
+import utulivuHomeScreen from "@/public/projects/screens/utulivu-home.jpg";
+import utulivuHomePhoneScreen from "@/public/projects/screens/utulivu-home-phone.jpg";
+import utulivuCrisisScreen from "@/public/projects/screens/utulivu-crisis.jpg";
+import utulivuFeaturesScreen from "@/public/projects/screens/utulivu-features.jpg";
+import utulivuPricingPhoneScreen from "@/public/projects/screens/utulivu-pricing-phone.jpg";
+import utulivuPricingScreen from "@/public/projects/screens/utulivu-pricing.jpg";
+import usiuHomeScreen from "@/public/projects/screens/usiu-home.jpg";
+import jitumeHomeScreen from "@/public/projects/screens/jitume-home.jpg";
+import jitumeHomePhoneScreen from "@/public/projects/screens/jitume-home-phone.jpg";
+import jitumeHowPhoneScreen from "@/public/projects/screens/jitume-how-phone.jpg";
+import jitumeHowScreen from "@/public/projects/screens/jitume-how.jpg";
+import jitumeBriefScreen from "@/public/projects/screens/jitume-brief.jpg";
+import ictaSignInScreen from "@/public/projects/screens/icta-sign-in.jpg";
+import regisvaultDashboardScreen from "@/public/projects/screens/regisvault-dashboard.jpg";
+import regisvaultDashboardPhoneScreen from "@/public/projects/screens/regisvault-dashboard-phone.jpg";
+import regisvaultWelcomePhoneScreen from "@/public/projects/screens/regisvault-welcome-phone.jpg";
+import regisvaultWelcomeScreen from "@/public/projects/screens/regisvault-welcome.jpg";
+import regisvaultSignInScreen from "@/public/projects/screens/regisvault-sign-in.jpg";
 import wakili3601 from "@/public/wakili360-1.png";
-import wakili3602 from "@/public/wakili360-2.png";
-import wakili3603 from "@/public/wakili360-3.png";
-import srcLegal from "@/public/src-legal.png";
-import farmcred1 from "@/public/farmcred-1.png";
-import farmcred2 from "@/public/farmcred-2.png";
-import farmcred3 from "@/public/farmcred-3.png";
-import totalClm from "@/public/total-clm.png";
-import utulivu1 from "@/public/utulivu-1.png";
-import utulivu2 from "@/public/utulivu-2.png";
-import utulivu3 from "@/public/utulivu-3.png";
-import usiuCounselling from "@/public/usiu-counselling.png";
-import jitumeOmoka1 from "@/public/jitume-omoka-1.png";
-import jitumeOmoka2 from "@/public/jitume-omoka-2.png";
-import jitumeOmoka3 from "@/public/jitume-omoka-3.png";
-import ictaEdrms from "@/public/icta-edrms.png";
-import regisvault from "@/public/regisvault.png";
 
 export type Shot = {
   image: StaticImageData;
   /** Describes what the screenshot shows, for screen readers. */
   alt: string;
-  caption: string;
-  /** Enlarges a screenshot that has empty browser margins on both sides. */
-  zoom?: number;
 };
 
 /** Screens shown on 3D devices. The first one starts at the front. */
@@ -73,9 +80,10 @@ export type Project = {
   category: string;
   /** Artwork for the two lead tiles on the home page. */
   cover?: StaticImageData;
-  shots: [Shot, ...Shot[]];
-  /** 3D sets for the opened project: one at the top, one lower down in place of the flat screenshots. */
-  scenes?: [Scene, Scene];
+  /** Used for smaller tiles and link previews. */
+  shot: Shot;
+  /** 3D sets for the opened project: one at the top and, where there are enough screens, one lower down. */
+  scenes: [Scene, Scene?];
   overview: string;
   challenge: string;
   solution: string;
@@ -94,11 +102,7 @@ export const projects: Project[] = [
     client: "Tradecare Africa",
     category: "Mobile and web platform",
     cover: fdpCover,
-    shots: [
-      { image: fdpCover, alt: "Four Farm Data Pod phone screens showing the offline home, sync, farmers list and farmer app.", caption: "Offline home, sync, farmers list and the farmer’s app" },
-      { image: fdpFarmer, alt: "Farm Data Pod phone screens for a farmer's home and farm, and for pest scouting.", caption: "Farmer home, My farm, and pest scouting for field officers" },
-      { image: fdpStaff, alt: "Farm Data Pod phone screens for a hub coordinator working offline, approvals and a field task list.", caption: "Hub coordinator offline, approvals, and the field task list" },
-    ],
+    shot: { image: fdpCover, alt: "Four Farm Data Pod phone screens showing the offline home, sync, farmers list and farmer app." },
     scenes: [
       {
         background: "linear-gradient(150deg, #0f5c38, #0b4028)",
@@ -150,27 +154,23 @@ export const projects: Project[] = [
     owner: "My own product",
     category: "Web and mobile platform",
     cover: kanisaCover,
-    shots: [
-      { image: kanisaPhones, alt: "Kanisa360 phone screens showing members, a member profile and a join request.", caption: "Members, a member profile and a join request on a phone" },
-      { image: kanisaHome, alt: "The Kanisa360 public home page on a computer.", caption: "The public site" },
-      { image: kanisaHousehold, alt: "The Kanisa360 screen for managing a household on a computer.", caption: "Managing a household on a computer" },
-    ],
+    shot: { image: kanisaPhones, alt: "Kanisa360 phone screens showing the public site, the members list and the baptism register." },
     scenes: [
       {
-        background: "linear-gradient(150deg, #5b3191, #3b1f63)",
+        background: "linear-gradient(150deg, #a9552f, #3a1f14)",
         devices: [
-          { kind: "laptop", image: kanisaPublicScreen, alt: "The Kanisa360 public home page.", caption: "Public site" },
-          { kind: "phone", image: kanisaMembersScreen, alt: "The members list, with join requests waiting.", caption: "Members" },
-          { kind: "phone", image: kanisaJoinScreen, alt: "A join request waiting for the vicar.", caption: "Join request" },
-          { kind: "phone", image: kanisaProfileScreen, alt: "A member's profile, with their household.", caption: "Member profile" },
+          { kind: "laptop", image: kanisaHomeScreen, alt: "The church management system's public home page, for the Diocese of Nairobi.", caption: "Public site" },
+          { kind: "phone", image: kanisaHomePhoneScreen, alt: "The public home page on a phone.", caption: "Public site on a phone" },
+          { kind: "phone", image: kanisaMembersPhoneScreen, alt: "The members list on a phone, with filters for active and transferred members.", caption: "Members" },
+          { kind: "phone", image: kanisaBaptismsPhoneScreen, alt: "The baptism register on a phone, with approved entries and a draft waiting.", caption: "Baptism register" },
         ],
       },
       {
-        background: "linear-gradient(150deg, #5b3191, #3b1f63)",
+        background: "linear-gradient(150deg, #a9552f, #3a1f14)",
         devices: [
-          { kind: "laptop", image: kanisaRollScreen, alt: "The parish roll on a computer, with totals and a table of members.", caption: "Parish roll" },
+          { kind: "laptop", image: kanisaMembersScreen, alt: "The members list on a computer, with search and filters.", caption: "Members on a computer" },
           { kind: "phone", image: kanisaMyHouseholdScreen, alt: "A church member's own view of their household.", caption: "My household" },
-          { kind: "laptop", image: kanisaHouseholdScreen, alt: "Managing the people in one household on a computer.", caption: "Managing a household" },
+          { kind: "laptop", image: kanisaBaptismsScreen, alt: "The baptism register on a computer, with book and page numbers.", caption: "Baptism register on a computer" },
         ],
       },
     ],
@@ -203,11 +203,7 @@ export const projects: Project[] = [
     status: "In development",
     client: "Vortex Digital Labs",
     category: "SaaS Platform",
-    shots: [
-      { image: wakili3601, alt: "Wakili360 home page reading 'Run your entire practice from one calm, well-ordered set of chambers', beside a matter file where the AI layer flags a date mismatch and cites the two source documents it read.", caption: "Home page: the practice suite for Kenyan law" },
-      { image: wakili3602, alt: "Court diary section titled 'Never miss a court date', showing a week view with a Court of Appeal ruling and the nearest statutory limitation at 214 days.", caption: "Court diary: statutory limitation tracking" },
-      { image: wakili3603, alt: "Matters and litigation feature page listing open matters by court, tagged Limitation of Actions Act (Cap 22), ARO fee scale and Advocates Act.", caption: "Matters & litigation: intake to judgment" },
-    ],
+    shot: { image: wakili3601, alt: "Wakili360 home page reading 'Run your entire practice from one calm, well-ordered set of chambers', beside a matter file where the AI layer flags a date mismatch and cites the two source documents it read." },
     scenes: [
       {
         background: "linear-gradient(135deg, #6b4a24, #33241a)",
@@ -259,8 +255,14 @@ export const projects: Project[] = [
     status: "Live",
     client: "Salaries and Remuneration Commission (SRC)",
     category: "Enterprise System",
-    shots: [
-      { image: srcLegal, alt: "SRC Kenya Legal and Contract Management System landing page, with Access System and Create Account buttons over a photo of the scales of justice", caption: "" },
+    shot: { image: srcHomeScreen, alt: "SRC Kenya Legal and Contract Management System landing page, with Access System and Create Account buttons over a photo of the scales of justice." },
+    scenes: [
+      {
+        background: "linear-gradient(150deg, #8a6a12, #33260a)",
+        devices: [
+          { kind: "laptop", image: srcHomeScreen, alt: "SRC Kenya Legal and Contract Management System landing page, with Access System and Create Account buttons over a photo of the scales of justice.", caption: "Home page" },
+        ],
+      },
     ],
     overview: "The SRC Legal Management System is a mission-critical enterprise platform deployed at the Salaries and Remuneration Commission of Kenya. It brings together two powerful modules — a Legal Case Management System and a Contract Lifecycle Management (CLM) System — under a single, secure, role-based platform. Legal officers can create digitally traceable cases, manage all case activities, monitor hearing schedules and judgements, handle post-litigation activities, and track workload across the department. The CLM module manages every stage of a contract's life from creation to archival, incorporating digital signature workflows, obligation tracking, negotiation records, performance monitoring and automated renewal alerts.",
     challenge: "SRC's legal department operated largely on paper-based processes and disconnected spreadsheets, making it extremely difficult to track the real-time status of ongoing cases, enforce accountability for case milestones, and manage a growing volume of institutional contracts with multiple parties. There was no single source of truth for legal officers, leading to missed deadlines, duplicated effort and compliance risks.",
@@ -289,10 +291,24 @@ export const projects: Project[] = [
     status: "In development",
     client: "Vortex Digital Labs",
     category: "AI & ML Platform",
-    shots: [
-      { image: farmcred1, alt: "FarmCred home page over a wheat field at golden hour, reading 'Credit that starts with the farm, not the paperwork.'", caption: "Home page: credit from the farm, not the paperwork" },
-      { image: farmcred2, alt: "Section titled 'What a FarmCred score is made of', listing the four evidence types: farm and crop records, sensor readings, field imagery and yield and risk models.", caption: "Scoring: the four kinds of evidence" },
-      { image: farmcred3, alt: "Features page reading 'Everything a season leaves behind, kept', describing how records, sensors and imagery feed a score and the score feeds a lending workflow.", caption: "Features: four connected tools" },
+    shot: { image: farmcredHomeScreen, alt: "FarmCred home page over a wheat field at golden hour, reading 'Credit that starts with the farm, not the paperwork.'" },
+    scenes: [
+      {
+        background: "linear-gradient(150deg, #3f6b3a, #1c3320)",
+        devices: [
+          { kind: "laptop", image: farmcredHomeScreen, alt: "FarmCred home page over a wheat field at golden hour, reading 'Credit that starts with the farm, not the paperwork.'", caption: "Home page" },
+          { kind: "phone", image: farmcredHomePhoneScreen, alt: "The FarmCred home page on a phone.", caption: "Home page on a phone" },
+          { kind: "phone", image: farmcredSignUpScreen, alt: "The form for creating a FarmCred account on a phone.", caption: "Create an account" },
+        ],
+      },
+      {
+        background: "linear-gradient(150deg, #3f6b3a, #1c3320)",
+        devices: [
+          { kind: "laptop", image: farmcredFeaturesScreen, alt: "The features page, on how records, sensors and imagery feed a score.", caption: "Features" },
+          { kind: "phone", image: farmcredPricingScreen, alt: "The pricing page on a phone.", caption: "Pricing" },
+          { kind: "laptop", image: farmcredHowScreen, alt: "The page explaining how FarmCred works, step by step.", caption: "How it works" },
+        ],
+      },
     ],
     overview: "FarmCred is built on a single premise: credit should start with the farm, not the paperwork. The platform turns farm records, sensor readings and field imagery into a credit score a lender can read and act on. Four data streams feed the model. Farmers register a farm, map its boundaries and record the crops in the ground, then accumulate expenses and harvest history across the season. Field devices log soil moisture, temperature and rainfall over time rather than as a single self-reported snapshot. Photographs of the farm are analysed for crop cover, plant health and visible risk. Yield and risk models predict expected harvest and exposure from those inputs, and are refreshed each season. The output is a score with its reasoning attached, so the farmer sees exactly what the lender sees. On the lending side, a dedicated workspace lets institutions score applicants against verified field data, review and approve applications in one place, disburse to mobile money, and export portfolio reports to PDF or Excel. Repayment schedules follow the crop calendar rather than the calendar month.",
     challenge: "Smallholder farming across East Africa is largely uncreditworthy on paper. A farmer with a productive plot, a reliable harvest history and genuine repayment capacity typically has no land title to pledge, no formal financial statements and no transaction record a bank can score. Lenders are not being unreasonable in declining — they have nothing to assess. The result is a well-known deadlock: farmers cannot borrow to expand, so they never generate the formal record that would let them borrow. Where agricultural lending does happen, repayment is usually scheduled as monthly instalments that bear no relationship to when a crop actually pays out, which turns a solvent farmer into a defaulter for reasons of timing alone.",
@@ -324,8 +340,23 @@ export const projects: Project[] = [
     status: "Live",
     client: "TotalEnergies Kenya",
     category: "Enterprise System",
-    shots: [
-      { image: totalClm, alt: "TotalEnergies Contract Management landing page, with Request Access and Employee Sign In buttons beside a contract illustration", caption: "", zoom: 1.066 },
+    shot: { image: clmHomeScreen, alt: "TotalEnergies Contract Management landing page, with Request Access and Employee Sign In buttons beside a contract illustration." },
+    scenes: [
+      {
+        background: "linear-gradient(150deg, #a32a2a, #3a1212)",
+        devices: [
+          { kind: "laptop", image: clmHomeScreen, alt: "TotalEnergies Contract Management landing page, with Request Access and Employee Sign In buttons beside a contract illustration.", caption: "Home page" },
+          { kind: "phone", image: clmSignInPhoneScreen, alt: "The employee sign-in form on a phone.", caption: "Sign in on a phone" },
+          { kind: "phone", image: clmSignUpScreen, alt: "The form for creating an account on a phone.", caption: "Create an account" },
+        ],
+      },
+      {
+        background: "linear-gradient(150deg, #a32a2a, #3a1212)",
+        devices: [
+          { kind: "laptop", image: clmTeamScreen, alt: "The team collaboration section, listing the contract repository, compliance tracking and approvals.", caption: "Team collaboration" },
+          { kind: "laptop", image: clmSignInScreen, alt: "The sign-in page on a computer, beside a photo of a TotalEnergies station at night.", caption: "Sign in" },
+        ],
+      },
     ],
     overview: "The TotalEnergies Contract Lifecycle Management System is an enterprise-grade platform built to digitise and manage the full lifecycle of TotalEnergies Kenya's contract portfolio. The system ingests existing scanned hard-copy contracts and converts them into digitally traceable records, automatically categorising each contract by type and associated parties. A powerful notification engine monitors key contract milestones — including expiry dates, renewal windows, and obligation deadlines — and dispatches automated alerts to responsible stakeholders. The platform also surfaces comprehensive contract performance metrics and manages renewal obligations to ensure no contract lapses without deliberate action.",
     challenge: "TotalEnergies Kenya managed a large portfolio of contracts that existed predominantly as scanned PDFs and physical documents, making it impossible to programmatically track expiry dates, renewal obligations or performance milestones at scale. Critical contract deadlines were being missed, and there was no centralised view of the organisation's contractual commitments and liabilities.",
@@ -354,10 +385,24 @@ export const projects: Project[] = [
     status: "In development",
     client: "Vortex Digital Labs",
     category: "AI & ML Platform",
-    shots: [
-      { image: utulivu1, alt: "Utulivu home page reading 'You deserve to feel better. Peace begins here.', with Crisis Support pinned in the navigation and the promise of compassionate, personalised mental health support.", caption: "Home page: peace begins here" },
-      { image: utulivu2, alt: "Features overview titled 'Everything You Need for Mental Wellness', spanning AI, therapy, community and growth, with 24/7 AI availability, six or more integrated tools and everything encrypted by default.", caption: "Features: AI, therapy, community, growth" },
-      { image: utulivu3, alt: "AI companion section explaining an evidence-based assistant that is always available and never judgmental, adapts to the user's needs, and is grounded in CBT and mindfulness.", caption: "AI companion: grounded in CBT" },
+    shot: { image: utulivuHomeScreen, alt: "Utulivu home page reading 'You deserve to feel better. Peace begins here.', with Crisis Support pinned in the navigation." },
+    scenes: [
+      {
+        background: "linear-gradient(150deg, #b25538, #4c2417)",
+        devices: [
+          { kind: "laptop", image: utulivuHomeScreen, alt: "Utulivu home page reading 'You deserve to feel better. Peace begins here.', with Crisis Support pinned in the navigation.", caption: "Home page" },
+          { kind: "phone", image: utulivuHomePhoneScreen, alt: "The Utulivu home page on a phone.", caption: "Home page on a phone" },
+          { kind: "phone", image: utulivuCrisisScreen, alt: "The crisis support page on a phone, with buttons to start a chat or call 999 and 112.", caption: "Crisis support" },
+        ],
+      },
+      {
+        background: "linear-gradient(150deg, #b25538, #4c2417)",
+        devices: [
+          { kind: "laptop", image: utulivuFeaturesScreen, alt: "The features page, covering the AI companion, therapy and community.", caption: "Features" },
+          { kind: "phone", image: utulivuPricingPhoneScreen, alt: "The pricing page on a phone, starting with the free plan.", caption: "Pricing on a phone" },
+          { kind: "laptop", image: utulivuPricingScreen, alt: "The pricing page, with free, premium, pro, family and enterprise plans.", caption: "Pricing" },
+        ],
+      },
     ],
     overview: "Utulivu — Swahili for calm — is a mental health platform built on the premise that peace begins somewhere reachable. It pairs an AI companion with access to licensed human therapists rather than treating either as sufficient alone. The AI companion adapts to the user, curating cognitive behavioural exercises, meditation and focus work around what that person is actually carrying. Therapist matching connects users to licensed professionals by specialisation and need, over video, audio or chat. Emotional pattern tracking surfaces triggers and progress through analytics rather than leaving users to interpret their own mood history. Guided self-help programmes are authored by clinical psychologists. Mazungumzo — conversational journaling — lets a user write the way they would talk, with AI drawing insight back out of it. A weekly wellness digest handles proactive check-ins and goal coaching, and family plans add a shared calendar and household wellness view. Onboarding is deliberately short: create an account in under two minutes, complete a wellness assessment, receive a personalised plan, begin. Billing runs on M-Pesa and Airtel Money at KES 599 monthly for Premium, KES 999 for Pro, and KES 1,499 for a Family plan covering up to five members.",
     challenge: "Mental health support in Kenya fails on access long before it fails on clinical quality. Therapy is priced beyond most people who need it, concentrated in a handful of urban centres, and carries enough stigma that many will not walk into a building to seek it. The global apps that fill the gap are built for a different user entirely: they price in dollars against card payments most Kenyans do not hold, assume broadband, and deliver culturally distant content in English only. The practical failure is infrastructural as much as cultural — an app that needs a stable connection to render is unusable on the 2G and 3G networks much of the country actually runs on, and useless on a feature phone. And an AI companion in this domain carries real clinical risk: a system that responds to a user in crisis with generic encouragement is not merely unhelpful.",
@@ -390,8 +435,14 @@ export const projects: Project[] = [
     status: "Live",
     client: "United States International University Africa (USIU-Africa)",
     category: "Enterprise System",
-    shots: [
-      { image: usiuCounselling, alt: "USIU-Africa Counseling and Wellbeing landing page headed Mental Health Matters, with figures for sessions completed, people supported and satisfaction", caption: "" },
+    shot: { image: usiuHomeScreen, alt: "USIU-Africa Counseling and Wellbeing landing page headed Mental Health Matters, with figures for sessions completed, people supported and satisfaction." },
+    scenes: [
+      {
+        background: "linear-gradient(150deg, #3a4390, #171a3f)",
+        devices: [
+          { kind: "laptop", image: usiuHomeScreen, alt: "USIU-Africa Counseling and Wellbeing landing page headed Mental Health Matters, with figures for sessions completed, people supported and satisfaction.", caption: "Home page" },
+        ],
+      },
     ],
     overview: "The USIU E-Counselling Platform is a secure mental health support application designed exclusively for the USIU-Africa community. The system allows students and staff to book appointments with their assigned or preferred counsellors — choosing between in-person physical sessions and virtual video meetings — and then track the progression of their counselling journey through the application. Contributions to this platform included a comprehensive UI/UX overhaul to modernise the interface, improve accessibility and elevate the overall user experience, as well as the addition of new feature modules that extend the platform's therapeutic capabilities and administrative workflows.",
     challenge: "The existing counselling platform had an ageing interface that felt clinical and uninviting, discouraging voluntary uptake among students who needed support. Administrative workflows for counsellors were manual, and the system lacked features to support the evolving needs of a modern university wellness centre.",
@@ -419,10 +470,23 @@ export const projects: Project[] = [
     status: "In development",
     client: "Vortex Digital Labs",
     category: "Full Stack App",
-    shots: [
-      { image: jitumeOmoka1, alt: "Jitume Omoka home page reading 'Film your dream. Win cash to learn the skill for it', with the three-step Record, Submit and Win cards and a KES 113,500 prize pool paid via M-PESA.", caption: "Home page: record, submit, win" },
-      { image: jitumeOmoka2, alt: "Section titled 'Your story deserves a national stage', reaching young Kenyans from Nairobi to Kisumu and Mombasa to Eldoret.", caption: "Built for Kenya: Nairobi to Eldoret" },
-      { image: jitumeOmoka3, alt: "Strong answer examples across agribusiness, tech and e-commerce, creative and fashion, and trade and services, each naming a dream and the one skill needed to reach it.", caption: "What wins: specific beats generic" },
+    shot: { image: jitumeHomeScreen, alt: "Jitume Omoka home page reading 'Film your dream. Win cash to learn the skill for it', with the Record, Submit and Win steps." },
+    scenes: [
+      {
+        background: "linear-gradient(150deg, #a86d10, #38240a)",
+        devices: [
+          { kind: "laptop", image: jitumeHomeScreen, alt: "Jitume Omoka home page reading 'Film your dream. Win cash to learn the skill for it', with the Record, Submit and Win steps.", caption: "Home page" },
+          { kind: "phone", image: jitumeHomePhoneScreen, alt: "The Jitume Omoka home page on a phone.", caption: "Home page on a phone" },
+          { kind: "phone", image: jitumeHowPhoneScreen, alt: "The page on a phone explaining the four steps from idea to entry.", caption: "How it works on a phone" },
+        ],
+      },
+      {
+        background: "linear-gradient(150deg, #a86d10, #38240a)",
+        devices: [
+          { kind: "laptop", image: jitumeHowScreen, alt: "The page explaining the four steps from idea to entry.", caption: "How it works" },
+          { kind: "laptop", image: jitumeBriefScreen, alt: "The brief for entrants: two questions about their dream and what they need to learn.", caption: "The brief" },
+        ],
+      },
     ],
     overview: "Jitume Omoka — hustle to make it — runs the Dream Big Challenge, a national competition inviting Kenyan youth aged 18 to 35 to film their dream and win cash to learn the skill for it. The brief is deliberately narrow: two questions, one honest answer, a vertical video of 30 seconds to 2 minutes at 480p or better, in Swahili, English or a mix of the two. Entrants create an account, verify their phone with a one-time SMS code, and upload. The platform handles submission intake and media validation, entrant identity verification, judging against published criteria, and payout of a KES 113,500 prize pool to the top ten placed winners straight to their registered M-PESA numbers — KES 25,000 for first, 20,000 for second, 15,000 for third and 5,000 each from fourth to tenth. Winners are announced publicly and the top ten also receive a six-month Pro subscription when the wider learning platform launches. Reach is built around the whole country rather than the capital, with entrants across Nairobi, Kisumu, Mombasa and Eldoret.",
     challenge: "A youth competition that pays real money out to strangers over mobile money is a trust and integrity problem long before it is a video problem. Entries arrive from phones on constrained networks as large media files, so intake has to be tolerant of slow and interrupted uploads while still enforcing hard format rules on duration, aspect ratio and resolution. Every entrant must be uniquely identifiable, because a single person entering repeatedly under different handles corrupts both the judging and the payout. Payout itself is unforgiving: money moving to a phone number is effectively irreversible, so the number that receives a prize must be the verified number that submitted the entry. And judging has to stay credible in public — a competition where entrants suspect that production budget beats storytelling loses the very people it exists to reach.",
@@ -454,8 +518,14 @@ export const projects: Project[] = [
     status: "Live",
     client: "Information and Communications Technology Authority (ICTA)",
     category: "Enterprise System",
-    shots: [
-      { image: ictaEdrms, alt: "ICT Authority EDRMS sign-in screen with email, password and biometric login options", caption: "" },
+    shot: { image: ictaSignInScreen, alt: "ICT Authority EDRMS sign-in screen with email, password and biometric login options." },
+    scenes: [
+      {
+        background: "linear-gradient(150deg, #0066b3, #06304f)",
+        devices: [
+          { kind: "laptop", image: ictaSignInScreen, alt: "ICT Authority EDRMS sign-in screen with email, password and biometric login options.", caption: "Sign in" },
+        ],
+      },
     ],
     overview: "As part of the broader ICTA Electronic Document and Records Management System (EDRMS) engagement, the Contract Management Module and the Asset & Inventory Module were designed and developed. The Contract module integrates seamlessly into ICTA's document management ecosystem, providing structured contract creation, workflow-driven review and approval processes, digital signing, expiry tracking and obligation management. The Asset & Inventory module delivers a centralised register for all ICT and physical assets across ICTA, supporting asset tagging, location tracking, assignment to staff, maintenance scheduling and depreciation monitoring — giving ICTA leadership accurate, real-time visibility into the organisation's asset estate.",
     challenge: "ICTA's EDRMS lacked structured modules for managing the institution's contractual obligations and physical asset inventory. Contracts were tracked in disparate spreadsheets and asset records were inconsistent, creating audit risks and operational inefficiencies for a technology authority responsible for national ICT infrastructure.",
@@ -484,8 +554,23 @@ export const projects: Project[] = [
     status: "Completed",
     client: "Office of the Registrar of Political Parties",
     category: "Full Stack App",
-    shots: [
-      { image: regisvault, alt: "RegisVault dashboard showing total files, storage used, departments and a breakdown by file type", caption: "" },
+    shot: { image: regisvaultDashboardScreen, alt: "RegisVault dashboard showing total files, storage used, departments and a breakdown by file type." },
+    scenes: [
+      {
+        background: "linear-gradient(150deg, #b3232b, #3a0d12)",
+        devices: [
+          { kind: "laptop", image: regisvaultDashboardScreen, alt: "RegisVault dashboard showing total files, storage used, departments and a breakdown by file type.", caption: "Dashboard" },
+          { kind: "phone", image: regisvaultDashboardPhoneScreen, alt: "The RegisVault dashboard on a phone.", caption: "Dashboard on a phone" },
+          { kind: "phone", image: regisvaultWelcomePhoneScreen, alt: "The RegisVault welcome page on a phone.", caption: "Welcome page on a phone" },
+        ],
+      },
+      {
+        background: "linear-gradient(150deg, #b3232b, #3a0d12)",
+        devices: [
+          { kind: "laptop", image: regisvaultWelcomeScreen, alt: "The welcome page, introducing secure files, role-based access and team collaboration.", caption: "Welcome page" },
+          { kind: "laptop", image: regisvaultSignInScreen, alt: "The RegisVault sign-in page on a computer.", caption: "Sign in" },
+        ],
+      },
     ],
     overview: "RegisVault was developed for the Office of the Registrar of Political Parties (ORPP) Kenya to digitise their massive archives of political party documentation and enable secure, searchable access.",
     challenge: "ORPP was drowning in physical paperwork with over 75 registered political parties, leading to document retrieval delays of up to 3 days and security vulnerabilities.",
@@ -502,7 +587,6 @@ export const projects: Project[] = [
       "Appwrite",
       "Docker"
     ],
-    url: "https://regisvault.vercel.app/",
   },
 ];
 

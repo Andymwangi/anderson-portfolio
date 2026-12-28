@@ -6,7 +6,7 @@ import { FullView } from "@/components/project/full-view";
 import { Laptop } from "@/components/project/laptop";
 import type { Scene } from "@/lib/content/projects";
 
-/** Where a device stands by its place in the ring: front, right, then left. Any others wait behind the front one. */
+/** Where a device stands by its place in the ring: front, right, then left. Any others wait behind the front one, and one of two stands on the left. */
 const FRONT = "translate3d(0, 0, 6cqw)";
 const RIGHT = "translate3d(var(--side), 0, -8cqw) rotateY(-24deg)";
 const LEFT = "translate3d(calc(var(--side) * -1), 0, -8cqw) rotateY(24deg)";
@@ -19,8 +19,8 @@ const LAYERS = [1, 2, 3, 4, 5];
 function place(index: number, front: number, count: number) {
   const turn = (index - front + count) % count;
   if (turn === 0) return FRONT;
-  if (turn === 1) return RIGHT;
-  return turn === count - 1 ? LEFT : BEHIND;
+  if (turn === count - 1) return LEFT;
+  return turn === 1 ? RIGHT : BEHIND;
 }
 
 /** Project screens on 3D devices. Moving the mouse or dragging tilts them, and selecting one brings it forward. */
@@ -151,7 +151,7 @@ export function Stage({ scene, eager }: { scene: Scene; eager?: boolean }) {
             View full size
           </button>
         </span>
-        <span>Move or drag to tilt. Select a screen to bring it forward.</span>
+        <span>Move or drag to tilt.{devices.length > 1 && " Select a screen to bring it forward."}</span>
       </figcaption>
       {full && <FullView device={devices[front]} onClose={() => setFull(false)} />}
     </figure>
