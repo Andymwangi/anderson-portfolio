@@ -19,14 +19,17 @@ export default function HomePage() {
       <Header />
       <main>
         <Intro />
-        <Tabs />
-        <Work />
-        <Experience />
-        <Services />
-        <Stack />
-        <Education />
-        <About />
-        <Contact />
+        <Tabs
+          content={{
+            work: <Work />,
+            experience: <Experience />,
+            services: <Services />,
+            stack: <Stack />,
+            education: <Education />,
+            about: <About />,
+            contact: <Contact />,
+          }}
+        />
       </main>
       <Footer />
     </Sheet>

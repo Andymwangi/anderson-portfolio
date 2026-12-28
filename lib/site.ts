@@ -23,4 +23,13 @@ export const sections = [
   { id: "education", label: "Education" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
-];
+] as const;
+
+export type SectionId = (typeof sections)[number]["id"];
+
+/** Every section in its usual order, beginning with the given one and coming round to the ones before it. */
+export function sectionsFrom(first: SectionId): SectionId[] {
+  const ids = sections.map(({ id }) => id);
+  const start = ids.indexOf(first);
+  return [...ids.slice(start), ...ids.slice(0, start)];
+}
