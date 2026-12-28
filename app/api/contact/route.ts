@@ -41,8 +41,16 @@ export async function POST(request: Request) {
     return reply(503, "The form is not available right now. Please email me directly.");
   }
 
-  const { name, email, service, budget, timeline, message } = parsed.data;
-  const budgetLabel = BUDGET_OPTIONS.find((option) => option.value === budget)?.label ?? budget;
+  const { data } = parsed;
+  const { name, email, message } = data;
+  const details =
+    data.kind === "project"
+      ? [
+          `Service: ${data.service}`,
+          `Budget: ${BUDGET_OPTIONS.find((option) => option.value === data.budget)?.label ?? data.budget}`,
+          `When to talk: ${data.timeline}`,
+        ]
+      : ["About: a role"];
   try {
     const transport = nodemailer.createTransport({
       host: "smtp.gmail.com",
@@ -56,13 +64,11 @@ export async function POST(request: Request) {
       from: { name: "Portfolio contact form", address: user },
       to: user,
       replyTo: { name, address: email },
-      subject: `${service}: enquiry from ${name}`,
+      subject: `${data.kind === "project" ? data.service : "Role"}: enquiry from ${name}`,
       text: [
         `Name: ${name}`,
         `Email: ${email}`,
-        `Service: ${service}`,
-        `Budget: ${budgetLabel}`,
-        `When to talk: ${timeline}`,
+        ...details,
         "",
         message,
       ].join("\n"),

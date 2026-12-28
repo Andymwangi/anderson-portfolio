@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import type { ContactDraft } from "@/lib/contact";
 import { readSavedEnquiry, saveEnquiry, sendSavedEnquiry } from "./saved-enquiry";
 
-const draft = { name: "Jane", email: "jane@example.com", service: "Other", budget: "discuss", timeline: "Within 30 days", message: "Hello from the field." };
+const draft: ContactDraft = { kind: "project", name: "Jane", email: "jane@example.com", service: "Other", budget: "discuss", timeline: "Within 30 days", message: "Hello from the field." };
 const store = new Map<string, string>();
 const respond = (status: number, body: object = {}) => vi.fn(async () => new Response(JSON.stringify(body), { status }));
 
@@ -22,6 +23,18 @@ beforeEach(() => {
 });
 
 afterEach(() => vi.unstubAllGlobals());
+
+it("reads a message saved before roles were added as a project", () => {
+  const { kind, ...older } = draft;
+  store.set("saved-enquiry", JSON.stringify(older));
+  expect(readSavedEnquiry()).toEqual({ ...older, kind });
+});
+
+it("keeps a role message as a role", () => {
+  const role: ContactDraft = { ...draft, kind: "role", service: "", budget: "", timeline: "" };
+  saveEnquiry(role);
+  expect(readSavedEnquiry()).toEqual(role);
+});
 
 it("does nothing when no message is waiting", async () => {
   const fetch = respond(200);

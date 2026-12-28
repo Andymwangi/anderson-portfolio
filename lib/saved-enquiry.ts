@@ -18,7 +18,9 @@ export function readSavedEnquiry(): ContactDraft | null {
     const value: unknown = JSON.parse(localStorage.getItem(KEY) ?? "null");
     if (typeof value !== "object" || value === null) return null;
     const saved = value as Record<string, unknown>;
-    return CONTACT_FIELDS.every((field) => typeof saved[field] === "string") ? (saved as ContactDraft) : null;
+    if (!CONTACT_FIELDS.every((field) => typeof saved[field] === "string")) return null;
+    // Messages saved before roles were added have no kind.
+    return { ...(saved as ContactDraft), kind: saved.kind === "role" ? "role" : "project" };
   } catch {
     return null;
   }

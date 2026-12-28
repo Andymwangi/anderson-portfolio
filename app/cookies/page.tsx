@@ -26,7 +26,7 @@ export default function CookiesPage() {
       <h2>Saved message (local storage)</h2>
       <p>
         If you send the contact form without a connection, your message is kept in <strong>localStorage</strong> under the
-        key <code>saved-enquiry</code>. It is sent when the connection returns, then removed. Clearing this site&apos;s data
+        key <code>saved-enquiry</code>. It is sent from the contact page when the connection returns, then removed. Clearing this site&apos;s data
         deletes it before it is sent.
       </p>
 

@@ -5,7 +5,6 @@ const moved = {
   "/experience": "/#experience",
   "/certifications": "/#education",
   "/projects": "/#work",
-  "/contact": "/#contact",
   "/Anderson%20Mwangi%20Junior%20Full%20stack%20%20Resume%20\\(1\\).pdf": "/Anderson-Mwangi-Resume.pdf",
 };
 
