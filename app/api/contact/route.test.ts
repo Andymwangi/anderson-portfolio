@@ -22,6 +22,7 @@ vi.mock("nodemailer", async (original) => {
 });
 
 const valid = {
+  kind: "project",
   name: "Jane Doe",
   email: "jane@example.com",
   service: "Cloud & DevOps",
@@ -70,6 +71,31 @@ describe("POST /api/contact", () => {
     expect(sent[0]).toContain("Subject: Cloud & DevOps: enquiry from Jane Doe");
     expect(sent[0]).toContain("When to talk: Within 30 days");
     expect(sent[0]).toContain(valid.message);
+  });
+
+  it("sends a message about a role without project details", async () => {
+    const { kind, service, budget, timeline, ...person } = valid;
+    expect(kind).toBe("project");
+    // The form sends its empty project fields too.
+    for (const extra of [{}, { service: "", budget: "", timeline: "" }, { service, budget, timeline }]) {
+      expect((await post({ ...person, ...extra, kind: "role" })).status).toBe(200);
+      const mail = sent.at(-1);
+      expect(mail).toContain("Subject: Role: enquiry from Jane Doe");
+      expect(mail).toContain(valid.message);
+      expect(mail).not.toMatch(/Service:|Budget:|When to talk:/);
+    }
+  });
+
+  it("treats a message without a kind as a project", async () => {
+    const { kind: _, ...older } = valid;
+    expect((await post(older)).status).toBe(200);
+    expect(sent[0]).toContain("Subject: Cloud & DevOps: enquiry from Jane Doe");
+    expect((await post({ ...older, service: "" })).body.errors).toHaveProperty("service");
+  });
+
+  it("rejects an unknown kind", async () => {
+    expect((await post({ ...valid, kind: "spam" })).status).toBe(400);
+    expect(sent).toHaveLength(0);
   });
 
   it.each(BUDGET_OPTIONS)("accepts the budget $value and shows its label in the email", async ({ value, label }) => {

@@ -2,7 +2,7 @@
 
 Personal site for [Anderson Mwangi](https://github.com/Andymwangi), a full-stack developer focused on cybersecurity, cloud engineering, and enterprise systems. Based in Nairobi, Kenya.
 
-One page holds the work, experience, services, stack, education, about and contact sections. Each project opens in a window and also has its own address.
+One page holds the work, experience, services, stack, education and about sections, with a short contact block. The contact form and rates have their own page. Each project opens in a window and also has its own address.
 
 ## Stack
 
@@ -19,6 +19,7 @@ One page holds the work, experience, services, stack, education, about and conta
 | --- | --- |
 | `/` | Home, with every section |
 | `/work/[slug]` | One page per project |
+| `/contact` | Contact form for roles and projects, with rates for projects |
 | `/privacy`, `/terms`, `/cookies` | Legal |
 | `POST /api/contact` | Checks an enquiry and sends it over SMTP |
 

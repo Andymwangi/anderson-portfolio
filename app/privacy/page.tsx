@@ -14,7 +14,7 @@ export default function PrivacyPolicyPage() {
     <LegalPage
       title="Privacy policy"
       intro="Plain-language summary of what this portfolio site collects, why, and how you can reach out about your information."
-      updated="22 December 2026"
+      updated="28 December 2026"
     >
       <h2>Who this applies to</h2>
       <p>
@@ -27,12 +27,12 @@ export default function PrivacyPolicyPage() {
       <h2>Information the contact form collects</h2>
       <p>
         If you use the contact form, you may provide your name, email address, and details about
-        your enquiry (service interest, budget range, timeline, and a message). This information is sent to the site
+        your enquiry (a message and, for a project, the service, budget range and timeline). This information is sent to the site
         owner by email so they can respond to you. It is not used for marketing lists, sold, or shared for advertising.
       </p>
       <p>
-        If you press send without a connection, the message is kept in your browser on this device. It is sent when the
-        connection returns and removed from the device once it goes through.
+        If you press send without a connection, the message is kept in your browser on this device. It is sent from the
+        contact page when the connection returns, and removed from the device once it goes through.
       </p>
       <p>
         Do not submit confidential, regulated, or highly sensitive personal data through the form unless you have agreed
