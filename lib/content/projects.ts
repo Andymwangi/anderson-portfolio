@@ -6,6 +6,13 @@ import kanisaPhones from "@/public/projects/kanisa-phones.jpg";
 import kanisaHome from "@/public/projects/kanisa-home.jpg";
 import kanisaHousehold from "@/public/projects/kanisa-household.jpg";
 import kanisaCover from "@/public/projects/kanisa-cover.jpg";
+import fdpFarmerScreen from "@/public/projects/screens/fdp-farmer-home.jpg";
+import fdpHubScreen from "@/public/projects/screens/fdp-hub.jpg";
+import fdpScoutingScreen from "@/public/projects/screens/fdp-scouting.jpg";
+import fdpTasksScreen from "@/public/projects/screens/fdp-tasks.jpg";
+import kanisaJoinScreen from "@/public/projects/screens/kanisa-join.jpg";
+import kanisaMembersScreen from "@/public/projects/screens/kanisa-members.jpg";
+import kanisaProfileScreen from "@/public/projects/screens/kanisa-profile.jpg";
 import wakili3601 from "@/public/wakili360-1.png";
 import wakili3602 from "@/public/wakili360-2.png";
 import wakili3603 from "@/public/wakili360-3.png";
@@ -33,6 +40,12 @@ export type Shot = {
   zoom?: number;
 };
 
+/** Screens shown on 3D devices. The first one starts at the front. */
+export type Scene = {
+  background: string;
+  devices: { kind: "phone" | "laptop"; image: StaticImageData; alt: string; caption: string }[];
+};
+
 export type Project = {
   slug: string;
   name: string;
@@ -45,6 +58,7 @@ export type Project = {
   /** Artwork for the two lead tiles on the home page. */
   cover?: StaticImageData;
   shots: [Shot, ...Shot[]];
+  scene?: Scene;
   overview: string;
   challenge: string;
   solution: string;
@@ -68,6 +82,15 @@ export const projects: Project[] = [
       { image: fdpFarmer, alt: "Farm Data Pod phone screens for a farmer's home and farm, and for pest scouting.", caption: "Farmer home, My farm, and pest scouting for field officers" },
       { image: fdpStaff, alt: "Farm Data Pod phone screens for a hub coordinator working offline, approvals and a field task list.", caption: "Hub coordinator offline, approvals, and the field task list" },
     ],
+    scene: {
+      background: "linear-gradient(150deg, #0f5c38, #0b4028)",
+      devices: [
+        { kind: "phone", image: fdpFarmerScreen, alt: "The farmer's home screen, with the next job on the farm and this week's tasks.", caption: "Farmer home" },
+        { kind: "phone", image: fdpScoutingScreen, alt: "The scouting screen, with open pest alerts and passes due.", caption: "Pest scouting" },
+        { kind: "phone", image: fdpHubScreen, alt: "The hub coordinator's home screen while offline, with decisions waiting.", caption: "Hub coordinator, offline" },
+        { kind: "phone", image: fdpTasksScreen, alt: "The field officer's task list, with visits and plan activities.", caption: "Field tasks" },
+      ],
+    },
     overview: "Farm Data Pod is an agricultural data platform covering the producer value chain, from registering a farmer and mapping their fields to crop planning, scouting, farm inputs and approvals. Its mobile apps serve three groups: field officers and extension workers, farmers, and staff at hubs, regions and head office. All three read from the phone first and use the network only to sync.",
     challenge: "Field officers register farmers, map fields and log pest alerts in places where the network comes and goes. Work done offline cannot be lost, and one rejected record must not hold up the rest. Each person should also see only the farms, hubs and actions their role allows.",
     solution: "Every change is saved on the phone, marked as not synced and queued in the order it was made. When the signal returns, the queue uploads by itself. If the server rejects a change, the app explains why and lets the person fix or discard it while the others carry on. Each app then follows the role: farmers see their own farm, field officers see their caseload, and coordinators see the decisions waiting for them.",
@@ -103,6 +126,15 @@ export const projects: Project[] = [
       { image: kanisaHome, alt: "The Kanisa360 public home page on a computer.", caption: "The public site" },
       { image: kanisaHousehold, alt: "The Kanisa360 screen for managing a household on a computer.", caption: "Managing a household on a computer" },
     ],
+    scene: {
+      background: "linear-gradient(150deg, #5b3191, #3b1f63)",
+      devices: [
+        { kind: "laptop", image: kanisaHome, alt: "The Kanisa360 public home page.", caption: "Public site" },
+        { kind: "phone", image: kanisaMembersScreen, alt: "The members list, with join requests waiting.", caption: "Members" },
+        { kind: "phone", image: kanisaJoinScreen, alt: "A join request waiting for the vicar.", caption: "Join request" },
+        { kind: "phone", image: kanisaProfileScreen, alt: "A member's profile, with their household.", caption: "Member profile" },
+      ],
+    },
     overview: "Kanisa360 brings sacramental registers, membership, M-Pesa giving, worship planning and diocesan reporting into one secure system, in English and Kiswahili. It covers six areas: records and sacraments, membership, finance and giving, worship and communication, community and care, and oversight and reporting.",
     challenge: "Many parishes still keep baptism, confirmation, marriage and burial records in handwritten registers. Giving is matched to funds by hand, circulars travel by paper and WhatsApp, and the diocese waits for paper returns to see what is happening.",
     solution: "Access follows the church’s own structure, so a vicar sees their parish and an archdeacon sees the parishes in their archdeaconry. Approved register entries are never overwritten: corrections are added as amendments. Pastoral care and children’s records sit behind stricter access, and every change, sensitive view and export is logged.",
