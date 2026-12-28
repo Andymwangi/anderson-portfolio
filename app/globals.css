@@ -125,6 +125,7 @@
   --hill-coat-dark: #8a6043;
   --hill-coat-pale: #f1e8dc;
   --hill-shine: #d0a67b;
+  --hill-dust: #d9cabb;
   --hill-stripe: #3a2a21;
   --hill-hog: #75645a;
   --hill-hog-dark: #4d3e36;
@@ -155,6 +156,7 @@
   --hill-coat-dark: #33261e;
   --hill-coat-pale: #766c63;
   --hill-shine: #6b5747;
+  --hill-dust: #4a3f37;
   --hill-stripe: #0d0907;
   --hill-hog: #3b322d;
   --hill-hog-dark: #241c18;
@@ -169,6 +171,26 @@
 .hills-mist {
   background: radial-gradient(closest-side, var(--mist), color-mix(in srgb, var(--mist) 55%, transparent) 45%, transparent);
   animation: hills-mist 26s ease-in-out infinite alternate;
+}
+
+.hills-dust {
+  background: radial-gradient(closest-side, var(--hill-dust), transparent);
+}
+
+.hills-cheetah {
+  background-image: url("/chase/cheetah-day.webp");
+}
+
+.dark .hills-cheetah {
+  background-image: url("/chase/cheetah-night.webp");
+}
+
+.hills-gazelle {
+  background-image: url("/chase/gazelle-day.webp");
+}
+
+.dark .hills-gazelle {
+  background-image: url("/chase/gazelle-night.webp");
 }
 
 .hills-birds {
