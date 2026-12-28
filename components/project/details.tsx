@@ -12,6 +12,7 @@ import { nextProject, type Project } from "@/lib/content/projects";
 /** The full project page. `inWindow` is for phones, where it opens over the home page. */
 export function ProjectDetails({ project, inWindow }: { project: Project; inWindow?: boolean }) {
   const [first, second, third] = project.shots;
+  const [top, lower] = project.scenes ?? [];
   const next = nextProject(project.slug);
   const Main = inWindow ? "div" : "main";
   const nextStyle =
@@ -49,20 +50,19 @@ export function ProjectDetails({ project, inWindow }: { project: Project; inWind
           </div>
         </div>
         <div className="mt-[18px] space-y-[18px] md:mt-6 md:space-y-6">
-          {project.scene ? <Stage scene={project.scene} eager={!inWindow} /> : <Picture shot={first} eager={!inWindow} />}
+          {top ? <Stage scene={top} eager={!inWindow} /> : <Picture shot={first} eager={!inWindow} />}
           <ProjectFacts project={project} className="flex-col gap-2.5 md:flex-row md:gap-11" />
           <p className="max-w-[640px] text-base leading-[1.5] md:text-[17px]">{project.overview}</p>
-          {project.scene && <Picture shot={first} />}
           <section className="max-w-[640px] leading-[1.55] md:text-base">
             <h2 className="mb-1">Challenge</h2>
             <p>{project.challenge}</p>
           </section>
-          {second && <Picture shot={second} />}
+          {lower ? <Stage scene={lower} /> : second && <Picture shot={second} />}
           <section className="max-w-[640px] leading-[1.55] md:text-base">
             <h2 className="mb-1">Solution</h2>
             <p>{project.solution}</p>
           </section>
-          {third && <Picture shot={third} />}
+          {!lower && third && <Picture shot={third} />}
           <section>
             <h2 className="mb-2">What it does</h2>
             <Features project={project} />

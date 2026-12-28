@@ -6,6 +6,8 @@ import { Stage } from "@/components/project/stage";
 import type { Project } from "@/lib/content/projects";
 
 export function WindowBody({ project }: { project: Project }) {
+  const [top, lower] = project.scenes ?? [];
+
   return (
     <>
       <header className="sticky top-0 z-10 flex items-center gap-[18px] border-b border-line bg-sheet py-3 pl-[22px] pr-3">
@@ -28,18 +30,18 @@ export function WindowBody({ project }: { project: Project }) {
         </button>
       </header>
       <div className="space-y-4 px-[22px] pb-[22px] pt-[18px] leading-[1.5]">
-        {project.scene ? <Stage scene={project.scene} /> : <Gallery shots={project.shots} />}
+        {top ? <Stage scene={top} /> : <Gallery shots={project.shots} />}
         <ProjectFacts project={project} className="gap-9" />
         <p>{project.overview}</p>
         <section>
           <h3 className="mb-[3px]">Challenge</h3>
           <p>{project.challenge}</p>
         </section>
+        {lower && <Stage scene={lower} />}
         <section>
           <h3 className="mb-[3px]">Solution</h3>
           <p>{project.solution}</p>
         </section>
-        {project.scene && <Gallery shots={project.shots} />}
         <section>
           <h3 className="mb-1.5">What it does</h3>
           <Features project={project} />

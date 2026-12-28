@@ -7,12 +7,28 @@ import kanisaHome from "@/public/projects/kanisa-home.jpg";
 import kanisaHousehold from "@/public/projects/kanisa-household.jpg";
 import kanisaCover from "@/public/projects/kanisa-cover.jpg";
 import fdpFarmerScreen from "@/public/projects/screens/fdp-farmer-home.jpg";
-import fdpHubScreen from "@/public/projects/screens/fdp-hub.jpg";
 import fdpScoutingScreen from "@/public/projects/screens/fdp-scouting.jpg";
+import fdpHubScreen from "@/public/projects/screens/fdp-hub.jpg";
 import fdpTasksScreen from "@/public/projects/screens/fdp-tasks.jpg";
-import kanisaJoinScreen from "@/public/projects/screens/kanisa-join.jpg";
+import fdpOfflineScreen from "@/public/projects/screens/fdp-offline.jpg";
+import fdpFarmersScreen from "@/public/projects/screens/fdp-farmers.jpg";
+import fdpSyncScreen from "@/public/projects/screens/fdp-sync.jpg";
+import fdpMyFarmScreen from "@/public/projects/screens/fdp-my-farm.jpg";
+import fdpApprovalsScreen from "@/public/projects/screens/fdp-approvals.jpg";
+import kanisaPublicScreen from "@/public/projects/screens/kanisa-public.jpg";
 import kanisaMembersScreen from "@/public/projects/screens/kanisa-members.jpg";
+import kanisaJoinScreen from "@/public/projects/screens/kanisa-join.jpg";
 import kanisaProfileScreen from "@/public/projects/screens/kanisa-profile.jpg";
+import kanisaRollScreen from "@/public/projects/screens/kanisa-roll.jpg";
+import kanisaHouseholdScreen from "@/public/projects/screens/kanisa-household.jpg";
+import kanisaMyHouseholdScreen from "@/public/projects/screens/kanisa-my-household.jpg";
+import wakiliMatterScreen from "@/public/projects/screens/wakili-matter.jpg";
+import wakiliDocumentsScreen from "@/public/projects/screens/wakili-documents.jpg";
+import wakiliReviewScreen from "@/public/projects/screens/wakili-review.jpg";
+import wakiliNewMatterScreen from "@/public/projects/screens/wakili-new-matter.jpg";
+import wakiliCaseFileScreen from "@/public/projects/screens/wakili-case-file.jpg";
+import wakiliAffidavitScreen from "@/public/projects/screens/wakili-affidavit.jpg";
+import wakiliEngagementScreen from "@/public/projects/screens/wakili-engagement.jpg";
 import wakili3601 from "@/public/wakili360-1.png";
 import wakili3602 from "@/public/wakili360-2.png";
 import wakili3603 from "@/public/wakili360-3.png";
@@ -58,7 +74,8 @@ export type Project = {
   /** Artwork for the two lead tiles on the home page. */
   cover?: StaticImageData;
   shots: [Shot, ...Shot[]];
-  scene?: Scene;
+  /** 3D sets for the opened project: one at the top, one lower down in place of the flat screenshots. */
+  scenes?: [Scene, Scene];
   overview: string;
   challenge: string;
   solution: string;
@@ -82,15 +99,27 @@ export const projects: Project[] = [
       { image: fdpFarmer, alt: "Farm Data Pod phone screens for a farmer's home and farm, and for pest scouting.", caption: "Farmer home, My farm, and pest scouting for field officers" },
       { image: fdpStaff, alt: "Farm Data Pod phone screens for a hub coordinator working offline, approvals and a field task list.", caption: "Hub coordinator offline, approvals, and the field task list" },
     ],
-    scene: {
-      background: "linear-gradient(150deg, #0f5c38, #0b4028)",
-      devices: [
-        { kind: "phone", image: fdpFarmerScreen, alt: "The farmer's home screen, with the next job on the farm and this week's tasks.", caption: "Farmer home" },
-        { kind: "phone", image: fdpScoutingScreen, alt: "The scouting screen, with open pest alerts and passes due.", caption: "Pest scouting" },
-        { kind: "phone", image: fdpHubScreen, alt: "The hub coordinator's home screen while offline, with decisions waiting.", caption: "Hub coordinator, offline" },
-        { kind: "phone", image: fdpTasksScreen, alt: "The field officer's task list, with visits and plan activities.", caption: "Field tasks" },
-      ],
-    },
+    scenes: [
+      {
+        background: "linear-gradient(150deg, #0f5c38, #0b4028)",
+        devices: [
+          { kind: "phone", image: fdpFarmerScreen, alt: "The farmer's home screen, with the next job on the farm and this week's tasks.", caption: "Farmer home" },
+          { kind: "phone", image: fdpScoutingScreen, alt: "The scouting screen, with open pest alerts and passes due.", caption: "Pest scouting" },
+          { kind: "phone", image: fdpHubScreen, alt: "The hub coordinator's home screen while offline, with decisions waiting.", caption: "Hub coordinator, offline" },
+          { kind: "phone", image: fdpTasksScreen, alt: "The field officer's task list, with visits and plan activities.", caption: "Field tasks" },
+        ],
+      },
+      {
+        background: "linear-gradient(150deg, #0f5c38, #0b4028)",
+        devices: [
+          { kind: "phone", image: fdpOfflineScreen, alt: "The field officer's home screen while offline, with work saved on the phone.", caption: "Field officer, offline" },
+          { kind: "phone", image: fdpSyncScreen, alt: "The sync screen, with changes waiting to upload and one that failed.", caption: "Sync" },
+          { kind: "phone", image: fdpFarmersScreen, alt: "The farmers list, with new registrations not yet synced.", caption: "Farmers list" },
+          { kind: "phone", image: fdpMyFarmScreen, alt: "The farmer's own fields, orders and payments.", caption: "My farm" },
+          { kind: "phone", image: fdpApprovalsScreen, alt: "Approvals waiting for the hub coordinator.", caption: "Approvals" },
+        ],
+      },
+    ],
     overview: "Farm Data Pod is an agricultural data platform covering the producer value chain, from registering a farmer and mapping their fields to crop planning, scouting, farm inputs and approvals. Its mobile apps serve three groups: field officers and extension workers, farmers, and staff at hubs, regions and head office. All three read from the phone first and use the network only to sync.",
     challenge: "Field officers register farmers, map fields and log pest alerts in places where the network comes and goes. Work done offline cannot be lost, and one rejected record must not hold up the rest. Each person should also see only the farms, hubs and actions their role allows.",
     solution: "Every change is saved on the phone, marked as not synced and queued in the order it was made. When the signal returns, the queue uploads by itself. If the server rejects a change, the app explains why and lets the person fix or discard it while the others carry on. Each app then follows the role: farmers see their own farm, field officers see their caseload, and coordinators see the decisions waiting for them.",
@@ -126,15 +155,25 @@ export const projects: Project[] = [
       { image: kanisaHome, alt: "The Kanisa360 public home page on a computer.", caption: "The public site" },
       { image: kanisaHousehold, alt: "The Kanisa360 screen for managing a household on a computer.", caption: "Managing a household on a computer" },
     ],
-    scene: {
-      background: "linear-gradient(150deg, #5b3191, #3b1f63)",
-      devices: [
-        { kind: "laptop", image: kanisaHome, alt: "The Kanisa360 public home page.", caption: "Public site" },
-        { kind: "phone", image: kanisaMembersScreen, alt: "The members list, with join requests waiting.", caption: "Members" },
-        { kind: "phone", image: kanisaJoinScreen, alt: "A join request waiting for the vicar.", caption: "Join request" },
-        { kind: "phone", image: kanisaProfileScreen, alt: "A member's profile, with their household.", caption: "Member profile" },
-      ],
-    },
+    scenes: [
+      {
+        background: "linear-gradient(150deg, #5b3191, #3b1f63)",
+        devices: [
+          { kind: "laptop", image: kanisaPublicScreen, alt: "The Kanisa360 public home page.", caption: "Public site" },
+          { kind: "phone", image: kanisaMembersScreen, alt: "The members list, with join requests waiting.", caption: "Members" },
+          { kind: "phone", image: kanisaJoinScreen, alt: "A join request waiting for the vicar.", caption: "Join request" },
+          { kind: "phone", image: kanisaProfileScreen, alt: "A member's profile, with their household.", caption: "Member profile" },
+        ],
+      },
+      {
+        background: "linear-gradient(150deg, #5b3191, #3b1f63)",
+        devices: [
+          { kind: "laptop", image: kanisaRollScreen, alt: "The parish roll on a computer, with totals and a table of members.", caption: "Parish roll" },
+          { kind: "phone", image: kanisaMyHouseholdScreen, alt: "A church member's own view of their household.", caption: "My household" },
+          { kind: "laptop", image: kanisaHouseholdScreen, alt: "Managing the people in one household on a computer.", caption: "Managing a household" },
+        ],
+      },
+    ],
     overview: "Kanisa360 brings sacramental registers, membership, M-Pesa giving, worship planning and diocesan reporting into one secure system, in English and Kiswahili. It covers six areas: records and sacraments, membership, finance and giving, worship and communication, community and care, and oversight and reporting.",
     challenge: "Many parishes still keep baptism, confirmation, marriage and burial records in handwritten registers. Giving is matched to funds by hand, circulars travel by paper and WhatsApp, and the diocese waits for paper returns to see what is happening.",
     solution: "Access follows the church’s own structure, so a vicar sees their parish and an archdeacon sees the parishes in their archdeaconry. Approved register entries are never overwritten: corrections are added as amendments. Pastoral care and children’s records sit behind stricter access, and every change, sensitive view and export is logged.",
@@ -168,6 +207,25 @@ export const projects: Project[] = [
       { image: wakili3601, alt: "Wakili360 home page reading 'Run your entire practice from one calm, well-ordered set of chambers', beside a matter file where the AI layer flags a date mismatch and cites the two source documents it read.", caption: "Home page: the practice suite for Kenyan law" },
       { image: wakili3602, alt: "Court diary section titled 'Never miss a court date', showing a week view with a Court of Appeal ruling and the nearest statutory limitation at 214 days.", caption: "Court diary: statutory limitation tracking" },
       { image: wakili3603, alt: "Matters and litigation feature page listing open matters by court, tagged Limitation of Actions Act (Cap 22), ARO fee scale and Advocates Act.", caption: "Matters & litigation: intake to judgment" },
+    ],
+    scenes: [
+      {
+        background: "linear-gradient(135deg, #6b4a24, #33241a)",
+        devices: [
+          { kind: "laptop", image: wakiliMatterScreen, alt: "A matter page on a computer, with the assistant's brief on the case beside it.", caption: "Matter page" },
+          { kind: "phone", image: wakiliDocumentsScreen, alt: "The documents screen, with files waiting for approval.", caption: "Documents" },
+          { kind: "phone", image: wakiliNewMatterScreen, alt: "The first step of opening a new matter.", caption: "New matter" },
+          { kind: "phone", image: wakiliReviewScreen, alt: "The review step before a new matter is opened.", caption: "Review" },
+        ],
+      },
+      {
+        background: "linear-gradient(135deg, #6b4a24, #33241a)",
+        devices: [
+          { kind: "laptop", image: wakiliCaseFileScreen, alt: "A case file on a computer, listing its pleadings, letters and evidence.", caption: "Case file" },
+          { kind: "phone", image: wakiliEngagementScreen, alt: "Setting the engagement letter for a new matter.", caption: "Engagement letter" },
+          { kind: "laptop", image: wakiliAffidavitScreen, alt: "An affidavit on a computer, with points the assistant found to check before swearing.", caption: "Affidavit check" },
+        ],
+      },
     ],
     overview: "Wakili360 is a practice management suite for Kenyan advocates, positioned as a well-run registry for the legal profession: run an entire practice from one calm, well-ordered set of chambers. Thirteen connected product areas sit on a single matter record. Matter Management holds one living file that connects persons, dates, documents, payments and decisions. The Court Diary tracks hearings, mentions and statutory limitation dates across six limitation bases, with two-way calendar sync to Google and Microsoft. Time and Billing offers five ways to capture time, issues fiscal invoices through KRA eTIMS, and collects over M-Pesa. Trust Accounting runs double-entry client ledgers with overdraw prevention enforced in line with the Advocates Act. Legal Intelligence layers AI assistance over matters and documents while always showing its sources. A mobile client stores locally and queues synchronisation so advocates keep working in court buildings with no signal. The whole financial path is one traceable line: work recorded, invoice drafted, eTIMS issued, M-Pesa received, ledger reconciled. Contract management is being added as a module, so a firm’s agreements will sit beside the matters they belong to.",
     challenge: "Kenyan law firms run on a stack that was never designed for them. International practice management products assume different limitation rules, different tax machinery and no mobile money, so firms end up bolting spreadsheets and messaging apps onto software that cannot express a Kenyan matter. Trust accounting under the Advocates Act carries personal liability for the advocate, yet client account balances are commonly tracked outside any system able to prevent an overdraw. Limitation dates — the deadlines that end a claim outright — are diarised by hand. Since eTIMS became mandatory, an invoice is no longer merely a document but a fiscal event that must be issued through KRA, and most firm billing has no path to it at all.",
