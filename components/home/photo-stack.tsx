@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Icon } from "@/components/icons";
 import classOf2025 from "@/public/profile/class-of-2025.jpg";
 import graduationDay from "@/public/profile/graduation-day.jpg";
@@ -21,16 +21,32 @@ const photos = [
 /** Where a card rests by depth: front, middle, back. */
 const resting = ["rotate(-2deg)", "translate(14px, 2px) rotate(6deg)", "translate(-12px, 3px) rotate(-9deg)"];
 const SWIPE = 40;
+const SHOW_FOR = 4000;
 
 export function PhotoStack({ children }: { children: ReactNode }) {
   const [front, setFront] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  const [hovered, setHovered] = useState(false);
   const start = useRef<number | null>(null);
   const step = (by: number) => setFront((current) => (current + by + photos.length) % photos.length);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
+  }, []);
+
+  // Starts again with each photo, so one reached by swiping gets its full time.
+  useEffect(() => {
+    if (!playing || hovered) return;
+    const timer = setTimeout(() => setFront((current) => (current + 1) % photos.length), SHOW_FOR);
+    return () => clearTimeout(timer);
+  }, [front, playing, hovered]);
 
   return (
     <div className="mt-4 flex flex-col gap-[18px] md:flex-row md:items-center md:gap-9">
       <div
         className="relative h-[318px] w-full shrink-0 touch-pan-y select-none md:w-[300px]"
+        onPointerEnter={(event) => setHovered(event.pointerType === "mouse")}
+        onPointerLeave={() => setHovered(false)}
         onPointerDown={(event) => {
           start.current = event.clientX;
         }}
@@ -72,13 +88,15 @@ export function PhotoStack({ children }: { children: ReactNode }) {
       <div className="space-y-[5px]">
         {children}
         <div className="flex items-center gap-2 pt-3">
-          <button type="button" aria-label="Previous photo" onClick={() => step(-1)} className="btn btn-round">
-            <Icon name="prev" size={18} />
+          <button
+            type="button"
+            aria-label={playing ? "Pause photos" : "Play photos"}
+            onClick={() => setPlaying((value) => !value)}
+            className="btn btn-round"
+          >
+            <Icon name={playing ? "pause" : "play"} size={18} />
           </button>
-          <button type="button" aria-label="Next photo" onClick={() => step(1)} className="btn btn-round">
-            <Icon name="next" size={18} />
-          </button>
-          <p aria-live="polite" className="text-sm text-muted">
+          <p aria-live={playing ? "off" : "polite"} className="text-sm text-muted">
             Photo {front + 1} of {photos.length}
           </p>
         </div>

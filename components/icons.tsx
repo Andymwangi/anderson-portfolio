@@ -47,6 +47,8 @@ const shapes = {
   "x": { size: [24, 24], paths: ["M14.234 10.162L22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299l-.929-1.329L3.076 1.56h3.182l5.965 8.532l.929 1.329l7.754 11.09h-3.182z"] },
   "prev": { size: [24, 24], line: true, paths: ["M15 5L9 12L15 19"] },
   "next": { size: [24, 24], line: true, paths: ["M9 5L15 12L9 19"] },
+  "pause": { size: [24, 24], line: true, paths: ["M9 6V18","M15 6V18"] },
+  "play": { size: [24, 24], line: true, paths: ["M8 5.5V18.5L18.5 12Z"] },
   "open": { size: [24, 24], line: true, paths: ["M7 17L17 7","M9 7H17V15"] },
 } satisfies Record<string, Shape>;
 

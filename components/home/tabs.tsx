@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { sections } from "@/lib/site";
 
@@ -17,6 +18,7 @@ function currentSection(): string | null {
 
 export function Tabs() {
   const [active, setActive] = useState<string | null>(null);
+  const [showButton, setShowButton] = useState(false);
   const list = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
@@ -35,13 +37,30 @@ export function Tabs() {
     if (tab && list.current) list.current.scrollTo({ left: tab.offsetLeft - 60, behavior: "smooth" });
   }, [active]);
 
+  // The introduction and the contact section have their own button. This one fills in between them.
+  useEffect(() => {
+    const inView = new Set<Element>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          if (isIntersecting) inView.add(target);
+          else inView.delete(target);
+        }
+        setShowButton(inView.size === 0);
+      },
+      { threshold: 1 },
+    );
+    document.querySelectorAll("[data-contact-button]").forEach((button) => observer.observe(button));
+    return () => observer.disconnect();
+  }, []);
+
   const shown = active ?? sections[0].id;
 
   return (
-    <nav aria-label="Sections" className="sticky top-0 z-10 border-y border-line bg-sheet">
+    <nav aria-label="Sections" className="sticky top-0 z-10 flex items-center border-y border-line bg-sheet">
       <ul
         ref={list}
-        className="relative flex gap-[22px] overflow-x-auto px-[18px] [scrollbar-width:none] md:gap-[30px] md:px-7 [&::-webkit-scrollbar]:hidden"
+        className="relative flex min-w-0 flex-1 gap-[22px] overflow-x-auto px-[18px] [scrollbar-width:none] md:gap-[30px] md:px-7 [&::-webkit-scrollbar]:hidden"
       >
         {sections.map(({ id, label }) => (
           <li key={id}>
@@ -55,6 +74,11 @@ export function Tabs() {
           </li>
         ))}
       </ul>
+      {showButton && (
+        <Link href="/contact" className="btn btn-fill mx-2.5 !h-8 md:mr-7">
+          Contact me
+        </Link>
+      )}
     </nav>
   );
 }

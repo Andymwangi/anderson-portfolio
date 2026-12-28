@@ -25,7 +25,7 @@ export function Header() {
         <div className="mt-3.5 flex gap-2">
           <SignalSwitch />
           <ThemeToggle />
-          <a href={site.cv} download className="btn btn-fill">
+          <a href={site.cv} download className="btn">
             <Icon name="download-minimalistic" />
             Download CV
           </a>
