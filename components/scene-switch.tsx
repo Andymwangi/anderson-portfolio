@@ -3,12 +3,11 @@
 import { useEffect, useRef } from "react";
 import { Icon } from "@/components/icons";
 import { useSignal } from "@/components/signal";
-import { blendScenes, chooseScene, currentScene, hasChosen, loadPainting } from "@/lib/scene";
+import { chooseScene, currentScene, fadeToSavanna, hasChosen, loadPainting } from "@/lib/scene";
 import { sweepFrom } from "@/lib/sweep";
 
-/** The ocean gives way early, so most visitors see the change. After that each scene stays longer. */
+/** The ocean gives way early, so most visitors see the change. It happens once, and then the savannah stays. */
 const FIRST = 20_000;
-const STAY = 60_000;
 const RETRY = 5_000;
 
 /** Counted across pages, so moving around the site does not start it again. */
@@ -20,7 +19,7 @@ const quiet = () =>
   !document.activeElement?.matches("input, textarea, select") &&
   !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Blends the scenes into each other over and over, until the visitor picks one. Both labels are rendered and CSS shows one, so the server and client markup always match. */
+/** Fades the ocean into the savannah once, unless the visitor picks a scene first. Both labels are rendered and CSS shows one, so the server and client markup always match. */
 export function SceneSwitch() {
   const { on } = useSignal();
   const blend = useRef<AbortController>(null);
@@ -33,13 +32,8 @@ export function SceneSwitch() {
     let timer: number;
     const wait = () => {
       timer = window.setTimeout(async () => {
-        if (control.signal.aborted || hasChosen()) return;
-        if (quiet()) {
-          await blendScenes(control.signal);
-          due = Date.now() + STAY;
-        } else {
-          due = Date.now() + RETRY;
-        }
+        if (control.signal.aborted || hasChosen() || currentScene() === "savanna") return;
+        if (quiet()) await fadeToSavanna(control.signal);
         if (!control.signal.aborted) wait();
       }, Math.max(RETRY, due - Date.now()));
     };

@@ -20,26 +20,24 @@ export const hasChosen = () => picked;
 const FADE = 4_000;
 
 /**
- * Fades to the other scene. Both are drawn meanwhile, with the ocean on top, so only the ocean has to fade.
+ * Fades the ocean away over the savannah. Both are drawn meanwhile, with the ocean on top.
  * The page itself is never touched, and `signal` drops the fade and leaves the scene as it was.
  */
-export async function blendScenes(signal: AbortSignal) {
+export async function fadeToSavanna(signal: AbortSignal) {
   const root = document.documentElement;
-  const next: Scene = currentScene() === "ocean" ? "savanna" : "ocean";
-  const [from, to] = next === "ocean" ? [0, 1] : [1, 0];
   const fades = [...document.querySelectorAll(".scene-blend.scene-ocean")].map((layer) =>
-    layer.animate({ opacity: [from, to] }, { duration: FADE, easing: "ease-in-out", fill: "both" }),
+    layer.animate({ opacity: [1, 0] }, { duration: FADE, easing: "ease-in-out", fill: "both" }),
   );
   fades.forEach((fade) => fade.pause());
   root.dataset.blend = "";
   try {
-    await loadPainting(next, root.classList.contains("dark") ? "night" : "day");
+    await loadPainting("savanna", root.classList.contains("dark") ? "night" : "day");
     if (signal.aborted) return;
     fades.forEach((fade) => fade.play());
     const stop = () => fades.forEach((fade) => fade.cancel());
     signal.addEventListener("abort", stop, { once: true });
     await Promise.all(fades.map((fade) => fade.finished));
-    show(next);
+    show("savanna");
   } catch {
     // Cancelled part way through.
   } finally {
