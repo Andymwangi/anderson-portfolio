@@ -1,6 +1,6 @@
-/** Shapes shared by the drawing scripts. Colours are the --hill-* variables in app/globals.css. */
+/** Smooth shapes for scripts/draw-chase.mjs. */
 
-export const n = (value) => String(Math.round(value * 10) / 10);
+const n = (value) => String(Math.round(value * 10) / 10);
 export const lerp = (a, b, t) => a + (b - a) * t;
 
 /** A smooth closed outline through the points, always drawn the same way round so overlapping shapes join up. */
@@ -40,10 +40,3 @@ export function limb(points) {
   });
   return outline([...left, ...right]);
 }
-
-export const shape = (fill, ...paths) => `<path fill="var(--hill-${fill})" d="${paths.join("")}"/>`;
-/** Round dabs of one size and colour, drawn as a single path. */
-export const dabs = (colour, size, points) =>
-  points.length
-    ? `<path fill="none" stroke="var(--hill-${colour})" stroke-width="${size}" stroke-linecap="round" d="${points.map(([x, y]) => `M${n(x)} ${n(y)}h0`).join("")}"/>`
-    : "";

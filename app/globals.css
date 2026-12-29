@@ -138,12 +138,12 @@ html:not([data-scene="ocean"]) .scene-ocean {
 }
 
 /* Fades the painting towards the page, so the page stays the brightest thing on the screen. */
-.ocean-haze {
+.paint-haze {
   --haze: color-mix(in srgb, var(--page) 45%, transparent);
   background: linear-gradient(90deg, transparent, var(--haze) calc(50% - 408px), var(--haze) calc(50% + 408px), transparent);
 }
 
-.ocean-water {
+.paint-patch {
   mask-image: radial-gradient(closest-side, #000 35%, transparent);
 }
 
@@ -213,75 +213,49 @@ html:not([data-scene="ocean"]) .scene-ocean {
   }
 }
 
-/* The hills behind the page. They fade into the page colour with distance. */
+/* The savannah behind the page. */
 .hills {
-  /* Its own sky, so the sky dulls with the rest when the signal is off. */
-  background: var(--page);
-  --hill-1: #c3d6df;
-  --hill-2: #aec7d3;
-  --hill-3: #97b3c0;
-  --hill-4: #b3a094;
-  --hill-5: #9d8678;
-  --hill-row: #6a4f4138;
-  --hill-tree: #5b463b;
-  --hill-shade: #4a352a40;
-  --hill-bark: #66503f;
-  --hill-leaf-dark: #56624a;
-  --hill-leaf: #717d57;
-  --hill-leaf-light: #98a272;
-  --hill-grass: #85734b;
-  --hill-grass-light: #b8a670;
-  --hill-coat: #b38255;
-  --hill-coat-dark: #8a6043;
-  --hill-coat-pale: #f1e8dc;
-  --hill-shine: #d0a67b;
-  --hill-dust: #d9cabb;
-  --hill-stripe: #3a2a21;
-  --hill-hog: #75645a;
-  --hill-hog-dark: #4d3e36;
-  --hill-hog-light: #948175;
-  --hill-tusk: #efe6d5;
-  --hill-giraffe: #d8b98c;
-  --hill-giraffe-far: #b7946a;
-  --hill-giraffe-patch: #94633f;
-  --hill-zebra: #ded5ca;
-  --hill-zebra-far: #b0a398;
-  --hill-zebra-stripe: #46382f;
-  --mist: #eef5f7;
+  --hill-dust: #dcc39a;
+  --mist: #f4f1eacc;
 }
 
 .dark .hills {
-  --hill-1: #1d2325;
-  --hill-2: #232b2e;
-  --hill-3: #1e2224;
-  --hill-4: #251b15;
-  --hill-5: #1b130f;
-  --hill-row: #6b5a5033;
-  --hill-tree: #0e0907;
-  --hill-shade: #00000059;
-  --hill-bark: #0f0b09;
-  --hill-leaf-dark: #0d110f;
-  --hill-leaf: #151c19;
-  --hill-leaf-light: #24302f;
-  --hill-grass: #2f261d;
-  --hill-grass-light: #40362a;
-  --hill-coat: #4a382b;
-  --hill-coat-dark: #33261e;
-  --hill-coat-pale: #766c63;
-  --hill-shine: #6b5747;
-  --hill-dust: #4a3f37;
-  --hill-stripe: #0d0907;
-  --hill-hog: #3b322d;
-  --hill-hog-dark: #241c18;
-  --hill-hog-light: #574b44;
-  --hill-tusk: #8d857a;
-  --hill-giraffe: #564939;
-  --hill-giraffe-far: #42372b;
-  --hill-giraffe-patch: #2e211a;
-  --hill-zebra: #655d56;
-  --hill-zebra-far: #453e39;
-  --hill-zebra-stripe: #1b1512;
+  --hill-dust: #5a5148;
   --mist: #a9cddb2e;
+}
+
+.savanna-frame {
+  /* Wide enough for the big tree and the mast to stand clear of the page, and tall enough to fill the screen. */
+  width: max(100%, 177.8vh, 1584px);
+  left: 50%;
+  top: 70%;
+  transform: translate(-50%, -70%);
+}
+
+.savanna-paint {
+  background-image: url("/savanna/day.webp");
+}
+
+.dark .savanna-paint {
+  background-image: url("/savanna/night.webp");
+}
+
+.savanna-shade {
+  background: radial-gradient(closest-side, #4a352a73, transparent);
+}
+
+.savanna-sway {
+  transform-origin: 50% 100%;
+  animation: savanna-sway 5s ease-in-out infinite alternate;
+}
+
+@keyframes savanna-sway {
+  from {
+    transform: skewX(-1.4deg);
+  }
+  to {
+    transform: skewX(2deg);
+  }
 }
 
 .hills-mist {
@@ -455,7 +429,7 @@ html:not([data-scene="ocean"]) .scene-ocean {
 }
 
 [data-signal="off"] .hills-lamp {
-  background: var(--hill-tree);
+  background: #5b463b;
 }
 
 [data-signal="off"] .hills-move {

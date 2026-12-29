@@ -12,7 +12,7 @@ export function ThemeToggle() {
 
   async function change(button: HTMLButtonElement) {
     const next = resolvedTheme === "dark" ? "light" : "dark";
-    if (currentScene() === "ocean") await loadPainting(next === "dark" ? "night" : "day");
+    await loadPainting(currentScene(), next === "dark" ? "night" : "day");
     await sweepFrom(button, () => flushSync(() => setTheme(next)));
   }
 

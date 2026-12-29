@@ -1,4 +1,6 @@
-import { FIELDS, heightAt, WIDTH } from "@/lib/ridges";
+/** The size of the painting the chase crosses. */
+export const WIDTH = 1920;
+export const HEIGHT = 1080;
 
 /** One frame of the strips in public/chase, and the spot on the ground under the animal. */
 export const CELL = { width: 220, height: 130, x: 116, y: 118 };
@@ -7,19 +9,17 @@ export const FRAMES = 16;
 export type Runner = { size: number; speed: number; stride: number; start: number };
 
 /** Speeds are in scene units a second. The gazelle is a little faster, so it pulls away. */
-export const GAZELLE: Runner = { size: 0.42, speed: 292, stride: 257, start: 0 };
-export const CHEETAH: Runner = { size: 0.42, speed: 274, stride: 276, start: 0.4 };
+export const GAZELLE: Runner = { size: 0.72, speed: 430, stride: 257, start: 0 };
+export const CHEETAH: Runner = { size: 0.72, speed: 404, stride: 276, start: 0.4 };
 
 const FROM = -70;
 const TO = WIDTH + 70;
 const STEP = 20;
 /** This stretch is always behind the page, so they hurry through it and the gap stays short. */
 const HIDDEN = { from: 760, to: 1160, hurry: 2.5 };
-/** How far down the hill they run, just in front of the trees. */
-const DOWN = 15;
-
 const paceAt = (x: number, speed: number) => (x >= HIDDEN.from && x < HIDDEN.to ? speed * HIDDEN.hurry : speed);
-export const groundAt = (x: number) => heightAt(FIELDS, x) + DOWN;
+/** The open grass in front of the trees, with a slight roll to it. */
+export const groundAt = (x: number) => 918 + 5 * Math.sin((x / 700) * Math.PI * 2);
 
 /** Seconds from the start of the chase until a runner reaches x. */
 export function arrival({ speed, start }: Runner, x: number) {
