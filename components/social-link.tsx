@@ -32,10 +32,11 @@ export function SocialLink({ href, label, icon, card }: { href: string; label: s
     >
       {icon}
       {label}
-      {/* The padding joins the card to the link, so the pointer can move onto the card without closing it. */}
+      {/* The padding joins the card to the link, so the pointer can move onto the card without closing it.
+          Small screens have no room for it, and it would widen the page. */}
       <span
         aria-hidden="true"
-        className={`absolute bottom-full left-0 z-30 block w-[288px] origin-bottom-left whitespace-normal pb-2.5 text-left font-normal transition duration-200 ease-out motion-reduce:!translate-x-0 ${
+        className={`absolute bottom-full left-0 z-30 block w-[288px] max-md:hidden origin-bottom-left whitespace-normal pb-2.5 text-left font-normal transition duration-200 ease-out motion-reduce:!translate-x-0 ${
           open ? "visible translate-x-[var(--lean,0px)]" : "invisible translate-y-2 scale-95 opacity-0"
         }`}
       >
