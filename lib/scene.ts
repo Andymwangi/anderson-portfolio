@@ -21,9 +21,12 @@ export function chooseScene(scene: Scene) {
   }
 }
 
-/** Waits for a painting before it is shown, but never for long. */
+/** Waits for the two paintings before they are shown, but never for long. */
 export async function loadPainting(scene: Scene, time: "day" | "night") {
-  const painting = new Image();
-  painting.src = `/${scene}/${time}.webp`;
-  await Promise.race([painting.decode().catch(() => {}), new Promise((resolve) => setTimeout(resolve, 2_500))]);
+  const ready = ["left", "right"].map((side) => {
+    const painting = new Image();
+    painting.src = `/${scene}/${side}-${time}.webp`;
+    return painting.decode().catch(() => {});
+  });
+  await Promise.race([Promise.all(ready), new Promise((resolve) => setTimeout(resolve, 2_500))]);
 }

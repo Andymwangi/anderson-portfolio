@@ -16,7 +16,7 @@ const CELL = { width: 220, height: 130, x: 116, y: 118 };
 /** Pixels to a drawing unit in the finished strips. */
 const DETAIL = 1.5;
 /** A fine dark outline round the whole animal, like the ones in the painting it runs through. */
-const EDGE = `<filter id="edge" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="0.8" result="wide"/><feFlood flood-color="#24170f" flood-opacity="0.9"/><feComposite in2="wide" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+const EDGE = `<filter id="edge" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="0.45" result="wide"/><feFlood flood-color="#24170f" flood-opacity="0.9"/><feComposite in2="wide" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
 /** Matched to the light in the day and night paintings. */
 const LIGHT = { day: { saturation: 1.25 }, night: { brightness: 1.55, saturation: 1.1 } };
 const TURN = Math.PI * 2;

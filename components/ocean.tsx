@@ -1,53 +1,86 @@
 import { Birds } from "@/components/birds";
-import { Patches, type Patch } from "@/components/painting";
+import { down, Part, Side, Stand, Stars, type Drawing, type Patch, type Place } from "@/components/painting";
 
-const WATER: Patch[] = [
-  { left: 13, top: 52, width: 11, height: 21, move: "ocean-spray", seconds: 5, delay: 0 },
-  { left: 20, top: 66, width: 25, height: 16, move: "ocean-swell", seconds: 7, delay: -2 },
-  { left: 72, top: 61, width: 28, height: 13, move: "ocean-swell", seconds: 9, delay: -4 },
-  { left: 60, top: 75, width: 23, height: 13, move: "ocean-swell", seconds: 6.5, delay: -1 },
-  { left: 40, top: 83, width: 30, height: 11, move: "ocean-wash", seconds: 8, delay: -3 },
+const LEFT: Patch[] = [
+  { left: 28, top: 52, width: 15, height: 6, move: "ocean-spray", seconds: 5, delay: 0 },
+  { left: 18, top: 58, width: 48, height: 9, move: "ocean-swell", seconds: 7, delay: -2 },
+  { left: 60, top: 63, width: 40, height: 9, move: "ocean-swell", seconds: 9, delay: -4 },
+  { left: 6, top: 58, width: 26, height: 14, move: "ocean-wash", seconds: 8, delay: -5 },
+  { left: 46, top: 72, width: 54, height: 16, move: "ocean-wash", seconds: 8, delay: -3 },
+];
+const RIGHT: Patch[] = [
+  { left: 12, top: 55, width: 34, height: 4, move: "ocean-swell", seconds: 9, delay: -4 },
+  { left: 8, top: 59, width: 74, height: 9, move: "ocean-swell", seconds: 7, delay: -2 },
+  { left: 22, top: 68, width: 50, height: 9, move: "ocean-wash", seconds: 8, delay: -3 },
 ];
 
 /** Light on the water under the sun: how far down the painting, and how wide. */
-const GLITTER = [
-  [52.5, 3.2], [54.6, 2.2], [57, 3], [59.4, 1.8], [62, 2.6], [70, 2.8], [73, 1.8], [76.5, 2.4], [87, 2.2], [91, 1.6],
-];
+const GLITTER = [[51.8, 9], [53, 6], [54.6, 8], [56.4, 5], [58.2, 6.5], [69, 6], [71, 4], [73.4, 5], [76.6, 4]];
 
-const STARS = [[4, 8], [16, 5], [30, 11], [58, 6], [71, 13], [80, 5], [88, 17], [96, 9], [93, 24], [66, 21]];
+const DRAWINGS = {
+  umbrella: { box: [38, 82, 286, 278], foot: [207, 354] },
+  resting: { box: [352, 136, 308, 230], foot: [506, 356] },
+  dhow: { box: [1022, 60, 286, 298], foot: [1150, 352] },
+  ball: { box: [576, 456, 186, 186], foot: [669, 634] },
+  crab: { box: [872, 524, 208, 124], foot: [976, 640] },
+  lounger: { box: [684, 164, 308, 202], foot: [838, 356] },
+  folded: { box: [308, 396, 86, 306], foot: [351, 696] },
+  lantern: { box: [1022, 446, 76, 164], foot: [1060, 604] },
+} satisfies Record<string, Drawing>;
 
-/** A painted coast with moving surf. Decoration only, and only loaded when it is the scene on show. */
+function Thing({ art, move, delay, ...place }: Place & { art: keyof typeof DRAWINGS; move?: string; delay?: number; shade?: boolean }) {
+  return (
+    <Stand drawing={DRAWINGS[art]} {...place}>
+      <Part art={`ocean/${art}`} drawing={DRAWINGS[art]} joint={DRAWINGS[art].foot} move={move} delay={delay} />
+    </Stand>
+  );
+}
+
+/** A painted beach with moving surf. Decoration only, and only loaded when it is the scene on show. */
 export function Ocean() {
   return (
     <div
       aria-hidden="true"
       className="scenery scene-ocean pointer-events-none fixed inset-0 hidden overflow-hidden min-[1080px]:block print:hidden"
     >
-      <div className="ocean-frame absolute left-0 aspect-video">
-        <div className="ocean-paint absolute inset-0 bg-[length:100%_100%]" />
-        <Patches paint="ocean-paint" patches={WATER} />
+      <Side scene="ocean" side="left" patches={LEFT}>
+        <Stars places={[[12, 10], [31, 6], [47, 14], [22, 21]]} />
+        <span className="absolute inset-0 dark:hidden">
+          <Thing art="umbrella" x={128} y={1112} size={0.62} shade={false} move="ocean-breeze" />
+          <Thing art="resting" x={150} y={1132} size={0.47} />
+        </span>
+        <span className="absolute inset-0 hidden dark:block">
+          <Thing art="folded" x={92} y={1112} size={0.55} shade={false} />
+          <Thing art="lounger" x={150} y={1132} size={0.47} />
+          <span className="hills-move ocean-lantern absolute aspect-square w-[24%]" style={{ left: "20%", top: down(1040) }} />
+          <Thing art="lantern" x={245} y={1140} size={0.28} />
+        </span>
+      </Side>
+      <Side scene="ocean" side="right" patches={RIGHT}>
+        <Stars places={[[42, 9], [58, 16], [77, 7], [90, 20]]} />
         {GLITTER.map(([top, width], i) => (
           <span
             key={top}
-            className="hills-move ocean-glitter absolute h-[0.35%] rounded-full"
+            className="hills-move ocean-glitter absolute h-[0.25%] rounded-full"
             style={{
               top: `${top}%`,
-              left: `${74.8 - width / 2 + (i % 3) * 0.4 - 0.4}%`,
+              left: `${64 - width / 2 + (i % 3) - 1}%`,
               width: `${width}%`,
               animationDuration: `${2.6 + (i % 4) * 0.7}s`,
               animationDelay: `${i * -0.9}s`,
             }}
           />
         ))}
-        {STARS.map(([left, top], i) => (
-          <span
-            key={left}
-            className="hills-move hills-stars absolute hidden h-[2px] w-[2px] rounded-full bg-[#dbe9ee] dark:block"
-            style={{ left: `${left}%`, top: `${top}%`, animationDelay: `${i * -1.7}s` }}
-          />
-        ))}
-      </div>
-      <div className="paint-haze absolute inset-0" />
+        <span className="absolute inset-0 dark:hidden">
+          <span className="hills-move ocean-voyage absolute inset-0">
+            <Thing art="dhow" x={0} y={692} size={0.24} shade={false} move="ocean-bob" />
+          </span>
+          <Thing art="ball" x={650} y={1112} size={0.24} move="ocean-roll" />
+          <span className="hills-move ocean-scuttle absolute inset-0">
+            <Thing art="crab" x={570} y={1150} size={0.17} />
+          </span>
+        </span>
+      </Side>
       <Birds top="22%" seconds={58} delay={-8} size={20} className="text-[#4d5a68]" />
       <Birds top="12%" seconds={76} delay={-60} size={14} className="text-[#4d5a68]" />
     </div>
