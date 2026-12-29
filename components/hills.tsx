@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Birds } from "@/components/birds";
 import { Chase, type Wary } from "@/components/chase";
 import { BLUE, FAR, FIELDS, HEIGHT, heightAt, MIDDLE, NEAR, WIDTH, type Ridge } from "@/lib/ridges";
 
@@ -238,34 +239,12 @@ function Mist({ layer }: { layer: number }) {
   ));
 }
 
-function Birds({ top, seconds, delay, size }: { top: string; seconds: number; delay: number; size: number }) {
-  return (
-    <span
-      className="hills-move hills-birds absolute left-0 dark:hidden"
-      style={{ top, animationDuration: `${seconds}s`, animationDelay: `${delay}s` }}
-    >
-      {[[0, 14], [26, 0], [44, 20]].map(([x, y], i) => (
-        <svg
-          key={x}
-          width={size}
-          height={size / 2}
-          viewBox="0 0 24 12"
-          className="hills-move hills-wings absolute"
-          style={{ left: x, top: y, animationDelay: `${i * -0.35}s` }}
-        >
-          <path d="M1 8Q7 0 12 8Q17 0 23 8" fill="none" stroke="var(--hill-tree)" strokeWidth="2" strokeLinecap="round" />
-        </svg>
-      ))}
-    </span>
-  );
-}
-
 /** The header painting carried on behind the page: hills in moving mist. Decoration only, where there is room for it. */
 export function Hills() {
   return (
     <div
       aria-hidden="true"
-      className="hills pointer-events-none fixed inset-0 hidden overflow-hidden min-[1080px]:block print:hidden"
+      className="hills scenery scene-savanna pointer-events-none fixed inset-0 hidden overflow-hidden min-[1080px]:block print:hidden"
     >
       {[0, 1].map((half) => (
         <span key={half} className="hills-move hills-stars absolute inset-0 hidden dark:block" style={{ animationDelay: `${half * -3}s` }}>
@@ -280,8 +259,8 @@ export function Hills() {
       ))}
       <span className="hills-move hills-mist absolute dark:opacity-50 -left-[6%] top-[9%] h-[13%] w-[32%]" style={{ animationDuration: "34s" }} />
       <span className="hills-move hills-mist absolute dark:opacity-50 left-[74%] top-[17%] h-[12%] w-[34%]" style={{ animationDuration: "40s", animationDelay: "-14s" }} />
-      <Birds top="24%" seconds={52} delay={-6} size={20} />
-      <Birds top="13%" seconds={70} delay={-55} size={15} />
+      <Birds top="24%" seconds={52} delay={-6} size={20} className="text-[var(--hill-tree)]" />
+      <Birds top="13%" seconds={70} delay={-55} size={15} className="text-[var(--hill-tree)]" />
 
       <div
         className="absolute bottom-0 left-1/2 w-[max(100%,1500px)] -translate-x-1/2"

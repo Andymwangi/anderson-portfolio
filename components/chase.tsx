@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useSignal } from "@/components/signal";
+import { currentScene } from "@/lib/scene";
 import { arrival, CELL, CHEETAH, FRAMES, GAZELLE, groundAt, route, strideSeconds } from "@/lib/chase";
 import { HEIGHT, WIDTH } from "@/lib/ridges";
 
@@ -35,6 +36,7 @@ let seen = false;
 
 const canRun = () =>
   document.visibilityState === "visible" &&
+  currentScene() === "savanna" &&
   !document.querySelector("dialog[open]") &&
   window.matchMedia("(min-width: 1080px) and (prefers-reduced-motion: no-preference)").matches;
 
