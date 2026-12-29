@@ -140,7 +140,7 @@ for (const [name, { box, frame, frames, swing, fold, ground, belly, fore, hind, 
 }
 
 // The crab: its left half is clear on the sheet, so the right half mirrors it. A wave runs through the legs.
-const CRAB = [868, 516, 216, 132];
+const CRAB = [856, 512, 240, 136];
 const half = (await paint("ocean-beach", [872, 524, 104, 124])).flatMap((dot) => [dot, { ...dot, x: 1952 - dot.x, mirrored: true }]);
 const isClaw = ({ x, y, mirrored }) => {
   const at = mirrored ? 1952 - x : x;
@@ -152,7 +152,7 @@ for (let i = 0; i < 8; i++) {
     const from = dot.mirrored ? 1952 - dot.x : dot.x;
     const free = isClaw(dot) ? 0 : 1 - smooth(900, 934, from);
     const beat = (i / 8) * Math.PI * 2 + from / 6 + (dot.mirrored ? Math.PI : 0);
-    return { ...dot, at: [dot.x + Math.cos(beat) * 7 * free, dot.y - Math.max(0, Math.sin(beat)) * 11 * free + Math.sin((i / 4) * Math.PI * 2) * 1.6 * (1 - free)] };
+    return { ...dot, at: [dot.x + Math.cos(beat) * 10 * free, dot.y - Math.max(0, Math.sin(beat)) * 11 * free + Math.sin((i / 4) * Math.PI * 2) * 1.6 * (1 - free)] };
   });
   steps.push(await draw([moved], CRAB));
 }
