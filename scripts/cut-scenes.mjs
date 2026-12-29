@@ -27,12 +27,31 @@ const BEACH = {
   resting: { box: [352, 136, 308, 230] },
   dhow: { box: [1022, 60, 286, 298] },
   ball: { box: [576, 456, 186, 186] },
-  lounger: { night: true, box: [684, 164, 308, 202] },
   folded: { night: true, box: [308, 396, 86, 306] },
   lantern: { box: [1022, 446, 76, 164], mirror: (x) => (x < 1060 ? 2120 - x : x) },
 };
 
-const read = (name) => sharp(path.join(from, `${name}.jpeg`)).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+/** Folds the back of the painted chair down onto the seat: the raised back is painted out in green and drawn again lying flat. */
+const LOUNGER = [684, 164, 308, 202];
+const FOLDED_CHAIR = {
+  left: LOUNGER[0],
+  top: LOUNGER[1],
+  input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="308" height="202" viewBox="0 0 1540 1010" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M0 0H800V424L445 512V558L44 466L0 470Z" fill="#0f0"/>
+    <g stroke="#4a2f1f" stroke-width="7">
+      <path d="M44 470L372 392L800 470L450 562Z" fill="#8a5a35"/>
+      ${[0, 1, 2, 3].map((i) => `<path d="M${70 + i * 98} ${474 + i * 22}L${388 + i * 98} ${398 + i * 18}l62 11L${132 + i * 98} ${488 + i * 22}Z" fill="#bd8250"/>`).join("")}
+      <path d="M450 478L985 590V634L450 520Z" fill="#d9ccb8"/>
+      <path d="M985 590L1290 482V524L985 634Z" fill="#cbbba4"/>
+      <path d="M450 456L985 568V594L450 482Z" fill="#a56c3e"/>
+      <path d="M985 568L1290 460V486L985 594Z" fill="#8f5b34"/>
+      <path d="M450 456L775 368L1290 460L985 568Z" fill="#8a5a35"/>
+      ${[0, 1, 2, 3, 4].map((i) => `<path d="M${460 + i * 106} ${456 + i * 22}L${776 + i * 103} ${370 + i * 18.4}l76 14L${538 + i * 106} ${472 + i * 22}Z" fill="#c48a56"/>`).join("")}
+    </g>
+  </svg>`),
+};
+
+const read = (name, change) => sharp(path.join(from, `${name}.jpeg`)).composite(change ? [change] : []).removeAlpha().raw().toBuffer({ resolveWithObject: true });
 
 async function cut(sheet, file, [left, top, width, height], { keep = () => true, mirror = (x) => x, night = false, fade = false }) {
   const pixels = Buffer.alloc(width * height * 4);
@@ -79,6 +98,7 @@ for (const [name, { box, head, tail, night }] of Object.entries(ANIMALS)) {
   }
 }
 const beach = await read("ocean-beach");
+await cut(await read("ocean-beach", FOLDED_CHAIR), "ocean/lounger", LOUNGER, { night: true });
 for (const [name, { box, ...how }] of Object.entries(BEACH)) await cut(beach, `ocean/${name}`, box, how);
 
 await Promise.all(["ocean", "savanna"].flatMap((scene) => ["left-day", "left-night", "right-day", "right-night"].map((name) => side(scene, name))));

@@ -112,10 +112,10 @@
   mix-blend-mode: normal;
 }
 
-/* The two scenes behind the page. A script at the top of the page picks one, and only that one is drawn,
+/* The two scenes behind the page. The page opens on the ocean, and only the scene on show is drawn,
    except while they blend into each other. */
-[data-scene="ocean"] .scene-savanna:not([data-blend] .scene-blend),
-html:not([data-scene="ocean"]) .scene-ocean:not([data-blend] .scene-blend) {
+[data-scene="savanna"] .scene-ocean:not([data-blend] .scene-blend),
+html:not([data-scene="savanna"]) .scene-savanna:not([data-blend] .scene-blend) {
   display: none;
 }
 

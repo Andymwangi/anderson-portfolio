@@ -41,13 +41,6 @@ export default function CookiesPage() {
         You can clear it anytime through your browser&apos;s settings (clear site data / local storage for this domain).
       </p>
 
-      <h2>Background (local storage)</h2>
-      <p>
-        The page has two backgrounds, a savannah and an ocean. The one you last saw, when you saw it, and whether you chose it
-        are kept in <strong>localStorage</strong> under the key <code>scene</code>, so a later visit can open on the other one.
-        If you chose one, it stays for that visit and the next visit opens on it.
-      </p>
-
       <h2>HTTP cookies</h2>
       <p>
         Routine operation of the hosting platform or framework may set technical cookies for performance, security, or

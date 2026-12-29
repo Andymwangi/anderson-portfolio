@@ -6,8 +6,9 @@ import { useSignal } from "@/components/signal";
 import { blendScenes, chooseScene, currentScene, hasChosen, loadPainting } from "@/lib/scene";
 import { sweepFrom } from "@/lib/sweep";
 
-/** How long each scene stays before it blends into the other. */
-const STAY = 90_000;
+/** The ocean gives way early, so most visitors see the change. After that each scene stays longer. */
+const FIRST = 20_000;
+const STAY = 60_000;
 const RETRY = 5_000;
 
 /** Counted across pages, so moving around the site does not start it again. */
@@ -28,7 +29,7 @@ export function SceneSwitch() {
     if (!on) return;
     const control = new AbortController();
     blend.current = control;
-    due ||= Date.now() + STAY;
+    due ||= Date.now() + FIRST;
     let timer: number;
     const wait = () => {
       timer = window.setTimeout(async () => {

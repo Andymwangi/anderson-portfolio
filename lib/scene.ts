@@ -1,47 +1,26 @@
 export type Scene = "savanna" | "ocean";
 
-const KEY = "scene";
-/** Pages opened within this long of each other count as one visit. */
-const VISIT = 30 * 60_000;
+/** Every page load opens on the ocean. Nothing is stored, so an earlier choice never stops the scenes from changing. */
+export const currentScene = (): Scene => (document.documentElement.dataset.scene === "savanna" ? "savanna" : "ocean");
 
-/**
- * Runs before the page is painted, so the right scene is there from the start. The first visit opens on the savannah
- * and every new visit on the other scene. A chosen scene stays for the visit, and the next visit opens on it.
- */
-export const sceneScript = `(function(){var d=document.documentElement,n=Date.now(),s="savanna",c=false;try{var v=JSON.parse(localStorage.getItem("${KEY}"));if(v&&(v.scene==="savanna"||v.scene==="ocean")){var h=n-v.at<${VISIT};c=v.chosen===true&&h;s=v.chosen===true||h?v.scene:v.scene==="ocean"?"savanna":"ocean"}}catch(e){}d.dataset.scene=s;try{localStorage.setItem("${KEY}",JSON.stringify({scene:s,at:n,chosen:c}))}catch(e){}})()`;
-
-export const currentScene = (): Scene => (document.documentElement.dataset.scene === "ocean" ? "ocean" : "savanna");
-
-function show(scene: Scene, chosen: boolean) {
+function show(scene: Scene) {
   document.documentElement.dataset.scene = scene;
-  try {
-    localStorage.setItem(KEY, JSON.stringify({ scene, at: Date.now(), chosen }));
-  } catch {
-    // Storage is blocked. The scene still changes for this page.
-  }
 }
 
-/** Kept in memory as well, so a choice holds for the page when storage is blocked. */
+/** A picked scene stays until the page is loaded again. */
 let picked = false;
 
 export function chooseScene(scene: Scene) {
   picked = true;
-  show(scene, true);
+  show(scene);
 }
 
-export function hasChosen() {
-  if (picked) return true;
-  try {
-    return JSON.parse(localStorage.getItem(KEY) ?? "null")?.chosen === true;
-  } catch {
-    return false;
-  }
-}
+export const hasChosen = () => picked;
 
-const FADE = 6_000;
+const FADE = 4_000;
 
 /**
- * Fades slowly to the other scene. Both are drawn meanwhile, with the ocean on top, so only the ocean has to fade.
+ * Fades to the other scene. Both are drawn meanwhile, with the ocean on top, so only the ocean has to fade.
  * The page itself is never touched, and `signal` drops the fade and leaves the scene as it was.
  */
 export async function blendScenes(signal: AbortSignal) {
@@ -60,7 +39,7 @@ export async function blendScenes(signal: AbortSignal) {
     const stop = () => fades.forEach((fade) => fade.cancel());
     signal.addEventListener("abort", stop, { once: true });
     await Promise.all(fades.map((fade) => fade.finished));
-    show(next, false);
+    show(next);
   } catch {
     // Cancelled part way through.
   } finally {
