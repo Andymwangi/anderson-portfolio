@@ -22,7 +22,7 @@ const DRAWINGS = {
   resting: { box: [352, 136, 308, 230], foot: [506, 356] },
   dhow: { box: [1022, 60, 286, 298], foot: [1150, 352] },
   ball: { box: [576, 456, 186, 186], foot: [669, 634] },
-  crab: { box: [868, 516, 216, 132], foot: [976, 642] },
+  crab: { box: [856, 512, 240, 136], foot: [976, 642] },
   lounger: { box: [684, 164, 308, 202], foot: [838, 356] },
   folded: { box: [308, 396, 86, 306], foot: [351, 696] },
   lantern: { box: [1022, 446, 76, 164], foot: [1060, 604] },
@@ -37,12 +37,12 @@ function Thing({ art, move, delay, ...place }: Place & { art: Exclude<keyof type
   );
 }
 
-/** Dashes sideways with its legs going, then stops and lifts its claws. Both drawings keep the same clock. */
+/** Walks sideways along the beach day and night, and stops to lift its claws. Both drawings keep the same clock. */
 function Crab(place: Place) {
   const drawing = DRAWINGS.crab;
   return (
     <span className="hills-move ocean-scuttle absolute inset-0">
-      <Stand drawing={drawing} {...place}>
+      <Stand drawing={drawing} className="saturate-[1.35] contrast-[1.1] dark:saturate-[0.75] dark:brightness-[0.75]" {...place}>
         <span className="hills-move ocean-running absolute inset-0 overflow-hidden opacity-0">
           <span className="hills-move ocean-legs absolute left-0 top-0 h-full w-[800%] bg-[length:100%_100%]" style={{ backgroundImage: "url(/ocean/crab-run.webp)" }} />
         </span>
@@ -114,8 +114,8 @@ export function Ocean() {
             <Thing art="dhow" x={0} y={692} size={0.24} shade={false} move="ocean-bob" />
           </span>
           <Thing art="ball" x={650} y={1112} size={0.24} move="ocean-roll" />
-          <Crab x={575} y={1150} size={0.25} />
         </span>
+        <Crab x={450} y={1112} size={0.42} />
       </Side>
       <Birds top="22%" seconds={58} delay={-8} size={20} className="text-[#4d5a68]" />
       <Birds top="12%" seconds={76} delay={-60} size={14} className="text-[#4d5a68]" />
