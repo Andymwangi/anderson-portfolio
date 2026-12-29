@@ -4,7 +4,7 @@ import { Footer } from "@/components/footer";
 import { Icon } from "@/components/icons";
 import { PageBar } from "@/components/page-bar";
 import { CopyLink } from "@/components/project/copy-link";
-import { Features, ProjectFacts } from "@/components/project/parts";
+import { Decisions, Features, ProjectFacts } from "@/components/project/parts";
 import { Stage } from "@/components/project/stage";
 import { Screenshot } from "@/components/screenshot";
 import { nextProject, type Project } from "@/lib/content/projects";
@@ -56,11 +56,24 @@ export function ProjectDetails({ project, inWindow }: { project: Project; inWind
             <h2 className="mb-1">Challenge</h2>
             <p>{project.challenge}</p>
           </section>
+          {project.role && (
+            <section className="max-w-[640px] leading-[1.55] md:text-base">
+              <h2 className="mb-1">My part</h2>
+              <p>{project.role}</p>
+            </section>
+          )}
           {lower && <Stage scene={lower} />}
           <section className="max-w-[640px] leading-[1.55] md:text-base">
             <h2 className="mb-1">Solution</h2>
             <p>{project.solution}</p>
+            {project.decisions && <Decisions project={project} />}
           </section>
+          {project.now && (
+            <section className="max-w-[640px] leading-[1.55] md:text-base">
+              <h2 className="mb-1">Where it stands</h2>
+              <p>{project.now}</p>
+            </section>
+          )}
           <section>
             <h2 className="mb-2">What it does</h2>
             <Features project={project} />
