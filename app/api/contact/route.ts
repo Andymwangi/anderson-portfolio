@@ -1,11 +1,14 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
-import { BUDGET_OPTIONS } from "@/lib/contact-form";
 import { contactErrors, contactSchema } from "@/lib/contact";
+import { acknowledgementEmail, enquiryEmail } from "@/lib/emails";
 import { createRateLimiter } from "@/lib/rate-limit";
+import { site } from "@/lib/site";
 
 const MAX_BODY_BYTES = 20_000;
 const allow = createRateLimiter({ limit: 5, windowMs: 60 * 60 * 1000 });
+/** Nobody can use the form to fill someone else's inbox. */
+const allowAcknowledgement = createRateLimiter({ limit: 2, windowMs: 24 * 60 * 60 * 1000 });
 
 const reply = (status: number, message: string, extra: object = {}) =>
   NextResponse.json({ message, ...extra }, { status });
@@ -42,40 +45,40 @@ export async function POST(request: Request) {
   }
 
   const { data } = parsed;
-  const { name, email, message } = data;
-  const details =
-    data.kind === "project"
-      ? [
-          `Service: ${data.service}`,
-          `Budget: ${BUDGET_OPTIONS.find((option) => option.value === data.budget)?.label ?? data.budget}`,
-          `When to talk: ${data.timeline}`,
-        ]
-      : ["About: a role"];
+  const { name, email } = data;
+  const transport = nodemailer.createTransport({
+    host: "smtp.gmail.com",
+    port: 465,
+    secure: true,
+    auth: { user, pass },
+    connectionTimeout: 10_000,
+    socketTimeout: 10_000,
+  });
   try {
-    const transport = nodemailer.createTransport({
-      host: "smtp.gmail.com",
-      port: 465,
-      secure: true,
-      auth: { user, pass },
-      connectionTimeout: 10_000,
-      socketTimeout: 10_000,
-    });
     await transport.sendMail({
       from: { name: "Portfolio contact form", address: user },
       to: user,
       replyTo: { name, address: email },
-      subject: `${data.kind === "project" ? data.service : "Role"}: enquiry from ${name}`,
-      text: [
-        `Name: ${name}`,
-        `Email: ${email}`,
-        ...details,
-        "",
-        message,
-      ].join("\n"),
+      ...enquiryEmail(data),
     });
-    return reply(200, "Message sent.");
   } catch (error) {
     console.error("Contact form: sending failed", error);
     return reply(502, "Your message was not sent. Please try again, or email me directly.");
   }
+
+  // The enquiry has arrived by now, so a problem here is not the sender's to fix.
+  if (allowAcknowledgement(email.toLowerCase())) {
+    try {
+      await transport.sendMail({
+        from: { name: site.name, address: user },
+        to: email,
+        // Tells mail servers not to answer this with an automatic reply of their own.
+        headers: { "Auto-Submitted": "auto-replied", "X-Auto-Response-Suppress": "All" },
+        ...acknowledgementEmail(data),
+      });
+    } catch (error) {
+      console.error("Contact form: acknowledgement failed", error);
+    }
+  }
+  return reply(200, "Message sent.");
 }

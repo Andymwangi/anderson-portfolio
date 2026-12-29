@@ -28,7 +28,7 @@ export default function PrivacyPolicyPage() {
       <p>
         If you use the contact form, you may provide your name, email address, and details about
         your enquiry (a message and, for a project, the service, budget range and timeline). This information is sent to the site
-        owner by email so they can respond to you. It is not used for marketing lists, sold, or shared for advertising.
+        owner by email so they can respond to you, and an automatic email confirms that it arrived. It is not used for marketing lists, sold, or shared for advertising.
       </p>
       <p>
         If you press send without a connection, the message is kept in your browser on this device. It is sent from the
