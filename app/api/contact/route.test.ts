@@ -2,8 +2,12 @@ import type { SendMailOptions } from "nodemailer";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { BUDGET_OPTIONS } from "@/lib/contact-form";
 
+/** Enquiries as they would be sent, and the acknowledgements that follow them. */
 const sent: string[] = [];
+const acknowledged: string[] = [];
+const OWNER = "owner@example.com";
 let failWith: Error | null = null;
+let failAcknowledgement = false;
 
 // Mail is composed by the real library and captured, so headers are checked as they would be sent.
 vi.mock("nodemailer", async (original) => {
@@ -14,7 +18,9 @@ vi.mock("nodemailer", async (original) => {
         sendMail: async (options: SendMailOptions) => {
           if (failWith) throw failWith;
           const info = await real.createTransport({ streamTransport: true, buffer: true }).sendMail(options);
-          sent.push(String(info.message));
+          if (options.to === OWNER) sent.push(String(info.message));
+          else if (failAcknowledgement) throw new Error("550 no such address");
+          else acknowledged.push(String(info.message));
         },
       }),
     },
@@ -51,8 +57,10 @@ const decodeQuotedPrintable = (text: string) =>
 beforeEach(() => {
   vi.resetModules();
   sent.length = 0;
+  acknowledged.length = 0;
   failWith = null;
-  vi.stubEnv("GMAIL_EMAIL", "owner@example.com");
+  failAcknowledgement = false;
+  vi.stubEnv("GMAIL_EMAIL", OWNER);
   vi.stubEnv("GMAIL_APP_PASSWORD", "secret");
   vi.spyOn(console, "error").mockImplementation(() => {});
 });
@@ -91,6 +99,36 @@ describe("POST /api/contact", () => {
     expect((await post(older)).status).toBe(200);
     expect(sent[0]).toContain("Subject: Cloud & DevOps: enquiry from Jane Doe");
     expect((await post({ ...older, service: "" })).body.errors).toHaveProperty("service");
+  });
+
+  it("tells the sender it arrived, without repeating what was typed", async () => {
+    expect((await post({ ...valid, message: "Buy cheap watches at spam.example" })).status).toBe(200);
+    expect(acknowledged).toHaveLength(1);
+    expect(acknowledged[0]).toContain("To: jane@example.com");
+    expect(acknowledged[0]).toContain("From: Anderson Mwangi <owner@example.com>");
+    expect(acknowledged[0]).toContain("Auto-Submitted: auto-replied");
+    expect(acknowledged[0]).toContain("Hello Jane,");
+    expect(acknowledged[0]).not.toContain("watches");
+  });
+
+  it("still succeeds when the acknowledgement cannot be sent", async () => {
+    failAcknowledgement = true;
+    expect((await post(valid)).status).toBe(200);
+    expect(sent).toHaveLength(1);
+  });
+
+  it("does not acknowledge a message that never arrived", async () => {
+    failWith = new Error("offline");
+    expect((await post(valid)).status).toBe(502);
+    expect(acknowledged).toHaveLength(0);
+  });
+
+  it("acknowledges one address twice a day at most, whoever is sending", async () => {
+    for (const [i, email] of ["a@example.com", "A@example.com", "a@example.com"].entries()) {
+      expect((await post({ ...valid, email }, `3.3.3.${i}`)).status).toBe(200);
+    }
+    expect(sent).toHaveLength(3);
+    expect(acknowledged).toHaveLength(2);
   });
 
   it("rejects an unknown kind", async () => {
