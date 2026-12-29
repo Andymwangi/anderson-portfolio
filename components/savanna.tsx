@@ -1,5 +1,7 @@
 import { Birds } from "@/components/birds";
 import { Chase } from "@/components/chase";
+import { Walker } from "@/components/walker";
+import { GIRAFFE, ZEBRA, type Walk } from "@/lib/walk";
 import { across, down, Part, Side, Stand, Stars, type Drawing, type Patch, type Place } from "@/components/painting";
 
 /** `head` and `tail` are the joints they turn on. */
@@ -17,15 +19,21 @@ const DRAWINGS = {
 type Pose = keyof typeof DRAWINGS;
 
 /** By day they feed and look about. By night most lie down, and one of each herd keeps watch. */
-type Animal = Place & { day: Pose; night: Pose; delay: number };
+type Animal = Place & { day: Pose; night: Pose; delay: number; walks?: keyof typeof WALKS };
+
+/** The walking frames, drawn by scripts/walk.mjs. */
+const WALKS = {
+  giraffe: { walk: GIRAFFE, frame: [518, 66, 270, 344], begin: 52 },
+  zebra: { walk: ZEBRA, frame: [774, 162, 286, 246], begin: 22 },
+} satisfies Record<string, { walk: Walk; frame: [number, number, number, number]; begin: number }>;
 
 /** Behind the chase. */
 const FAR_LEFT: Animal[] = [
-  { day: "giraffe", night: "giraffe", x: 345, y: 942, size: 0.42, delay: -6 },
+  { day: "giraffe", night: "giraffe", x: 345, y: 976, size: 0.45, delay: -6, walks: "giraffe" },
 ];
 const FAR_RIGHT: Animal[] = [
   { day: "zebra", night: "zebra-asleep", x: 560, y: 958, size: 0.28, flip: true, delay: -1 },
-  { day: "zebra", night: "zebra", x: 640, y: 972, size: 0.32, delay: -9 },
+  { day: "zebra", night: "zebra", x: 640, y: 972, size: 0.32, delay: -9, walks: "zebra" },
 ];
 
 /** In front of it. */
@@ -55,26 +63,38 @@ function Mist({ seconds, delay }: { seconds: number; delay: number }) {
   );
 }
 
+/** How each one moves its head. The rest look about. */
+const HEADS: Partial<Record<Pose, string>> = { "gazelle-grazing": "hills-graze", warthog: "savanna-root", giraffe: "savanna-browse" };
+
 function Drawn({ pose, time, delay }: { pose: Pose; time: "day" | "night"; delay: number }) {
   const drawing = DRAWINGS[pose];
   if (!("head" in drawing)) return <Part art={`savanna/${pose}`} drawing={drawing} move="hills-breathe" delay={delay} />;
   const part = (name: string) => `savanna/${pose}-${name}${time === "night" ? "-night" : ""}`;
   return (
-    <>
+    <span className="hills-move savanna-breathe absolute inset-0" style={{ animationDelay: `${delay * 0.7}s` }}>
       <Part art={part("tail")} drawing={drawing} joint={drawing.tail} move="hills-tail" delay={delay} />
       <Part art={part("body")} drawing={drawing} />
-      <Part art={part("head")} drawing={drawing} joint={drawing.head} move={pose === "gazelle-grazing" ? "hills-graze" : "hills-look"} delay={delay} />
-    </>
+      <Part art={part("head")} drawing={drawing} joint={drawing.head} move={HEADS[pose] ?? "hills-look"} delay={delay} />
+    </span>
   );
 }
 
 function Animals({ animals }: { animals: Animal[] }) {
-  return animals.map(({ day, night, delay, ...place }) => (
+  return animals.map(({ day, night, delay, walks, ...place }) => (
     <span key={place.x} className="absolute inset-0">
+      {walks && (
+        <Walker art={`savanna/${walks}-walk`} foot={DRAWINGS[day].foot} {...WALKS[walks]} {...place}>
+          <Stand drawing={DRAWINGS[day]} {...place}>
+            <Drawn pose={day} time="day" delay={delay} />
+          </Stand>
+        </Walker>
+      )}
       <span className="absolute inset-0 dark:hidden">
-        <Stand drawing={DRAWINGS[day]} {...place} wary={day === "gazelle-grazing" ? "calm" : undefined}>
-          <Drawn pose={day} time="day" delay={delay} />
-        </Stand>
+        {!walks && (
+          <Stand drawing={DRAWINGS[day]} {...place} wary={day === "gazelle-grazing" ? "calm" : undefined}>
+            <Drawn pose={day} time="day" delay={delay} />
+          </Stand>
+        )}
         {day === "gazelle-grazing" && (
           <Stand drawing={DRAWINGS["gazelle-alert"]} {...place} wary="raised" className="opacity-0">
             <Drawn pose="gazelle-alert" time="day" delay={delay} />

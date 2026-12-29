@@ -21,13 +21,12 @@ const ANIMALS = {
   "zebra-asleep": { box: [806, 498, 242, 160] },
   "warthog-asleep": { box: [1062, 536, 250, 118] },
 };
-/** The crab stands in front of the lantern on the sheet, so each is finished with a mirror image of its clear half. */
+/** The crab hides part of the lantern on the sheet, so it is finished with a mirror image of its clear half. The crab is in scripts/walk.mjs. */
 const BEACH = {
   umbrella: { box: [38, 82, 286, 278] },
   resting: { box: [352, 136, 308, 230] },
   dhow: { box: [1022, 60, 286, 298] },
   ball: { box: [576, 456, 186, 186] },
-  crab: { box: [872, 524, 208, 124], mirror: (x) => (x > 976 ? 1952 - x : x) },
   lounger: { night: true, box: [684, 164, 308, 202] },
   folded: { night: true, box: [308, 396, 86, 306] },
   lantern: { box: [1022, 446, 76, 164], mirror: (x) => (x < 1060 ? 2120 - x : x) },
