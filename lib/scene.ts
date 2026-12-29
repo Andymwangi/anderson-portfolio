@@ -48,13 +48,18 @@ export async function blendScenes(signal: AbortSignal) {
   }
 }
 
-/** Waits for the two paintings before they are shown, but never for long. Small screens only have the cover. */
+/** Waits for the cover and the two paintings before they are shown, but never for long. Small screens only have the cover. */
 export async function loadPainting(scene: Scene, time: "day" | "night") {
-  if (!window.matchMedia("(min-width: 1080px)").matches) return;
-  const ready = ["left", "right"].map((side) => {
-    const painting = new Image();
-    painting.src = `/${scene}/${side}-${time}.webp`;
-    return painting.decode().catch(() => {});
-  });
+  const pictures = [...document.querySelectorAll<HTMLImageElement>(`[data-cover="${scene}-${time}"]`)];
+  // A hidden lazy picture is not fetched until it is asked for.
+  pictures.forEach((cover) => (cover.loading = "eager"));
+  if (window.matchMedia("(min-width: 1080px)").matches) {
+    for (const side of ["left", "right"]) {
+      const painting = new Image();
+      painting.src = `/${scene}/${side}-${time}.webp`;
+      pictures.push(painting);
+    }
+  }
+  const ready = pictures.map((picture) => picture.decode().catch(() => {}));
   await Promise.race([Promise.all(ready), new Promise((resolve) => setTimeout(resolve, 2_500))]);
 }

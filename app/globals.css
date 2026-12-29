@@ -231,6 +231,43 @@ html:not([data-scene="savanna"]) .scene-savanna:not([data-blend] .scene-blend) {
   animation: ocean-lantern 2.8s ease-in-out infinite alternate;
 }
 
+/* Seen from the side, a turning beam grows and shrinks as it swings from one side to the other. */
+.ocean-beam {
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #ffe9b8b3, #ffe2a840 45%, transparent);
+  clip-path: polygon(0 44%, 100% 0, 100% 100%, 0 56%);
+  animation: ocean-beam 6s ease-in-out infinite alternate;
+}
+
+/* Brightest when the beam points this way, which is a quarter of the way round. */
+.ocean-lamp {
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, #fff3d0, #ffdf9a99 12%, #ffce7033 40%, transparent);
+  animation: ocean-lamp 12s ease-in-out infinite;
+}
+
+@keyframes ocean-beam {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(-1);
+  }
+}
+
+@keyframes ocean-lamp {
+  0%,
+  50%,
+  100% {
+    transform: scale(0.75);
+    opacity: 0.75;
+  }
+  25% {
+    transform: scale(1.4);
+    opacity: 1;
+  }
+}
+
 @keyframes ocean-breeze {
   from {
     transform: rotate(-0.8deg);
@@ -574,6 +611,12 @@ html:not([data-scene="savanna"]) .scene-savanna:not([data-blend] .scene-blend) {
   transition: background 0.4s;
 }
 
+/* Red at night, like the one on the cover. */
+.dark .hills-lamp {
+  background: #ff4b3e;
+  box-shadow: 0 0 10px 3px #ff4b3e80;
+}
+
 .hills-signal {
   animation: hills-signal 4.8s ease-out infinite;
 }
@@ -724,7 +767,7 @@ html:not([data-scene="savanna"]) .scene-savanna:not([data-blend] .scene-blend) {
   }
 }
 
-/* With the signal switched off, the light on the mast goes out, the colour drains away and everything holds still. */
+/* With the signal switched off, the lights on the mast and the lighthouse go out, the colour drains away and everything holds still. */
 [data-signal="off"] .scenery {
   filter: saturate(0.15) brightness(0.94) contrast(0.9);
 }
@@ -735,6 +778,7 @@ html:not([data-scene="savanna"]) .scene-savanna:not([data-blend] .scene-blend) {
 
 [data-signal="off"] .hills-lamp {
   background: #5b463b;
+  box-shadow: none;
 }
 
 [data-signal="off"] .hills-move {
@@ -742,6 +786,8 @@ html:not([data-scene="savanna"]) .scene-savanna:not([data-blend] .scene-blend) {
 }
 
 [data-signal="off"] .hills-signal,
+[data-signal="off"] .ocean-beam,
+[data-signal="off"] .ocean-lamp,
 [data-signal="off"] .ocean-glitter {
   display: none;
 }
