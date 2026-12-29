@@ -44,8 +44,8 @@ export default function CookiesPage() {
       <h2>Background (local storage)</h2>
       <p>
         The page has two backgrounds, a savannah and an ocean. The one you last saw, when you saw it, and whether you chose it
-        are kept in <strong>localStorage</strong> under the key <code>scene</code>, so a later visit can show the other one or
-        keep your choice.
+        are kept in <strong>localStorage</strong> under the key <code>scene</code>, so a later visit can open on the other one.
+        If you chose one, it stays for that visit and the next visit opens on it.
       </p>
 
       <h2>HTTP cookies</h2>

@@ -88,7 +88,7 @@ export function Savanna() {
   return (
     <div
       aria-hidden="true"
-      className="hills scenery scene-savanna pointer-events-none fixed inset-0 hidden overflow-hidden min-[1080px]:block print:hidden"
+      className="hills scenery scene-blend scene-savanna pointer-events-none fixed inset-0 hidden overflow-hidden min-[1080px]:block print:hidden"
     >
       <Side scene="savanna" side="left" patches={GRASS}>
         <Stars places={[[10, 12], [29, 5], [46, 9], [38, 30]]} />

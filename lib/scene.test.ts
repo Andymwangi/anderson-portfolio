@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { chooseScene, currentScene, sceneScript } from "./scene";
+import { chooseScene, currentScene, hasChosen, sceneScript } from "./scene";
 
 const MINUTE = 60_000;
 let stored: Record<string, string>;
@@ -42,14 +42,18 @@ describe("scene", () => {
     expect(open()).toBe("savanna");
   });
 
-  it("keeps a chosen scene on every later visit", () => {
+  it("keeps a chosen scene for the visit, and opens the next visit on it", () => {
+    const chosen = () => JSON.parse(stored.scene).chosen;
     open();
+    expect(chosen()).toBe(false);
     chooseScene("ocean");
-    expect(currentScene()).toBe("ocean");
-    for (let i = 0; i < 3; i++) {
-      vi.advanceTimersByTime(24 * 60 * MINUTE);
-      expect(open()).toBe("ocean");
-    }
+    expect(hasChosen()).toBe(true);
+    vi.advanceTimersByTime(20 * MINUTE);
+    expect([open(), chosen()]).toEqual(["ocean", true]);
+    vi.advanceTimersByTime(24 * 60 * MINUTE);
+    expect([open(), chosen()]).toEqual(["ocean", false]);
+    vi.advanceTimersByTime(24 * 60 * MINUTE);
+    expect(open()).toBe("savanna");
   });
 
   it.each(["not json", "null", '{"scene":"moon","at":0}', "[]"])("falls back to the savannah for %s", (value) => {

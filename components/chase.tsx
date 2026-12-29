@@ -20,6 +20,7 @@ let seen = false;
 const canRun = () =>
   document.visibilityState === "visible" &&
   currentScene() === "savanna" &&
+  !("blend" in document.documentElement.dataset) &&
   !document.querySelector("dialog[open]") &&
   window.matchMedia("(min-width: 1080px) and (prefers-reduced-motion: no-preference)").matches;
 

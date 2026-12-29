@@ -112,9 +112,10 @@
   mix-blend-mode: normal;
 }
 
-/* The two scenes behind the page. A script at the top of the page picks one, and only that one is drawn. */
-[data-scene="ocean"] .scene-savanna,
-html:not([data-scene="ocean"]) .scene-ocean {
+/* The two scenes behind the page. A script at the top of the page picks one, and only that one is drawn,
+   except while they blend into each other. */
+[data-scene="ocean"] .scene-savanna:not([data-blend] .scene-blend),
+html:not([data-scene="ocean"]) .scene-ocean:not([data-blend] .scene-blend) {
   display: none;
 }
 
