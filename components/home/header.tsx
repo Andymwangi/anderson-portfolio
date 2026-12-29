@@ -12,22 +12,24 @@ const banner = "h-[132px] w-full object-cover md:h-[204px] md:rounded-t-[14px] [
 export function Header() {
   return (
     <header>
-      <Image
-        src={savannaCover}
-        alt=""
-        preload
-        fetchPriority="high"
-        sizes="(min-width: 816px) 816px, 100vw"
-        className={`scene-savanna object-[50%_24%] ${banner}`}
-      />
-      {/* Lazy, so it is only fetched when the ocean is the scene on show. */}
-      <Image
-        src={oceanCover}
-        alt=""
-        placeholder="blur"
-        sizes="(min-width: 816px) 816px, 100vw"
-        className={`scene-ocean object-[50%_22%] ${banner}`}
-      />
+      <div className="grid *:[grid-area:1/1]">
+        <Image
+          src={savannaCover}
+          alt=""
+          preload
+          fetchPriority="high"
+          sizes="(min-width: 816px) 816px, 100vw"
+          className={`scene-blend scene-savanna object-[50%_24%] ${banner}`}
+        />
+        {/* Lazy, so it is only fetched when the ocean is the scene on show. */}
+        <Image
+          src={oceanCover}
+          alt=""
+          placeholder="blur"
+          sizes="(min-width: 816px) 816px, 100vw"
+          className={`scene-blend scene-ocean object-[50%_22%] ${banner}`}
+        />
+      </div>
       <div className="flex items-start justify-between pl-[18px] pr-[18px] md:px-7">
         <Portrait
           crop="shoulders"

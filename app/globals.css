@@ -39,8 +39,8 @@
 
   html {
     scroll-behavior: smooth;
-    /* Keeps headings clear of the tabs, and focused items clear of the blur strip. */
-    scroll-padding: 46px 0 88px;
+    /* Keeps headings clear of the tabs, and focused items off the bottom edge. */
+    scroll-padding: 46px 0 24px;
   }
 
   html:has(dialog[open]) {
@@ -112,9 +112,10 @@
   mix-blend-mode: normal;
 }
 
-/* The two scenes behind the page. A script at the top of the page picks one, and only that one is drawn. */
-[data-scene="ocean"] .scene-savanna,
-html:not([data-scene="ocean"]) .scene-ocean {
+/* The two scenes behind the page. A script at the top of the page picks one, and only that one is drawn,
+   except while they blend into each other. */
+[data-scene="ocean"] .scene-savanna:not([data-blend] .scene-blend),
+html:not([data-scene="ocean"]) .scene-ocean:not([data-blend] .scene-blend) {
   display: none;
 }
 
@@ -139,9 +140,9 @@ html:not([data-scene="ocean"]) .scene-ocean {
   mask-image: linear-gradient(90deg, #000 calc(50vw - var(--side) - 100px), transparent calc(50vw - var(--side) + 100px));
 }
 
-/* Puts the ground of the chase, 85% down its stage, on the open grass 83.5% down the paintings. */
+/* Puts the ground of the chase, 85% down its stage, on the open grass 76% down the paintings. */
 .chase-stage {
-  top: calc(60vh + 0.235 * var(--side) * 1.778 - 0.85 * 56.25vw);
+  top: calc(60vh + 0.16 * var(--side) * 1.778 - 0.85 * 56.25vw);
 }
 
 .ocean-left {

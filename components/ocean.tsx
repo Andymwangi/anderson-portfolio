@@ -41,7 +41,7 @@ export function Ocean() {
   return (
     <div
       aria-hidden="true"
-      className="scenery scene-ocean pointer-events-none fixed inset-0 hidden overflow-hidden min-[1080px]:block print:hidden"
+      className="scenery scene-blend scene-ocean pointer-events-none fixed inset-0 hidden overflow-hidden min-[1080px]:block print:hidden"
     >
       <Side scene="ocean" side="left" patches={LEFT}>
         <Stars places={[[12, 10], [31, 6], [47, 14], [22, 21]]} />

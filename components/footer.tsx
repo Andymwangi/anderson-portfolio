@@ -4,10 +4,9 @@ import { cards } from "@/components/social-cards";
 import { SocialLink } from "@/components/social-link";
 import { profiles, site } from "@/lib/site";
 
-/** The space under it lets the last line clear the blur strip. */
 export function Footer() {
   return (
-    <footer className="border-t border-line text-sm max-md:pb-20">
+    <footer className="border-t border-line text-sm">
       <div className="px-[18px] pb-5 pt-[22px] md:px-7">
         <h2>Let&apos;s connect</h2>
         <ul className="mt-3 flex flex-wrap gap-1.5 md:gap-2">
