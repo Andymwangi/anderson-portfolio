@@ -22,17 +22,36 @@ const DRAWINGS = {
   resting: { box: [352, 136, 308, 230], foot: [506, 356] },
   dhow: { box: [1022, 60, 286, 298], foot: [1150, 352] },
   ball: { box: [576, 456, 186, 186], foot: [669, 634] },
-  crab: { box: [872, 524, 208, 124], foot: [976, 640] },
+  crab: { box: [868, 516, 216, 132], foot: [976, 642] },
   lounger: { box: [684, 164, 308, 202], foot: [838, 356] },
   folded: { box: [308, 396, 86, 306], foot: [351, 696] },
   lantern: { box: [1022, 446, 76, 164], foot: [1060, 604] },
 } satisfies Record<string, Drawing>;
 
-function Thing({ art, move, delay, ...place }: Place & { art: keyof typeof DRAWINGS; move?: string; delay?: number; shade?: boolean }) {
+function Thing({ art, move, delay, ...place }: Place & { art: Exclude<keyof typeof DRAWINGS, "crab">; move?: string; delay?: number; shade?: boolean }) {
   return (
     <Stand drawing={DRAWINGS[art]} {...place}>
       <Part art={`ocean/${art}`} drawing={DRAWINGS[art]} joint={DRAWINGS[art].foot} move={move} delay={delay} />
     </Stand>
+  );
+}
+
+/** Dashes sideways with its legs going, then stops and lifts its claws. Both drawings keep the same clock. */
+function Crab(place: Place) {
+  const drawing = DRAWINGS.crab;
+  return (
+    <span className="hills-move ocean-scuttle absolute inset-0">
+      <Stand drawing={drawing} {...place}>
+        <span className="hills-move ocean-running absolute inset-0 overflow-hidden opacity-0">
+          <span className="hills-move ocean-legs absolute left-0 top-0 h-full w-[800%] bg-[length:100%_100%]" style={{ backgroundImage: "url(/ocean/crab-run.webp)" }} />
+        </span>
+        <span className="hills-move ocean-resting absolute inset-0">
+          <Part art="ocean/crab-left" drawing={drawing} joint={[938, 584]} move="ocean-claw-left" />
+          <Part art="ocean/crab-right" drawing={drawing} joint={[1014, 584]} move="ocean-claw-right" />
+          <Part art="ocean/crab-body" drawing={drawing} />
+        </span>
+      </Stand>
+    </span>
   );
 }
 
@@ -76,9 +95,7 @@ export function Ocean() {
             <Thing art="dhow" x={0} y={692} size={0.24} shade={false} move="ocean-bob" />
           </span>
           <Thing art="ball" x={650} y={1112} size={0.24} move="ocean-roll" />
-          <span className="hills-move ocean-scuttle absolute inset-0">
-            <Thing art="crab" x={570} y={1150} size={0.17} />
-          </span>
+          <Crab x={575} y={1150} size={0.25} />
         </span>
       </Side>
       <Birds top="22%" seconds={58} delay={-8} size={20} className="text-[#4d5a68]" />

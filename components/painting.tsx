@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 /** The part of the tall original pictures that is shown. Places in a scene are in pixels of those pictures. */
 const PICTURE = { left: 14, top: 20, width: 728, height: 1294 };
+export const WIDTH = PICTURE.width;
 export const across = (x: number) => `${((x - PICTURE.left) / PICTURE.width) * 100}%`;
 export const down = (y: number) => `${((y - PICTURE.top) / PICTURE.height) * 100}%`;
 
