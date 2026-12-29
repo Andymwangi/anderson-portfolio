@@ -87,7 +87,13 @@ export type Project = {
   scenes: [Scene, Scene?];
   overview: string;
   challenge: string;
+  /** What I did myself. */
+  role?: string;
   solution: string;
+  /** The choices that shaped it, and why. */
+  decisions?: { title: string; text: string }[];
+  /** Where it stands today. */
+  now?: string;
   features: string[];
   tech: string[];
   url?: string;
@@ -125,26 +131,41 @@ export const projects: Project[] = [
         ],
       },
     ],
-    overview: "Farm Data Pod is an agricultural data platform covering the producer value chain, from registering a farmer and mapping their fields to crop planning, scouting, farm inputs and approvals. Its mobile apps serve three groups: field officers and extension workers, farmers, and staff at hubs, regions and head office. All three read from the phone first and use the network only to sync.",
-    challenge: "Field officers register farmers, map fields and log pest alerts in places where the network comes and goes. Work done offline cannot be lost, and one rejected record must not hold up the rest. Each person should also see only the farms, hubs and actions their role allows.",
-    solution: "Every change is saved on the phone, marked as not synced and queued in the order it was made. When the signal returns, the queue uploads by itself. If the server rejects a change, the app explains why and lets the person fix or discard it while the others carry on. Each app then follows the role: farmers see their own farm, field officers see their caseload, and coordinators see the decisions waiting for them.",
+    overview: "Farm Data Pod follows a crop from the farmer who grows it to the hub that buys it. It covers registering farmers, mapping their fields, planning the season, scouting for pests, farm inputs and approvals. Field officers, farmers and hub staff each open the same mobile app and find a version made for their day.",
+    challenge: "Picture a field officer at the end of a farm road, with a farmer waiting and no bars on the phone. If the app needs the internet, the visit goes back onto paper and someone types it up later, or never does. If the app saves the visit and then loses it, that officer will not trust it a second time. And if one record out of forty is wrong, the other thirty-nine should not be stuck behind it. Offline was not a feature to add at the end. It was the whole job.",
+    role: "I build the mobile app and the staff web app, and contribute to the Django API, which my teammates lead.",
+    solution: "I turned the usual design around: the phone is where the work lives, and the server catches up. Every screen reads from a database on the device. Every change is written there first, joins a queue and uploads by itself when the signal returns. An officer can work a full day without once thinking about the network.",
+    decisions: [
+      {
+        title: "Losing signal is not an error",
+        text: "A dropped connection and a wrong record look alike to most apps, but they need opposite treatment. Here, connection failures wait and try again for as long as it takes, so a long outage never uses up someone's work. A record the server refuses stops at once and shows the reason, so the person can fix or discard it while the rest carry on.",
+      },
+      {
+        title: "A farmer before their field",
+        text: "Offline, an officer can register a farmer, map a field and log a visit in minutes, and the server has heard of none of them. The queue works out what depends on what and sends the parent first, so nothing arrives before the thing it belongs to.",
+      },
+      {
+        title: "One app, made for each role",
+        text: "A farmer opening the app should not have to walk past a coordinator's approvals. Farmers see their own farm, field officers see their caseload, and coordinators see the decisions waiting for them.",
+      },
+    ],
+    now: "In active development at Tradecare Africa. It is a private work system, so there is no public link.",
     features: [
       "Registers producers and maps field boundaries from the phone",
       "Brings visits, crop plan activities and field assessments into one task list",
       "Records scouting passes and raises pest and disease alerts with advice",
       "Gives farmers their own app for fields, farm plan, inputs and payments",
       "Lets coordinators approve members, stock transfers and plans, even offline",
-      "Shows what is saved, waiting or failed on a clear sync screen"
+      "Shows what is saved, waiting or failed on a clear sync screen",
     ],
     tech: [
       "Expo",
       "React Native",
       "TypeScript",
-      "Node.js",
+      "SQLite",
+      "Next.js",
+      "Django REST Framework",
       "PostgreSQL",
-      "REST APIs",
-      "Offline-first sync",
-      "RBAC"
     ],
   },
   {
@@ -175,16 +196,31 @@ export const projects: Project[] = [
         ],
       },
     ],
-    overview: "Kanisa360 brings sacramental registers, membership, M-Pesa giving, worship planning and diocesan reporting into one secure system, in English and Kiswahili. It covers six areas: records and sacraments, membership, finance and giving, worship and communication, community and care, and oversight and reporting.",
-    challenge: "Many parishes still keep baptism, confirmation, marriage and burial records in handwritten registers. Giving is matched to funds by hand, circulars travel by paper and WhatsApp, and the diocese waits for paper returns to see what is happening.",
-    solution: "Access follows the church’s own structure, so a vicar sees their parish and an archdeacon sees the parishes in their archdeaconry. Approved register entries are never overwritten: corrections are added as amendments. Pastoral care and children’s records sit behind stricter access, and every change, sensitive view and export is logged.",
+    overview: "Kanisa360 moves a church's registers, members and letters out of handwritten books and into one secure system, in English and Kiswahili. The first version is made for the Anglican Church of Kenya's Diocese of Nairobi, where it goes by the name ACK-CEMS.",
+    challenge: "In many parishes, the proof that someone was baptised or married is one line of ink in one book. The book can be damaged or lost. Finding a single entry means turning pages, and a member who needs a letter has to travel to the office and hope the right person is in. People come back for these records decades later. So the software could not just be more convenient than the book. It had to be at least as trustworthy.",
+    role: "This is my own product. I design and build all of it, from the database rules to the screens.",
+    solution: "I began with what everything else leans on: who may see what, the four registers, and the letters a parish gives its members. It would have been easier to start with dashboards, but if the records cannot be trusted, nothing built on top of them can be either.",
+    decisions: [
+      {
+        title: "The past cannot be quietly rewritten",
+        text: "In a paper register, a correction leaves a mark. The software should be no weaker. Once a vicar approves an entry, the database itself refuses to change it, whatever the app asks. A correction is added beside it as an amendment, and both stay visible for good.",
+      },
+      {
+        title: "Access follows the church",
+        text: "A church already has a clear structure, so I used it. A role is given at a parish, an archdeaconry or the diocese, and covers everything below. A vicar sees one parish. An archdeacon sees every parish in the archdeaconry. Staff also pass a second sign-in step, because one stolen phone should not open a parish's records.",
+      },
+      {
+        title: "A letter that proves itself",
+        text: "A parish letter is only useful if the next parish believes it. Each one carries a code and a QR that anyone can check on a public page, so a letter can be confirmed in seconds instead of by phone calls between offices.",
+      },
+    ],
+    now: "In development. The registers, membership, transfers, sign-in and letter checks are built on the server, and the screens are catching up. M-Pesa giving, worship planning and pastoral care come next. The link opens the site as it stands today, using test records only.",
     features: [
-      "Digital registers linked to scans of the original pages",
+      "Baptism, confirmation, marriage and burial registers with approval and amendments",
       "Member and household profiles, join requests and transfer letters",
-      "M-Pesa giving matched to the right fund, with SMS receipts",
-      "Documents anyone can check online with a code or QR",
-      "Assisted mode at the parish office for members without smartphones",
-      "Two-step sign-in for staff and a full audit trail"
+      "Letters anyone can check online with a code or QR",
+      "Assisted mode, so the parish office can help members without smartphones",
+      "Two-step sign-in for staff and an audit trail that cannot be edited",
     ],
     tech: [
       "Next.js",
@@ -194,8 +230,9 @@ export const projects: Project[] = [
       "TypeScript",
       "PostgreSQL",
       "Prisma",
-      "Tailwind CSS"
+      "Tailwind CSS",
     ],
+    url: "https://kanisa360.vercel.app",
   },
   {
     slug: "wakili360",
@@ -224,28 +261,46 @@ export const projects: Project[] = [
         ],
       },
     ],
-    overview: "Wakili360 is a practice management suite for Kenyan advocates, positioned as a well-run registry for the legal profession: run an entire practice from one calm, well-ordered set of chambers. Thirteen connected product areas sit on a single matter record. Matter Management holds one living file that connects persons, dates, documents, payments and decisions. The Court Diary tracks hearings, mentions and statutory limitation dates across six limitation bases, with two-way calendar sync to Google and Microsoft. Time and Billing offers five ways to capture time, issues fiscal invoices through KRA eTIMS, and collects over M-Pesa. Trust Accounting runs double-entry client ledgers with overdraw prevention enforced in line with the Advocates Act. Legal Intelligence layers AI assistance over matters and documents while always showing its sources. A mobile client stores locally and queues synchronisation so advocates keep working in court buildings with no signal. The whole financial path is one traceable line: work recorded, invoice drafted, eTIMS issued, M-Pesa received, ledger reconciled. Contract management is being added as a module, so a firm’s agreements will sit beside the matters they belong to.",
-    challenge: "Kenyan law firms run on a stack that was never designed for them. International practice management products assume different limitation rules, different tax machinery and no mobile money, so firms end up bolting spreadsheets and messaging apps onto software that cannot express a Kenyan matter. Trust accounting under the Advocates Act carries personal liability for the advocate, yet client account balances are commonly tracked outside any system able to prevent an overdraw. Limitation dates — the deadlines that end a claim outright — are diarised by hand. Since eTIMS became mandatory, an invoice is no longer merely a document but a fiscal event that must be issued through KRA, and most firm billing has no path to it at all.",
-    solution: "Wakili360 was built jurisdiction-first rather than localised after the fact. The matter is the spine: every hearing, document, ledger entry, invoice and payment resolves back to it, which is what makes a single audit trail possible. Limitation tracking is modelled explicitly across six statutory bases rather than as a generic reminder, so the diary computes deadlines instead of merely storing them. Trust accounting is implemented as a genuine double-entry ledger with the overdraw check enforced at the posting layer, where no UI route can bypass it. KRA eTIMS and the M-Pesa Daraja API are first-class integrations inside the billing flow rather than exports bolted to the end of it. The AI layer is deliberately constrained to answer only from documents already inside the matter and to cite them, because a legal assistant that cannot show its source is a liability rather than a tool. The mobile client is offline-first — local storage is the source of truth and mutations queue for replay on reconnect — because court buildings are exactly where connectivity fails.",
+    overview: "Wakili360 runs a Kenyan law firm from one place: matters, court dates, documents, time, billing and client money, on the web and on a phone. Clients and outside counsel get portals of their own.",
+    challenge: "Most legal software is written for somewhere else. It has never heard of Kenya's limitation periods, KRA's eTIMS invoices or M-Pesa, so firms fill the gaps with spreadsheets, diaries and messaging apps. Two of those gaps can end a career. Miss a limitation date and a client's claim is gone, however strong it was. Get client money wrong and the advocate answers for it personally. Those two problems shaped everything else.",
+    role: "I design and build all of it for Vortex Digital Labs: the API, the web app, the mobile app and the design system.",
+    solution: "I built it around Kenyan practice from the first table in the database, instead of translating a foreign product. The matter sits at the centre. Every hearing, document, invoice and payment belongs to one, so a firm can follow a case from the first meeting to the final receipt without leaving the file.",
+    decisions: [
+      {
+        title: "Client money cannot be overdrawn",
+        text: "Checking a balance and then paying sounds safe until two people do it in the same second. So the check and the payment happen as one step inside the database. Even when two payments would each fit on their own, the second is refused if the first has used the money.",
+      },
+      {
+        title: "Deadlines are worked out, not remembered",
+        text: "Contract, tort, defamation, employment, land and judgment claims each run on a different clock in Kenyan law. The system works out the date from the type of claim, instead of trusting a tired person to count years on a calendar.",
+      },
+      {
+        title: "The assistant never gets the last word",
+        text: "A confident wrong answer is worse than none in a law firm. The AI is told to work from the matter's own records and to say what is missing instead of guessing. An uploaded contract is treated as something to read, never as instructions to follow, and every letter it drafts is for an advocate to review and sign.",
+      },
+      {
+        title: "It works inside a court building",
+        text: "Advocates lose signal exactly where they need their files most. The mobile app keeps its data on the phone and sends changes when the connection returns.",
+      },
+    ],
+    now: "In development. The link opens the public site, where you can look around and ask for a demo.",
     features: [
-      "Consolidates thirteen product areas onto a single matter record, removing the spreadsheet layer that surrounds most firm software",
-      "Computes statutory limitation dates across six bases rather than relying on manual diarisation",
-      "Enforces Advocates Act trust account rules at the ledger, preventing client account overdraws by construction",
-      "Closes the billing loop end to end: work recorded, invoice drafted, eTIMS fiscal invoice issued, M-Pesa payment received, ledger reconciled",
-      "Keeps AI output accountable by restricting it to in-matter sources and showing a citation for every answer",
-      "Keeps advocates working inside court buildings through an offline-first mobile client with queued sync",
-      "Integrates the bodies a Kenyan practice actually answers to — Law Society of Kenya, Kenya Law, KRA eTIMS, POCAMLA/AML and the Data Protection Act",
-      "Contract management module, in development"
+      "One file per matter, with its people, dates, documents, tasks and payments",
+      "Court diary with limitation dates across six types of claim",
+      "Time recording, billing, eTIMS invoices and M-Pesa payments",
+      "Double-entry trust accounts with bank reconciliation",
+      "Separate portals for clients and outside counsel",
+      "Offline-first mobile app for staff, clients and counsel",
     ],
     tech: [
       "Next.js",
-      "React",
+      "NestJS",
+      "Expo",
+      "React Native",
       "TypeScript",
-      "Tailwind CSS",
       "PostgreSQL",
       "Prisma",
-      "React Native",
-      "AI/ML"
+      "Redis",
     ],
     url: "https://wakili360.vercel.app",
   },
@@ -463,12 +518,13 @@ export const projects: Project[] = [
       "PostgreSQL",
       "Prisma"
     ],
+    url: "https://counselling.usiu.ac.ke/",
   },
   {
     slug: "jitume-omoka",
     name: "Jitume Omoka",
     tagline: "Dream Big Challenge",
-    status: "In development",
+    status: "Live",
     client: "Vortex Digital Labs",
     category: "Full Stack App",
     shot: { image: jitumeHomeScreen, alt: "Jitume Omoka home page reading 'Film your dream. Win cash to learn the skill for it', with the Record, Submit and Win steps." },
@@ -489,26 +545,45 @@ export const projects: Project[] = [
         ],
       },
     ],
-    overview: "Jitume Omoka — hustle to make it — runs the Dream Big Challenge, a national competition inviting Kenyan youth aged 18 to 35 to film their dream and win cash to learn the skill for it. The brief is deliberately narrow: two questions, one honest answer, a vertical video of 30 seconds to 2 minutes at 480p or better, in Swahili, English or a mix of the two. Entrants create an account, verify their phone with a one-time SMS code, and upload. The platform handles submission intake and media validation, entrant identity verification, judging against published criteria, and payout of a KES 113,500 prize pool to the top ten placed winners straight to their registered M-PESA numbers — KES 25,000 for first, 20,000 for second, 15,000 for third and 5,000 each from fourth to tenth. Winners are announced publicly and the top ten also receive a six-month Pro subscription when the wider learning platform launches. Reach is built around the whole country rather than the capital, with entrants across Nairobi, Kisumu, Mombasa and Eldoret.",
-    challenge: "A youth competition that pays real money out to strangers over mobile money is a trust and integrity problem long before it is a video problem. Entries arrive from phones on constrained networks as large media files, so intake has to be tolerant of slow and interrupted uploads while still enforcing hard format rules on duration, aspect ratio and resolution. Every entrant must be uniquely identifiable, because a single person entering repeatedly under different handles corrupts both the judging and the payout. Payout itself is unforgiving: money moving to a phone number is effectively irreversible, so the number that receives a prize must be the verified number that submitted the entry. And judging has to stay credible in public — a competition where entrants suspect that production budget beats storytelling loses the very people it exists to reach.",
-    solution: "Identity is anchored to a phone number verified by one-time SMS code at submission, and that same verified number is the only destination the M-PESA payout will target, which closes the gap between who entered and who is paid. Media validation runs against the published brief at upload — duration, 9:16 aspect ratio and minimum resolution are checked rather than trusted — with the mobile-first upload path designed to survive the interrupted connections typical of the networks entrants are actually on. Judging criteria are published up front and scored against specificity rather than polish, with the site stating plainly that production quality does not affect scoring, so a video shot on a basic handset competes on equal terms. The whole timeline is fixed and public — entries close, results are announced, payouts are initiated — so entrants can hold the competition to its own schedule.",
+    overview: "Jitume Omoka, meaning hustle to make it, runs the Dream Big Challenge: a national video competition for Kenyans aged 18 to 35. Entrants film their business dream and the one skill they need to reach it, and the top ten share KES 113,500 to go and learn it.",
+    challenge: "Offer cash to anyone with a phone and two things happen. The people you hoped for turn up, and so do the ones who want to enter five times. A single unfair win would undo the whole idea, because young people who feel a contest is fixed do not come back. The opposite mistake is just as bad: make entry too hard, and the tailor in Eldoret with a basic handset gives up before pressing record. It had to be strict about fairness and gentle on everyone else.",
+    role: "I designed and built the whole platform for Vortex Digital Labs: the public site, the entry flow, the video checks and the judging tools.",
+    solution: "I kept the entry short: two questions, one video, in Kiswahili, English or both. The hard work happens out of sight. Each entry passes through identity, duplicate and video checks before a person sees it, so judges can spend their time on the stories.",
+    decisions: [
+      {
+        title: "One person, one entry",
+        text: "A new SIM card is cheap, so a phone number alone proves little. Entries are also matched on national ID, which is stored scrambled so it can be compared without being read. Near-identical names and birth dates are flagged for a person to look at, not rejected, because twins and typing mistakes exist.",
+      },
+      {
+        title: "It recognises a borrowed video",
+        text: "Someone can take a friend's clip, shrink it and send it as their own. The system takes a visual fingerprint from the frames, so a copy is caught even after it has been resized or saved again.",
+      },
+      {
+        title: "A harsh judge cannot sink an entry",
+        text: "Some judges give sevens for brilliance and others give nines for effort. Each judge's scores are measured against their own habits before they are combined, so an entry's rank depends on the entry and not on who happened to score it.",
+      },
+      {
+        title: "The story beats the camera",
+        text: "Six published criteria decide the result, from clarity to passion, and none of them is picture quality. The site says so plainly, with examples of strong and weak answers.",
+      },
+    ],
+    now: "Live. The first challenge took entries from 1 June to 31 August 2026 and is now closed. The site is still open to look around.",
     features: [
-      "Opens a KES 113,500 prize pool to any Kenyan aged 18 to 35 with a phone, no entry fee and no equipment requirement",
-      "Ties identity, entry and payout to one SMS-verified phone number, closing the main route to duplicate entries and misdirected prizes",
-      "Pays the top ten directly over M-PESA, removing the bank account most young entrants do not have",
-      "Validates video duration, aspect ratio and resolution at upload rather than rejecting entries after the fact",
-      "Accepts Swahili, English or mixed-language entries, so language fluency is not a barrier to entry",
-      "Scores storytelling over production value by published criteria, keeping the competition winnable on a basic handset",
-      "Reaches entrants beyond Nairobi across Kisumu, Mombasa and Eldoret through a mobile-first, low-bandwidth submission flow"
+      "Two-question brief with entry in Kiswahili, English or a mix",
+      "Phone check by one-time code before anything is uploaded",
+      "Automatic checks on video length, resolution and sound",
+      "Review queue, judging panel and payout tracking for the organisers",
+      "Prizes from KES 25,000 for first place to KES 5,000 for tenth",
     ],
     tech: [
       "Next.js",
-      "React",
+      "NestJS",
       "TypeScript",
-      "Tailwind CSS",
       "PostgreSQL",
-      "Prisma",
-      "M-Pesa Daraja"
+      "Drizzle",
+      "Redis",
+      "Cloudflare R2",
+      "FFmpeg",
     ],
     url: "https://learnflix-dbc.vercel.app",
   },

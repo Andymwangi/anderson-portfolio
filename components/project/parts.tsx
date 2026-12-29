@@ -28,3 +28,17 @@ export function Features({ project }: { project: Project }) {
     </ul>
   );
 }
+
+/** The choices that shaped a project. */
+export function Decisions({ project }: { project: Project }) {
+  return (
+    <dl className="mt-3 space-y-3">
+      {project.decisions?.map(({ title, text }) => (
+        <div key={title} className="border-l-2 border-accent pl-3.5">
+          <dt className="font-semibold">{title}</dt>
+          <dd>{text}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}

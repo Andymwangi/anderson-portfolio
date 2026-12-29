@@ -1,6 +1,6 @@
 import { Chips } from "@/components/chips";
 import { Icon } from "@/components/icons";
-import { Features, ProjectFacts } from "@/components/project/parts";
+import { Decisions, Features, ProjectFacts } from "@/components/project/parts";
 import { Stage } from "@/components/project/stage";
 import type { Project } from "@/lib/content/projects";
 
@@ -36,11 +36,24 @@ export function WindowBody({ project }: { project: Project }) {
           <h3 className="mb-[3px]">Challenge</h3>
           <p>{project.challenge}</p>
         </section>
+        {project.role && (
+          <section>
+            <h3 className="mb-[3px]">My part</h3>
+            <p>{project.role}</p>
+          </section>
+        )}
         {lower && <Stage scene={lower} />}
         <section>
           <h3 className="mb-[3px]">Solution</h3>
           <p>{project.solution}</p>
+          {project.decisions && <Decisions project={project} />}
         </section>
+        {project.now && (
+          <section>
+            <h3 className="mb-[3px]">Where it stands</h3>
+            <p>{project.now}</p>
+          </section>
+        )}
         <section>
           <h3 className="mb-1.5">What it does</h3>
           <Features project={project} />
