@@ -14,13 +14,13 @@ export default function CookiesPage() {
     <LegalPage
       title="Cookies and storage"
       intro="This portfolio keeps things minimal: there are no analytics or ad cookies. Here is what your browser may store when you use the site."
-      updated="22 December 2026"
+      updated="29 December 2026"
     >
       <h2>Summary</h2>
       <p>
         This website is a static portfolio with a contact form. It does not load third-party advertising or analytics
-        scripts that set tracking cookies. Your browser may store your theme choice, and a contact message that is waiting
-        for a connection. Both stay on your device as described below.
+        scripts that set tracking cookies. Your browser may store your theme choice, the background you last saw, and a contact
+        message that is waiting for a connection. All of it stays on your device as described below.
       </p>
 
       <h2>Saved message (local storage)</h2>
@@ -39,6 +39,13 @@ export default function CookiesPage() {
       </p>
       <p>
         You can clear it anytime through your browser&apos;s settings (clear site data / local storage for this domain).
+      </p>
+
+      <h2>Background (local storage)</h2>
+      <p>
+        The page has two backgrounds, a savannah and an ocean. The one you last saw, when you saw it, and whether you chose it
+        are kept in <strong>localStorage</strong> under the key <code>scene</code>, so a later visit can show the other one or
+        keep your choice.
       </p>
 
       <h2>HTTP cookies</h2>

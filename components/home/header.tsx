@@ -4,7 +4,10 @@ import { Portrait } from "@/components/portrait";
 import { SignalSwitch } from "@/components/signal";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { profiles, site } from "@/lib/site";
+import oceanCover from "@/public/ocean/cover.jpg";
 import cover from "@/public/profile/cover.jpg";
+
+const banner = "h-[132px] w-full object-cover md:h-[204px] md:rounded-t-[14px] [[data-signal=off]_&]:rounded-none";
 
 export function Header() {
   return (
@@ -15,7 +18,15 @@ export function Header() {
         preload
         fetchPriority="high"
         sizes="(min-width: 816px) 816px, 100vw"
-        className="h-[132px] w-full object-cover object-right md:h-[204px] md:rounded-t-[14px] [[data-signal=off]_&]:rounded-none"
+        className={`scene-savanna object-right ${banner}`}
+      />
+      {/* Lazy, so it is only fetched when the ocean is the scene on show. */}
+      <Image
+        src={oceanCover}
+        alt=""
+        placeholder="blur"
+        sizes="(min-width: 816px) 816px, 100vw"
+        className={`scene-ocean object-[50%_22%] ${banner}`}
       />
       <div className="flex items-start justify-between pl-[18px] pr-[18px] md:px-7">
         <Portrait

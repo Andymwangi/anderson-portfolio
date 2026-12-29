@@ -4,6 +4,7 @@ import { ThemeProvider } from "next-themes";
 import type { ReactNode } from "react";
 import { BottomBlur } from "@/components/bottom-blur";
 import { SignalProvider } from "@/components/signal";
+import { sceneScript } from "@/lib/scene";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -29,6 +30,7 @@ export default function RootLayout({ children, modal }: { children: ReactNode; m
   return (
     <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth" className={familjen.variable}>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: sceneScript }} />
         <ThemeProvider attribute="class" defaultTheme="system" storageKey="theme" disableTransitionOnChange>
           <SignalProvider>
             {children}

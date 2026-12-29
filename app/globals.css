@@ -112,11 +112,111 @@
   mix-blend-mode: normal;
 }
 
+/* The two scenes behind the page. A script at the top of the page picks one, and only that one is drawn. */
+[data-scene="ocean"] .scene-savanna,
+html:not([data-scene="ocean"]) .scene-ocean {
+  display: none;
+}
+
+.scenery {
+  transition: filter 0.6s;
+}
+
+.ocean-frame {
+  /* Wide enough for the sun to stand clear of the page, and tall enough to fill the screen. */
+  width: max(100%, 177.8vh, (50vw + 460px) / 0.748);
+  top: 60%;
+  transform: translateY(-60%);
+}
+
+.ocean-paint {
+  background-image: url("/ocean/day.webp");
+}
+
+.dark .ocean-paint {
+  background-image: url("/ocean/night.webp");
+}
+
+/* Fades the painting towards the page, so the page stays the brightest thing on the screen. */
+.ocean-haze {
+  --haze: color-mix(in srgb, var(--page) 45%, transparent);
+  background: linear-gradient(90deg, transparent, var(--haze) calc(50% - 408px), var(--haze) calc(50% + 408px), transparent);
+}
+
+.ocean-water {
+  mask-image: radial-gradient(closest-side, #000 35%, transparent);
+}
+
+.ocean-spray {
+  transform-origin: 50% 90%;
+  animation: ocean-spray 5s ease-in-out infinite;
+}
+
+.ocean-swell {
+  animation: ocean-swell 7s ease-in-out infinite alternate;
+}
+
+.ocean-wash {
+  animation: ocean-wash 8s ease-in-out infinite alternate;
+}
+
+.ocean-glitter {
+  /* Unseen until it moves, so nothing is left on the water when motion is off. */
+  opacity: 0;
+  background: radial-gradient(closest-side, #fff4cf, transparent);
+  animation: ocean-glitter 3s ease-in-out infinite alternate;
+}
+
+.dark .ocean-glitter {
+  background: radial-gradient(closest-side, #e6eef2, transparent);
+}
+
+@keyframes ocean-spray {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.05, 1.16);
+  }
+  60% {
+    transform: scale(1.03, 1.06);
+  }
+}
+
+@keyframes ocean-swell {
+  from {
+    transform: translate(-1.6%, 1.5%);
+  }
+  to {
+    transform: translate(1.8%, -2.5%);
+  }
+}
+
+@keyframes ocean-wash {
+  from {
+    transform: translateY(-5%);
+  }
+  to {
+    transform: translate(1%, 7%);
+  }
+}
+
+@keyframes ocean-glitter {
+  from {
+    opacity: 0;
+    transform: scaleX(0.5);
+  }
+  to {
+    opacity: 0.75;
+    transform: scaleX(1.1);
+  }
+}
+
 /* The hills behind the page. They fade into the page colour with distance. */
 .hills {
   /* Its own sky, so the sky dulls with the rest when the signal is off. */
   background: var(--page);
-  transition: filter 0.6s;
   --hill-1: #c3d6df;
   --hill-2: #aec7d3;
   --hill-3: #97b3c0;
@@ -346,11 +446,11 @@
 }
 
 /* With the signal switched off, the light on the mast goes out, the colour drains away and everything holds still. */
-[data-signal="off"] .hills {
+[data-signal="off"] .scenery {
   filter: saturate(0.15) brightness(0.94) contrast(0.9);
 }
 
-.dark[data-signal="off"] .hills {
+.dark[data-signal="off"] .scenery {
   filter: saturate(0.12) brightness(0.72);
 }
 
@@ -362,7 +462,8 @@
   animation-play-state: paused;
 }
 
-[data-signal="off"] .hills-signal {
+[data-signal="off"] .hills-signal,
+[data-signal="off"] .ocean-glitter {
   display: none;
 }
 
