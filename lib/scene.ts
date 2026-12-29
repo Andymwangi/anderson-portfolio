@@ -22,8 +22,8 @@ export function chooseScene(scene: Scene) {
 }
 
 /** Waits for a painting before it is shown, but never for long. */
-export async function loadPainting(time: "day" | "night") {
+export async function loadPainting(scene: Scene, time: "day" | "night") {
   const painting = new Image();
-  painting.src = `/ocean/${time}.webp`;
+  painting.src = `/${scene}/${time}.webp`;
   await Promise.race([painting.decode().catch(() => {}), new Promise((resolve) => setTimeout(resolve, 2_500))]);
 }

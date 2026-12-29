@@ -1,7 +1,7 @@
 import { Birds } from "@/components/birds";
+import { Patches, type Patch } from "@/components/painting";
 
-/** Parts of the painting that move over it, in percent of its size. The soft edges hide where each one begins. */
-const WATER = [
+const WATER: Patch[] = [
   { left: 13, top: 52, width: 11, height: 21, move: "ocean-spray", seconds: 5, delay: 0 },
   { left: 20, top: 66, width: 25, height: 16, move: "ocean-swell", seconds: 7, delay: -2 },
   { left: 72, top: 61, width: 28, height: 13, move: "ocean-swell", seconds: 9, delay: -4 },
@@ -25,22 +25,7 @@ export function Ocean() {
     >
       <div className="ocean-frame absolute left-0 aspect-video">
         <div className="ocean-paint absolute inset-0 bg-[length:100%_100%]" />
-        {WATER.map(({ left, top, width, height, move, seconds, delay }) => (
-          <span
-            key={`${left} ${top}`}
-            className={`hills-move ocean-paint ocean-water absolute ${move}`}
-            style={{
-              left: `${left}%`,
-              top: `${top}%`,
-              width: `${width}%`,
-              height: `${height}%`,
-              backgroundSize: `${10000 / width}% ${10000 / height}%`,
-              backgroundPosition: `${(left / (100 - width)) * 100}% ${(top / (100 - height)) * 100}%`,
-              animationDuration: `${seconds}s`,
-              animationDelay: `${delay}s`,
-            }}
-          />
-        ))}
+        <Patches paint="ocean-paint" patches={WATER} />
         {GLITTER.map(([top, width], i) => (
           <span
             key={top}
@@ -62,7 +47,7 @@ export function Ocean() {
           />
         ))}
       </div>
-      <div className="ocean-haze absolute inset-0" />
+      <div className="paint-haze absolute inset-0" />
       <Birds top="22%" seconds={58} delay={-8} size={20} className="text-[#4d5a68]" />
       <Birds top="12%" seconds={76} delay={-60} size={14} className="text-[#4d5a68]" />
     </div>

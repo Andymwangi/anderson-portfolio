@@ -5,7 +5,7 @@ import { SignalSwitch } from "@/components/signal";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { profiles, site } from "@/lib/site";
 import oceanCover from "@/public/ocean/cover.jpg";
-import cover from "@/public/profile/cover.jpg";
+import savannaCover from "@/public/savanna/cover.jpg";
 
 const banner = "h-[132px] w-full object-cover md:h-[204px] md:rounded-t-[14px] [[data-signal=off]_&]:rounded-none";
 
@@ -13,12 +13,12 @@ export function Header() {
   return (
     <header>
       <Image
-        src={cover}
+        src={savannaCover}
         alt=""
         preload
         fetchPriority="high"
         sizes="(min-width: 816px) 816px, 100vw"
-        className={`scene-savanna object-right ${banner}`}
+        className={`scene-savanna object-[50%_24%] ${banner}`}
       />
       {/* Lazy, so it is only fetched when the ocean is the scene on show. */}
       <Image

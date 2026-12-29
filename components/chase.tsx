@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useSignal } from "@/components/signal";
 import { currentScene } from "@/lib/scene";
-import { arrival, CELL, CHEETAH, FRAMES, GAZELLE, groundAt, route, strideSeconds } from "@/lib/chase";
-import { HEIGHT, WIDTH } from "@/lib/ridges";
+import { arrival, CELL, CHEETAH, FRAMES, GAZELLE, groundAt, HEIGHT, route, strideSeconds, WIDTH } from "@/lib/chase";
 
 const WAIT = 20_000;
 /** Time for the drawings to load before anything moves. */
@@ -14,22 +13,6 @@ const RUNNERS = [
   { art: "cheetah", runner: CHEETAH },
 ];
 const DUST = Array.from({ length: 34 }, (_, i) => 10 + i * 56).filter((x) => x < 700 || x > 1220);
-
-/** How each part of a still gazelle answers. The sleeping head lifts as the raised one takes over from it. */
-export type Wary = keyof typeof WARY;
-const WARY = {
-  graze: { calm: { transform: "rotate(0deg)" }, raised: { transform: "rotate(-58deg)" }, held: { transform: "rotate(-55deg)" } },
-  asleep: {
-    calm: { transform: "rotate(0deg)", opacity: 1 },
-    raised: { transform: "rotate(-40deg)", opacity: 0 },
-    held: { transform: "rotate(-40deg)", opacity: 0 },
-  },
-  awake: {
-    calm: { transform: "rotate(40deg)", opacity: 0 },
-    raised: { transform: "rotate(0deg)", opacity: 1 },
-    held: { transform: "rotate(3deg)", opacity: 1 },
-  },
-};
 
 /** Kept in memory only, so it runs once per visit and nothing is stored. */
 let seen = false;
@@ -104,22 +87,22 @@ function Run({ onEnd }: { onEnd: () => void }) {
       );
     });
 
-    // The still gazelles hear them first, and only go back to the grass or to sleep once it is quiet.
+    // The grazing gazelles hear them first, and only go back to the grass once it is quiet.
     const length = READY + (CHEETAH.start + route(CHEETAH).total) * 1000;
-    const heads = [...(element.parentElement?.querySelectorAll<SVGElement>("[data-wary]") ?? [])];
-    const gazelles = [...new Set(heads.map((head) => head.parentElement))];
-    heads.forEach((head) => {
-      const i = gazelles.indexOf(head.parentElement);
-      const { calm, raised, held } = WARY[head.dataset.wary as Wary];
+    const poses = [...(element.parentElement?.querySelectorAll<HTMLElement>("[data-wary]") ?? [])];
+    const gazelles = [...new Set(poses.map((pose) => pose.parentElement))];
+    poses.forEach((pose) => {
+      const i = gazelles.indexOf(pose.parentElement);
+      const [calm, wary] = pose.dataset.wary === "raised" ? [0, 1] : [1, 0];
       const begin = READY - 500 + i * 260;
       const duration = length - begin + 1_500 + i * 700;
       animate(
-        head,
+        pose,
         [
-          { ...calm, easing: "cubic-bezier(0.3, 0, 0.2, 1)" },
-          { ...raised, offset: 420 / duration },
-          { ...held, offset: 1 - 1_300 / duration, easing: "ease-in-out" },
-          calm,
+          { opacity: calm },
+          { opacity: wary, offset: 140 / duration },
+          { opacity: wary, offset: 1 - 260 / duration },
+          { opacity: calm },
         ],
         { duration, delay: begin, fill: "none" },
       );

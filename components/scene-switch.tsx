@@ -8,7 +8,7 @@ import { sweepFrom } from "@/lib/sweep";
 export function SceneSwitch() {
   async function change(button: HTMLButtonElement) {
     const next = currentScene() === "ocean" ? "savanna" : "ocean";
-    if (next === "ocean") await loadPainting(document.documentElement.classList.contains("dark") ? "night" : "day");
+    await loadPainting(next, document.documentElement.classList.contains("dark") ? "night" : "day");
     await sweepFrom(button, () => chooseScene(next));
   }
 

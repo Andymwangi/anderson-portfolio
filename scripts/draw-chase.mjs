@@ -15,6 +15,10 @@ const FRAMES = 16;
 const CELL = { width: 220, height: 130, x: 116, y: 118 };
 /** Pixels to a drawing unit in the finished strips. */
 const DETAIL = 1.5;
+/** A fine dark outline round the whole animal, like the ones in the painting it runs through. */
+const EDGE = `<filter id="edge" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="0.8" result="wide"/><feFlood flood-color="#24170f" flood-opacity="0.9"/><feComposite in2="wide" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+/** Matched to the light in the day and night paintings. */
+const LIGHT = { day: { saturation: 1.25 }, night: { brightness: 1.55, saturation: 1.1 } };
 const TURN = Math.PI * 2;
 const wrap = (t) => ((t % 1) + 1) % 1;
 const add = ([x, y], [dx, dy]) => [x + dx, y + dy];
@@ -104,7 +108,7 @@ class Sheet {
   }
   svg() {
     const softness = [0.5, 1, 1.6, 2.4].map((size) => `<filter id="s${String(size).replace(".", "_")}" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="${size}"/></filter>`);
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${CELL.width * DETAIL * 3}" height="${CELL.height * DETAIL * 3}" viewBox="${-CELL.x} ${-CELL.y} ${CELL.width} ${CELL.height}"><defs>${softness.join("")}${this.clips.join("")}</defs>${this.parts.join("")}</svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${CELL.width * DETAIL * 3}" height="${CELL.height * DETAIL * 3}" viewBox="${-CELL.x} ${-CELL.y} ${CELL.width} ${CELL.height}"><defs>${softness.join("")}${this.clips.join("")}${EDGE}</defs><g filter="url(#edge)">${this.parts.join("")}</g></svg>`;
   }
 }
 
@@ -380,6 +384,7 @@ await Promise.all(Object.entries(COATS).flatMap(([time, coat]) => Object.entries
   }));
   const { size } = await sharp({ create: { width: width * FRAMES, height, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
     .composite(frames.map((input, i) => ({ input, left: i * width, top: 0 })))
+    .modulate(LIGHT[time])
     .webp({ quality: 82, alphaQuality: 90, effort: 6 })
     .toFile(`${folder}${name}-${time}.webp`);
   console.log(`public/chase/${name}-${time}.webp: ${(size / 1024).toFixed(1)} KB`);
