@@ -122,25 +122,58 @@ html:not([data-scene="ocean"]) .scene-ocean {
   transition: filter 0.6s;
 }
 
-.ocean-frame {
-  /* Wide enough for the sun to stand clear of the page, and tall enough to fill the screen. */
-  width: max(100%, 177.8vh, (50vw + 460px) / 0.748);
+/* A tall painting on each side of the page. It fills the space without being stretched further than it has to be. */
+.scenery {
+  --side: max(50vw - 408px, 56.25vh, 25vw + 50px);
+}
+
+.side {
+  width: var(--side);
+  aspect-ratio: 728 / 1294;
   top: 60%;
   transform: translateY(-60%);
 }
 
-.ocean-paint {
-  background-image: url("/ocean/day.webp");
+/* The two sides blend where they meet behind the page. */
+.side-meet {
+  mask-image: linear-gradient(90deg, #000 calc(50vw - var(--side) - 100px), transparent calc(50vw - var(--side) + 100px));
 }
 
-.dark .ocean-paint {
-  background-image: url("/ocean/night.webp");
+/* Puts the ground of the chase, 85% down its stage, on the open grass 83.5% down the paintings. */
+.chase-stage {
+  top: calc(60vh + 0.235 * var(--side) * 1.778 - 0.85 * 56.25vw);
 }
 
-/* Fades the painting towards the page, so the page stays the brightest thing on the screen. */
-.paint-haze {
-  --haze: color-mix(in srgb, var(--page) 45%, transparent);
-  background: linear-gradient(90deg, transparent, var(--haze) calc(50% - 408px), var(--haze) calc(50% + 408px), transparent);
+.ocean-left {
+  background-image: url("/ocean/left-day.webp");
+}
+
+.dark .ocean-left {
+  background-image: url("/ocean/left-night.webp");
+}
+
+.ocean-right {
+  background-image: url("/ocean/right-day.webp");
+}
+
+.dark .ocean-right {
+  background-image: url("/ocean/right-night.webp");
+}
+
+.savanna-left {
+  background-image: url("/savanna/left-day.webp");
+}
+
+.dark .savanna-left {
+  background-image: url("/savanna/left-night.webp");
+}
+
+.savanna-right {
+  background-image: url("/savanna/right-day.webp");
+}
+
+.dark .savanna-right {
+  background-image: url("/savanna/right-night.webp");
 }
 
 .paint-patch {
@@ -169,6 +202,85 @@ html:not([data-scene="ocean"]) .scene-ocean {
 
 .dark .ocean-glitter {
   background: radial-gradient(closest-side, #e6eef2, transparent);
+}
+
+.ocean-breeze {
+  animation: ocean-breeze 5s ease-in-out infinite alternate;
+}
+
+.ocean-roll {
+  animation: ocean-roll 6s ease-in-out infinite alternate;
+}
+
+.ocean-bob {
+  animation: ocean-breeze 3.4s ease-in-out infinite alternate;
+}
+
+/* The dhow comes out from behind the page and sails off the edge of the screen. */
+.ocean-voyage {
+  animation: ocean-voyage 120s linear -62s infinite;
+}
+
+.ocean-scuttle {
+  animation: ocean-scuttle 17s ease-in-out infinite;
+}
+
+.ocean-lantern {
+  background: radial-gradient(closest-side, #ffc46b66, #ffb04d26 45%, transparent);
+  animation: ocean-lantern 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes ocean-breeze {
+  from {
+    transform: rotate(-0.8deg);
+  }
+  to {
+    transform: rotate(1deg);
+  }
+}
+
+@keyframes ocean-roll {
+  from {
+    transform: translateX(-3%) rotate(-4deg);
+  }
+  to {
+    transform: translateX(4%) rotate(5deg);
+  }
+}
+
+@keyframes ocean-voyage {
+  from {
+    transform: translateX(-10%);
+  }
+  to {
+    transform: translateX(112%);
+  }
+}
+
+@keyframes ocean-scuttle {
+  0%,
+  38%,
+  92%,
+  100% {
+    transform: translateX(0);
+  }
+  43%,
+  60% {
+    transform: translateX(5%);
+  }
+  64%,
+  86% {
+    transform: translateX(3%);
+  }
+}
+
+@keyframes ocean-lantern {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes ocean-spray {
@@ -224,23 +336,7 @@ html:not([data-scene="ocean"]) .scene-ocean {
   --mist: #a9cddb2e;
 }
 
-.savanna-frame {
-  /* Wide enough for the big tree and the mast to stand clear of the page, and tall enough to fill the screen. */
-  width: max(100%, 177.8vh, 1584px);
-  left: 50%;
-  top: 70%;
-  transform: translate(-50%, -70%);
-}
-
-.savanna-paint {
-  background-image: url("/savanna/day.webp");
-}
-
-.dark .savanna-paint {
-  background-image: url("/savanna/night.webp");
-}
-
-.savanna-shade {
+.paint-shade {
   background: radial-gradient(closest-side, #4a352a73, transparent);
 }
 

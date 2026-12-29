@@ -1,4 +1,4 @@
-/** The size of the painting the chase crosses. */
+/** The size of the stage the chase crosses. It is as wide as the screen. */
 export const WIDTH = 1920;
 export const HEIGHT = 1080;
 
@@ -9,8 +9,8 @@ export const FRAMES = 16;
 export type Runner = { size: number; speed: number; stride: number; start: number };
 
 /** Speeds are in scene units a second. The gazelle is a little faster, so it pulls away. */
-export const GAZELLE: Runner = { size: 0.72, speed: 430, stride: 257, start: 0 };
-export const CHEETAH: Runner = { size: 0.72, speed: 404, stride: 276, start: 0.4 };
+export const GAZELLE: Runner = { size: 0.85, speed: 440, stride: 257, start: 0 };
+export const CHEETAH: Runner = { size: 0.85, speed: 414, stride: 276, start: 0.4 };
 
 const FROM = -70;
 const TO = WIDTH + 70;
@@ -18,7 +18,7 @@ const STEP = 20;
 /** This stretch is always behind the page, so they hurry through it and the gap stays short. */
 const HIDDEN = { from: 760, to: 1160, hurry: 2.5 };
 const paceAt = (x: number, speed: number) => (x >= HIDDEN.from && x < HIDDEN.to ? speed * HIDDEN.hurry : speed);
-/** The open grass in front of the trees, with a slight roll to it. */
+/** The open grass in front of the animals, with a slight roll to it. */
 export const groundAt = (x: number) => 918 + 5 * Math.sin((x / 700) * Math.PI * 2);
 
 /** Seconds from the start of the chase until a runner reaches x. */

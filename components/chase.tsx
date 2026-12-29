@@ -89,7 +89,7 @@ function Run({ onEnd }: { onEnd: () => void }) {
 
     // The grazing gazelles hear them first, and only go back to the grass once it is quiet.
     const length = READY + (CHEETAH.start + route(CHEETAH).total) * 1000;
-    const poses = [...(element.parentElement?.querySelectorAll<HTMLElement>("[data-wary]") ?? [])];
+    const poses = [...(element.closest(".scenery")?.querySelectorAll<HTMLElement>("[data-wary]") ?? [])];
     const gazelles = [...new Set(poses.map((pose) => pose.parentElement))];
     poses.forEach((pose) => {
       const i = gazelles.indexOf(pose.parentElement);
@@ -114,7 +114,7 @@ function Run({ onEnd }: { onEnd: () => void }) {
   }, []);
 
   return (
-    <div ref={scene} className="absolute inset-0">
+    <div ref={scene} className="chase-stage absolute left-0 aspect-video w-full">
       {DUST.map((x, i) => (
         <span
           key={x}

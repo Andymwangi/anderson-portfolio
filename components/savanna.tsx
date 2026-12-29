@@ -1,14 +1,8 @@
 import { Birds } from "@/components/birds";
 import { Chase } from "@/components/chase";
-import { Patches, type Patch } from "@/components/painting";
+import { across, down, Part, Side, Stand, Stars, type Drawing, type Patch, type Place } from "@/components/painting";
 
-/** The part of the original pictures that is shown. Places below are in pixels of those pictures. */
-const PICTURE = { left: 8, top: 5, width: 1328, height: 747 };
-const across = (x: number) => `${((x - PICTURE.left) / PICTURE.width) * 100}%`;
-const down = (y: number) => `${((y - PICTURE.top) / PICTURE.height) * 100}%`;
-
-/** Cut from the painted sheet by scripts/cut-savanna.mjs. `foot` is the spot on the ground, `head` and `tail` the joints. */
-type Drawing = { box: [x: number, y: number, width: number, height: number]; foot: [x: number, y: number]; head?: [x: number, y: number]; tail?: [x: number, y: number] };
+/** `head` and `tail` are the joints they turn on. */
 const DRAWINGS = {
   "gazelle-grazing": { box: [38, 218, 250, 190], foot: [195, 398], head: [128, 280], tail: [270, 245] },
   "gazelle-alert": { box: [304, 124, 236, 284], foot: [445, 398], head: [370, 252], tail: [521, 250] },
@@ -19,96 +13,71 @@ const DRAWINGS = {
   "giraffe-asleep": { box: [542, 486, 274, 176], foot: [670, 650] },
   "zebra-asleep": { box: [806, 498, 242, 160], foot: [940, 646] },
   "warthog-asleep": { box: [1062, 536, 250, 118], foot: [1190, 644] },
-} satisfies Record<string, Drawing>;
+} satisfies Record<string, Drawing & { head?: [number, number]; tail?: [number, number] }>;
 type Pose = keyof typeof DRAWINGS;
 
 /** By day they feed and look about. By night most lie down, and one of each herd keeps watch. */
-type Animal = { day: Pose; night: Pose; x: number; y: number; size: number; flip?: boolean; delay: number };
+type Animal = Place & { day: Pose; night: Pose; delay: number };
 
-/** Behind the chase. */
-const FAR: Animal[] = [
-  { day: "giraffe", night: "giraffe", x: 196, y: 548, size: 0.27, delay: -6 },
-  { day: "zebra", night: "zebra-asleep", x: 1118, y: 574, size: 0.19, flip: true, delay: -1 },
-  { day: "zebra", night: "zebra", x: 1172, y: 586, size: 0.22, delay: -9 },
-  { day: "gazelle-alert", night: "gazelle-alert", x: 1042, y: 618, size: 0.19, flip: true, delay: -4 },
-  { day: "gazelle-grazing", night: "gazelle-asleep", x: 1232, y: 612, size: 0.19, flip: true, delay: -3 },
+const LEFT: Animal[] = [
+  { day: "giraffe", night: "giraffe", x: 345, y: 942, size: 0.42, delay: -6 },
+  { day: "gazelle-alert", night: "gazelle-alert", x: 190, y: 1040, size: 0.3, flip: true, delay: -4 },
+  { day: "gazelle-grazing", night: "gazelle-asleep", x: 92, y: 1066, size: 0.33, delay: 0 },
+  { day: "warthog", night: "warthog-asleep", x: 350, y: 1078, size: 0.36, delay: -2 },
 ];
-/** In front of it. */
-const NEAR: Animal[] = [
-  { day: "gazelle-grazing", night: "gazelle-asleep", x: 1112, y: 656, size: 0.23, flip: true, delay: 0 },
-  { day: "warthog", night: "warthog-asleep", x: 296, y: 652, size: 0.26, delay: -2 },
+const RIGHT: Animal[] = [
+  { day: "zebra", night: "zebra-asleep", x: 560, y: 958, size: 0.28, flip: true, delay: -1 },
+  { day: "zebra", night: "zebra", x: 640, y: 972, size: 0.32, delay: -9 },
+  { day: "gazelle-grazing", night: "gazelle-asleep", x: 665, y: 1076, size: 0.33, flip: true, delay: -3 },
+  { day: "gazelle-alert", night: "gazelle-alert", x: 470, y: 1050, size: 0.3, delay: -5 },
 ];
 
+/** The two pictures have the same grass at the front. */
 const GRASS: Patch[] = [
-  { left: 74, top: 84, width: 10, height: 13, move: "savanna-sway", seconds: 5, delay: 0 },
-  { left: 89, top: 82, width: 10, height: 16, move: "savanna-sway", seconds: 6, delay: -2 },
-  { left: 5, top: 80, width: 11, height: 16, move: "savanna-sway", seconds: 5.5, delay: -3 },
-  { left: 22, top: 84, width: 8, height: 12, move: "savanna-sway", seconds: 4.6, delay: -1 },
+  { left: 0, top: 77, width: 32, height: 11, move: "savanna-sway", seconds: 5, delay: 0 },
+  { left: 56, top: 78, width: 42, height: 9, move: "savanna-sway", seconds: 6, delay: -2 },
+  { left: 2, top: 86, width: 40, height: 12, move: "savanna-sway", seconds: 5.5, delay: -3 },
 ];
-const MIST = [
-  { left: -4, top: 59, width: 40, height: 8, seconds: 26, delay: 0 },
-  { left: 64, top: 60, width: 40, height: 8, seconds: 31, delay: -12 },
-];
-const STARS = [[6, 13], [15, 7], [21, 4], [27, 12], [73, 9], [81, 6], [86, 14], [91, 8], [96, 20], [71, 24]];
 
-type Time = "day" | "night";
-
-function Drawn({ pose, time, delay }: { pose: Pose; time: Time; delay: number }) {
-  const { box, head, tail }: Drawing = DRAWINGS[pose];
-  const [left, top, width, height] = box;
-  const part = (name: string, move: string, joint?: [number, number]) => (
+function Mist({ seconds, delay }: { seconds: number; delay: number }) {
+  return (
     <span
-      className={`hills-move absolute inset-0 bg-[length:100%_100%] ${move}`}
-      style={{
-        backgroundImage: `url(/savanna/${name}.webp)`,
-        transformOrigin: joint ? `${((joint[0] - left) / width) * 100}% ${((joint[1] - top) / height) * 100}%` : "50% 100%",
-        animationDelay: `${delay}s`,
-      }}
+      className="hills-move hills-mist absolute left-[-5%] top-[60%] h-[5%] w-[90%]"
+      style={{ animationDuration: `${seconds}s`, animationDelay: `${delay}s` }}
     />
   );
+}
 
-  const light = time === "night" ? "-night" : "";
-  if (!head || !tail) return part(pose, "hills-breathe");
+function Drawn({ pose, time, delay }: { pose: Pose; time: "day" | "night"; delay: number }) {
+  const drawing = DRAWINGS[pose];
+  if (!("head" in drawing)) return <Part art={`savanna/${pose}`} drawing={drawing} move="hills-breathe" delay={delay} />;
+  const part = (name: string) => `savanna/${pose}-${name}${time === "night" ? "-night" : ""}`;
   return (
     <>
-      {part(`${pose}-tail${light}`, "hills-tail", tail)}
-      {part(`${pose}-body${light}`, "")}
-      {part(`${pose}-head${light}`, pose === "gazelle-grazing" ? "hills-graze" : "hills-look", head)}
+      <Part art={part("tail")} drawing={drawing} joint={drawing.tail} move="hills-tail" delay={delay} />
+      <Part art={part("body")} drawing={drawing} />
+      <Part art={part("head")} drawing={drawing} joint={drawing.head} move={pose === "gazelle-grazing" ? "hills-graze" : "hills-look"} delay={delay} />
     </>
   );
 }
 
-function Standing({ pose, time, x, y, size, flip, delay, wary, className }: Omit<Animal, "day" | "night"> & { pose: Pose; time: Time; wary?: "calm" | "raised"; className?: string }) {
-  const { box, foot } = DRAWINGS[pose];
-  const [left, top, width, height] = box;
-  return (
-    <span
-      data-wary={wary}
-      className={`absolute ${className ?? ""}`}
-      style={{
-        left: across(x - (foot[0] - left) * size),
-        top: down(y - (foot[1] - top) * size),
-        width: `${((width * size) / PICTURE.width) * 100}%`,
-        height: `${((height * size) / PICTURE.height) * 100}%`,
-        transform: flip ? "scaleX(-1)" : undefined,
-        transformOrigin: `${((foot[0] - left) / width) * 100}% 100%`,
-      }}
-    >
-      <span className="savanna-shade absolute -bottom-[4%] left-[6%] h-[14%] w-[88%]" />
-      <Drawn pose={pose} time={time} delay={delay} />
-    </span>
-  );
-}
-
 function Animals({ animals }: { animals: Animal[] }) {
-  return animals.map(({ day, night, ...place }) => (
+  return animals.map(({ day, night, delay, ...place }) => (
     <span key={place.x} className="absolute inset-0">
       <span className="absolute inset-0 dark:hidden">
-        <Standing pose={day} time="day" {...place} wary={day === "gazelle-grazing" ? "calm" : undefined} />
-        {day === "gazelle-grazing" && <Standing pose="gazelle-alert" time="day" {...place} wary="raised" className="opacity-0" />}
+        <Stand drawing={DRAWINGS[day]} {...place} wary={day === "gazelle-grazing" ? "calm" : undefined}>
+          <Drawn pose={day} time="day" delay={delay} />
+        </Stand>
+        {day === "gazelle-grazing" && (
+          <Stand drawing={DRAWINGS["gazelle-alert"]} {...place} wary="raised" className="opacity-0">
+            <Drawn pose="gazelle-alert" time="day" delay={delay} />
+          </Stand>
+        )}
       </span>
       <span className="absolute inset-0 hidden dark:block">
-        <Standing pose={night} time="night" {...place} />
+        <Stand drawing={DRAWINGS[night]} {...place}>
+          <Drawn pose={night} time="night" delay={delay} />
+        </Stand>
       </span>
     </span>
   ));
@@ -121,30 +90,15 @@ export function Savanna() {
       aria-hidden="true"
       className="hills scenery scene-savanna pointer-events-none fixed inset-0 hidden overflow-hidden min-[1080px]:block print:hidden"
     >
-      <div className="savanna-frame absolute aspect-video">
-        <div className="savanna-paint absolute inset-0 bg-[length:100%_100%]" />
-        {STARS.map(([left, top], i) => (
-          <span
-            key={left}
-            className="hills-move hills-stars absolute hidden h-[2px] w-[2px] rounded-full bg-[#dbe9ee] dark:block"
-            style={{ left: `${left}%`, top: `${top}%`, animationDelay: `${i * -1.7}s` }}
-          />
-        ))}
-        {MIST.map(({ left, top, width, height, seconds, delay }) => (
-          <span
-            key={left}
-            className="hills-move hills-mist absolute"
-            style={{
-              left: `${left}%`,
-              top: `${top}%`,
-              width: `${width}%`,
-              height: `${height}%`,
-              animationDuration: `${seconds}s`,
-              animationDelay: `${delay}s`,
-            }}
-          />
-        ))}
-        <span className="absolute h-0 w-0" style={{ left: across(1054), top: down(134) }}>
+      <Side scene="savanna" side="left" patches={GRASS}>
+        <Stars places={[[10, 12], [29, 5], [46, 9], [38, 30]]} />
+        <Mist seconds={26} delay={0} />
+        <Animals animals={LEFT} />
+      </Side>
+      <Side scene="savanna" side="right" patches={GRASS}>
+        <Stars places={[[44, 14], [60, 6], [72, 11], [91, 27]]} />
+        <Mist seconds={31} delay={-12} />
+        <span className="absolute h-0 w-0" style={{ left: across(600), top: down(427) }}>
           {[0, 1, 2].map((ring) => (
             <span
               key={ring}
@@ -154,12 +108,9 @@ export function Savanna() {
           ))}
           <span className="hills-lamp absolute -left-[3px] -top-[3px] h-1.5 w-1.5 rounded-full" />
         </span>
-        <Animals animals={FAR} />
-        <Chase />
-        <Animals animals={NEAR} />
-        <Patches paint="savanna-paint" patches={GRASS} />
-      </div>
-      <div className="paint-haze absolute inset-0" />
+        <Animals animals={RIGHT} />
+      </Side>
+      <Chase />
       <Birds top="24%" seconds={52} delay={-6} size={20} className="text-[#5b463b]" />
       <Birds top="13%" seconds={70} delay={-55} size={15} className="text-[#5b463b]" />
     </div>
