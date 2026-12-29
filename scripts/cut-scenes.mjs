@@ -53,7 +53,7 @@ const FOLDED_CHAIR = {
 
 const read = (name, change) => sharp(path.join(from, `${name}.jpeg`)).composite(change ? [change] : []).removeAlpha().raw().toBuffer({ resolveWithObject: true });
 
-async function cut(sheet, file, [left, top, width, height], { keep = () => true, mirror = (x) => x, night = false, fade = false }) {
+async function cut(sheet, file, [left, top, width, height], { keep = () => true, mirror = (x) => x, night = false, fade = false, scale = 1 }) {
   const pixels = Buffer.alloc(width * height * 4);
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
@@ -66,6 +66,7 @@ async function cut(sheet, file, [left, top, width, height], { keep = () => true,
     }
   }
   await sharp(pixels, { raw: { width, height, channels: 4 } })
+    .resize(Math.round(width * scale))
     .modulate(night ? MOONLIT : {})
     .webp({ quality: 86, alphaQuality: 90, effort: 6 })
     .toFile(path.join(to, `${file}.webp`));
@@ -101,11 +102,15 @@ const beach = await read("ocean-beach");
 await cut(await read("ocean-beach", FOLDED_CHAIR), "ocean/lounger", LOUNGER, { night: true });
 for (const [name, { box, ...how }] of Object.entries(BEACH)) await cut(beach, `ocean/${name}`, box, how);
 
+// It stands far away, so it is stored at a third of its size.
+const lighthouse = await read("ocean-lighthouse");
+for (const night of [false, true]) await cut(lighthouse, `ocean/lighthouse${night ? "-night" : ""}`, [66, 72, 624, 1160], { night, scale: 1 / 3 });
+
 await Promise.all(["ocean", "savanna"].flatMap((scene) => ["left-day", "left-night", "right-day", "right-night"].map((name) => side(scene, name))));
-for (const [scene, saturation] of [["savanna", 1.1], ["ocean", 1]]) {
-  await sharp(path.join(from, `${scene}-cover.jpeg`))
+for (const [name, saturation] of [["savanna/cover", 1.1], ["savanna/cover-night", 1], ["ocean/cover", 1], ["ocean/cover-night", 1]]) {
+  await sharp(path.join(from, `${name.replace("/", "-")}.jpeg`))
     .extract({ left: 10, top: 10, width: 1473, height: 618 })
     .modulate({ saturation })
     .jpeg({ quality: 88, mozjpeg: true })
-    .toFile(path.join(to, scene, "cover.jpg"));
+    .toFile(path.join(to, `${name}.jpg`));
 }

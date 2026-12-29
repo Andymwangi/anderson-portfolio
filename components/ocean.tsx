@@ -26,9 +26,10 @@ const DRAWINGS = {
   lounger: { box: [684, 164, 308, 202], foot: [838, 356] },
   folded: { box: [308, 396, 86, 306], foot: [351, 696] },
   lantern: { box: [1022, 446, 76, 164], foot: [1060, 604] },
+  lighthouse: { box: [66, 72, 624, 1160], foot: [378, 1205] },
 } satisfies Record<string, Drawing>;
 
-function Thing({ art, move, delay, ...place }: Place & { art: Exclude<keyof typeof DRAWINGS, "crab">; move?: string; delay?: number; shade?: boolean }) {
+function Thing({ art, move, delay, ...place }: Place & { art: Exclude<keyof typeof DRAWINGS, "crab" | "lighthouse">; move?: string; delay?: number; shade?: boolean }) {
   return (
     <Stand drawing={DRAWINGS[art]} {...place}>
       <Part art={`ocean/${art}`} drawing={DRAWINGS[art]} joint={DRAWINGS[art].foot} move={move} delay={delay} />
@@ -55,6 +56,23 @@ function Crab(place: Place) {
   );
 }
 
+/** Stands on the far headland. At night the lamp is lit and its beam turns. */
+function Lighthouse(place: Place) {
+  const drawing = DRAWINGS.lighthouse;
+  return (
+    <Stand drawing={drawing} shade={false} {...place}>
+      <span className="absolute inset-0 dark:hidden">
+        <Part art="ocean/lighthouse" drawing={drawing} />
+      </span>
+      <span className="absolute inset-0 hidden dark:block">
+        <span className="hills-move ocean-beam absolute left-1/2 top-[8%] h-[17%] w-[520%]" />
+        <Part art="ocean/lighthouse-night" drawing={drawing} />
+        <span className="hills-move ocean-lamp absolute left-1/2 top-[16.5%] aspect-square w-[130%]" />
+      </span>
+    </Stand>
+  );
+}
+
 /** A painted beach with moving surf. Decoration only, and only loaded when it is the scene on show. */
 export function Ocean() {
   return (
@@ -64,6 +82,7 @@ export function Ocean() {
     >
       <Side scene="ocean" side="left" patches={LEFT}>
         <Stars places={[[12, 10], [31, 6], [47, 14], [22, 21]]} />
+        <Lighthouse x={344} y={662} size={0.105} />
         <span className="absolute inset-0 dark:hidden">
           <Thing art="umbrella" x={128} y={1112} size={0.62} shade={false} move="ocean-breeze" />
           <Thing art="resting" x={150} y={1132} size={0.47} />
