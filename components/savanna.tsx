@@ -19,15 +19,22 @@ type Pose = keyof typeof DRAWINGS;
 /** By day they feed and look about. By night most lie down, and one of each herd keeps watch. */
 type Animal = Place & { day: Pose; night: Pose; delay: number };
 
-const LEFT: Animal[] = [
+/** Behind the chase. */
+const FAR_LEFT: Animal[] = [
   { day: "giraffe", night: "giraffe", x: 345, y: 942, size: 0.42, delay: -6 },
+];
+const FAR_RIGHT: Animal[] = [
+  { day: "zebra", night: "zebra-asleep", x: 560, y: 958, size: 0.28, flip: true, delay: -1 },
+  { day: "zebra", night: "zebra", x: 640, y: 972, size: 0.32, delay: -9 },
+];
+
+/** In front of it. */
+const NEAR_LEFT: Animal[] = [
   { day: "gazelle-alert", night: "gazelle-alert", x: 190, y: 1040, size: 0.3, flip: true, delay: -4 },
   { day: "gazelle-grazing", night: "gazelle-asleep", x: 92, y: 1066, size: 0.33, delay: 0 },
   { day: "warthog", night: "warthog-asleep", x: 350, y: 1078, size: 0.36, delay: -2 },
 ];
-const RIGHT: Animal[] = [
-  { day: "zebra", night: "zebra-asleep", x: 560, y: 958, size: 0.28, flip: true, delay: -1 },
-  { day: "zebra", night: "zebra", x: 640, y: 972, size: 0.32, delay: -9 },
+const NEAR_RIGHT: Animal[] = [
   { day: "gazelle-grazing", night: "gazelle-asleep", x: 665, y: 1076, size: 0.33, flip: true, delay: -3 },
   { day: "gazelle-alert", night: "gazelle-alert", x: 470, y: 1050, size: 0.3, delay: -5 },
 ];
@@ -93,7 +100,7 @@ export function Savanna() {
       <Side scene="savanna" side="left" patches={GRASS}>
         <Stars places={[[10, 12], [29, 5], [46, 9], [38, 30]]} />
         <Mist seconds={26} delay={0} />
-        <Animals animals={LEFT} />
+        <Animals animals={FAR_LEFT} />
       </Side>
       <Side scene="savanna" side="right" patches={GRASS}>
         <Stars places={[[44, 14], [60, 6], [72, 11], [91, 27]]} />
@@ -108,9 +115,15 @@ export function Savanna() {
           ))}
           <span className="hills-lamp absolute -left-[3px] -top-[3px] h-1.5 w-1.5 rounded-full" />
         </span>
-        <Animals animals={RIGHT} />
+        <Animals animals={FAR_RIGHT} />
       </Side>
       <Chase />
+      <div className="side absolute left-0">
+        <Animals animals={NEAR_LEFT} />
+      </div>
+      <div className="side absolute right-0">
+        <Animals animals={NEAR_RIGHT} />
+      </div>
       <Birds top="24%" seconds={52} delay={-6} size={20} className="text-[#5b463b]" />
       <Birds top="13%" seconds={70} delay={-55} size={15} className="text-[#5b463b]" />
     </div>
