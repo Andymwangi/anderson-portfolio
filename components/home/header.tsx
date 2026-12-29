@@ -13,19 +13,19 @@ export function Header() {
   return (
     <header>
       <div className="grid *:[grid-area:1/1]">
+        {/* Lazy, so it is only fetched when the savannah is on show. */}
         <Image
           src={savannaCover}
           alt=""
-          preload
-          fetchPriority="high"
+          placeholder="blur"
           sizes="(min-width: 816px) 816px, 100vw"
           className={`scene-blend scene-savanna object-[50%_24%] ${banner}`}
         />
-        {/* Lazy, so it is only fetched when the ocean is the scene on show. */}
         <Image
           src={oceanCover}
           alt=""
-          placeholder="blur"
+          preload
+          fetchPriority="high"
           sizes="(min-width: 816px) 816px, 100vw"
           className={`scene-blend scene-ocean object-[50%_22%] ${banner}`}
         />
