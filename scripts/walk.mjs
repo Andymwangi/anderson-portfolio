@@ -1,9 +1,9 @@
 /**
- * Turns the painted giraffe, zebra and crab into strips of moving frames, made only from the paint on their sheets.
- * Run: node scripts/walk.mjs <folder with savanna-animals.jpeg and ocean-beach.jpeg>
+ * Turns the painted giraffe and zebra into strips of moving frames, made only from the paint on their sheets.
+ * Run: node scripts/walk.mjs <folder with savanna-animals.jpeg>
  *
  * Every leg is bent smoothly at the hip and the knee, so no joint opens. A foot on the ground is carried back at the
- * walking speed, then lifted and swung forward. The strides printed at the end are used in components/savanna.tsx.
+ * walking speed, then lifted and swung forward. The strides printed at the end are used in lib/walk.ts.
  */
 import path from "node:path";
 import sharp from "sharp";
@@ -138,27 +138,3 @@ for (const [name, { box, frame, frames, swing, fold, ground, belly, fore, hind, 
   const length = ground - (legs[1].hip[1] + 8);
   console.log(name, "stride on the sheet:", ((2 * length * Math.sin(swing)) / STANCE).toFixed(1));
 }
-
-// The crab: its left half is clear on the sheet, so the right half mirrors it. A wave runs through the legs.
-const CRAB = [856, 512, 240, 136];
-const half = (await paint("ocean-beach", [872, 524, 104, 124])).flatMap((dot) => [dot, { ...dot, x: 1952 - dot.x, mirrored: true }]);
-const isClaw = ({ x, y, mirrored }) => {
-  const at = mirrored ? 1952 - x : x;
-  return at > 921 && at < 973 && y > 583 + Math.max(0, at - 946) * 0.5;
-};
-const steps = [];
-for (let i = 0; i < 8; i++) {
-  const moved = half.map((dot) => {
-    const from = dot.mirrored ? 1952 - dot.x : dot.x;
-    const free = isClaw(dot) ? 0 : 1 - smooth(900, 934, from);
-    const beat = (i / 8) * Math.PI * 2 + from / 6 + (dot.mirrored ? Math.PI : 0);
-    return { ...dot, at: [dot.x + Math.cos(beat) * 10 * free, dot.y - Math.max(0, Math.sin(beat)) * 11 * free + Math.sin((i / 4) * Math.PI * 2) * 1.6 * (1 - free)] };
-  });
-  steps.push(await draw([moved], CRAB));
-}
-await strip("ocean/crab-run", steps, CRAB);
-/** Standing still, with each claw on its own so it can be raised. */
-const still = (keep) => draw([half.filter(keep).map((dot) => ({ ...dot, at: [dot.x, dot.y] }))], CRAB);
-await strip("ocean/crab-body", [await still((dot) => !isClaw(dot))], CRAB);
-await strip("ocean/crab-left", [await still((dot) => isClaw(dot) && !dot.mirrored)], CRAB);
-await strip("ocean/crab-right", [await still((dot) => isClaw(dot) && dot.mirrored)], CRAB);

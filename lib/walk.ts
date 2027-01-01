@@ -13,7 +13,7 @@ export type Walk = {
 };
 
 export const GIRAFFE: Walk = { frames: 20, stride: 79.4, pace: 2.1, before: 13, after: 12, stand: 37.8 };
-export const ZEBRA: Walk = { frames: 16, stride: 69.7, pace: 1.35, before: 8, after: 32, stand: 40.5 };
+export const ZEBRA: Walk = { frames: 16, stride: 69.7, pace: 1.35, before: 10, after: 32, stand: 40.5 };
 
 /** The whole round, and how it splits up, for an animal drawn at `size`. Animals walk to the left. */
 export function round({ stride, pace, before, after, stand }: Walk, size: number) {

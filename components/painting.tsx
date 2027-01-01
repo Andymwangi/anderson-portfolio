@@ -43,13 +43,12 @@ export type Drawing = { box: [x: number, y: number, width: number, height: numbe
 export type Place = { x: number; y: number; size: number; flip?: boolean };
 
 /** Stands a drawing on a spot in the painting. */
-export function Stand({ drawing, x, y, size, flip, shade = true, wary, className = "", children }: Place & { drawing: Drawing; shade?: boolean; wary?: "calm" | "raised"; className?: string; children: ReactNode }) {
+export function Stand({ drawing, x, y, size, flip, shade = true, children }: Place & { drawing: Drawing; shade?: boolean; children: ReactNode }) {
   const { box, foot } = drawing;
   const [left, top, width, height] = box;
   return (
     <span
-      data-wary={wary}
-      className={`absolute ${className}`}
+      className="absolute"
       style={{
         left: across(x - (foot[0] - left) * size),
         top: down(y - (foot[1] - top) * size),
